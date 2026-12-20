@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12155.01it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 10071.85it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8966.38it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8662.27it/s]
+{
+ "n": 771,
+ "fake_share": 0.178,
+ "stage4_text": {
+  "accuracy": 0.8223,
+  "macro_f1": 0.7172,
+  "macro_precision": 0.7047,
+  "macro_recall": 0.7346,
+  "fake_precision": 0.5,
+  "fake_recall": 0.5985
+ },
+ "all_real_baseline": {
+  "accuracy": 0.8223,
+  "macro_f1": 0.4512,
+  "macro_precision": 0.4112,
+  "macro_recall": 0.5,
+  "fake_precision": 0.0,
+  "fake_recall": 0.0
+ }
+}

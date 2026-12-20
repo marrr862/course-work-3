@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13794.41it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 10938.67it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8719.79it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6360.57it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8433.00it/s]
+                                    pipeline  accuracy  macro_f1  macro_precision  macro_recall  fake_precision  fake_recall  delta_vs_deployed_pp delta_95ci_pp
+                 English original -> stage 4    0.8608    0.8090           0.8097        0.8083          0.7119       0.7073                  4.62  [3.05, 5.94]
+Armenian -> NLLB -> stage 4 (deployed today)    0.8305    0.7628           0.7692        0.7573          0.6575       0.6162                  0.00  [0.00, 0.00]
+               Armenian -> ate2_mix directly    0.8240    0.7495           0.7610        0.7403          0.6508       0.5789                 -1.33 [-2.97, 0.37]
+                English original -> ate2_mix    0.8577    0.7992           0.8094        0.7905          0.7233       0.6611                  3.64  [2.02, 5.27]

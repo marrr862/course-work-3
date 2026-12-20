@@ -1,0 +1,58 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9584.92it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+politifact2026_rb_meta_s2026 device mps model roberta-base input liar_meta train 25209
+politifact2026_rb_meta_s2026 epoch 1 step 0 / 788 loss 1.7847
+politifact2026_rb_meta_s2026 epoch 1 step 100 / 788 loss 1.6617
+politifact2026_rb_meta_s2026 epoch 1 step 200 / 788 loss 1.4707
+politifact2026_rb_meta_s2026 epoch 1 step 300 / 788 loss 1.4629
+politifact2026_rb_meta_s2026 epoch 1 step 400 / 788 loss 1.4838
+politifact2026_rb_meta_s2026 epoch 1 step 500 / 788 loss 1.2509
+politifact2026_rb_meta_s2026 epoch 1 step 600 / 788 loss 1.4991
+politifact2026_rb_meta_s2026 epoch 1 step 700 / 788 loss 1.4493
+politifact2026_rb_meta_s2026 EPOCH {"epoch": 1, "val_macro_f1": 0.3528, "mean_loss": 1.56, "seconds": 855.9}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.19it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]
+politifact2026_rb_meta_s2026 epoch 2 step 0 / 788 loss 1.5066
+politifact2026_rb_meta_s2026 epoch 2 step 100 / 788 loss 1.4026
+politifact2026_rb_meta_s2026 epoch 2 step 200 / 788 loss 1.6063
+politifact2026_rb_meta_s2026 epoch 2 step 300 / 788 loss 1.272
+politifact2026_rb_meta_s2026 epoch 2 step 400 / 788 loss 1.4446
+politifact2026_rb_meta_s2026 epoch 2 step 500 / 788 loss 1.5714
+politifact2026_rb_meta_s2026 epoch 2 step 600 / 788 loss 1.2249
+politifact2026_rb_meta_s2026 epoch 2 step 700 / 788 loss 1.3965
+politifact2026_rb_meta_s2026 EPOCH {"epoch": 2, "val_macro_f1": 0.3807, "mean_loss": 1.4343, "seconds": 1943.1}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.73it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.72it/s]
+politifact2026_rb_meta_s2026 epoch 3 step 0 / 788 loss 1.5887
+politifact2026_rb_meta_s2026 epoch 3 step 100 / 788 loss 1.3378
+politifact2026_rb_meta_s2026 epoch 3 step 200 / 788 loss 1.098
+politifact2026_rb_meta_s2026 epoch 3 step 300 / 788 loss 1.339
+politifact2026_rb_meta_s2026 epoch 3 step 400 / 788 loss 1.4474
+politifact2026_rb_meta_s2026 epoch 3 step 500 / 788 loss 1.2522
+politifact2026_rb_meta_s2026 epoch 3 step 600 / 788 loss 1.0354
+politifact2026_rb_meta_s2026 epoch 3 step 700 / 788 loss 1.7271
+politifact2026_rb_meta_s2026 EPOCH {"epoch": 3, "val_macro_f1": 0.3672, "mean_loss": 1.3297, "seconds": 1892.7}
+politifact2026_rb_meta_s2026 epoch 4 step 0 / 788 loss 1.4338
+politifact2026_rb_meta_s2026 epoch 4 step 100 / 788 loss 1.1925
+politifact2026_rb_meta_s2026 epoch 4 step 200 / 788 loss 1.14
+politifact2026_rb_meta_s2026 epoch 4 step 300 / 788 loss 1.2593
+politifact2026_rb_meta_s2026 epoch 4 step 400 / 788 loss 1.1048
+politifact2026_rb_meta_s2026 epoch 4 step 500 / 788 loss 1.1095
+politifact2026_rb_meta_s2026 epoch 4 step 600 / 788 loss 1.2976
+politifact2026_rb_meta_s2026 epoch 4 step 700 / 788 loss 1.408
+politifact2026_rb_meta_s2026 EPOCH {"epoch": 4, "val_macro_f1": 0.3896, "mean_loss": 1.2331, "seconds": 2010.4}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.46it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.44it/s]
+politifact2026_rb_meta_s2026 BEST val macro-F1 0.3896

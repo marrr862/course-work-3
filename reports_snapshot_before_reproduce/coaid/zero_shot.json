@@ -1,0 +1,20 @@
+{
+  "n": 771,
+  "fake_share": 0.178,
+  "stage4_text": {
+    "accuracy": 0.8223,
+    "macro_f1": 0.7172,
+    "macro_precision": 0.7047,
+    "macro_recall": 0.7346,
+    "fake_precision": 0.5,
+    "fake_recall": 0.5985
+  },
+  "all_real_baseline": {
+    "accuracy": 0.8223,
+    "macro_f1": 0.4512,
+    "macro_precision": 0.4112,
+    "macro_recall": 0.5,
+    "fake_precision": 0.0,
+    "fake_recall": 0.0
+  }
+}

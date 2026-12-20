@@ -35,7 +35,8 @@ class EvidenceLookup:
                   'method': 'TF-IDF ranks related archived claims; lexical similarity never transfers a verdict or correction'}
         if not online:
             return result
-        key = os.environ.get('GOOGLE_FACT_CHECK_API_KEY')
+        from .factcheck_search import api_key
+        key = api_key()  # environment or practical/.env, same as the /current fact-check block
         if not key:
             result['online_status'] = 'api_key_missing'
             return result

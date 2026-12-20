@@ -1,0 +1,35 @@
+{
+  "model": "roberta-base",
+  "input": "title",
+  "seed": 42,
+  "classes": [
+    "fake",
+    "real"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.7204,
+      "mean_loss": 0.4915,
+      "seconds": 314.5
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.7903,
+      "mean_loss": 0.3564,
+      "seconds": 314.3
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.7802,
+      "mean_loss": 0.2779,
+      "seconds": 313.2
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.7882,
+      "mean_loss": 0.2174,
+      "seconds": 320.4
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 7203.11it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+0 239s Ռոբին Ռայթ Գիշերային երազ  Կարտերի տուն  -> Robin Wright Night Shift Carter House Seth
+50 428s Սարա Սիլվերմանը, Մայքլ Շինը բաժանվել է ա -> Sarah Silverman, Michael Crichton Break Up Over Marriage Ref
+100 617s Փարիս Հիլթոնն ասում է, որ ինքնաթիռը նա է -> Paris Hilton says she created the plane. We started looking 
+150 783s Ո՞վ է Լալա Քենթի VPR-ի մարդը? -> Lala Kent's VPR Man is...
+200 971s "Flip or Flop" աստղ Քրիստինա Էլ Մուսա Լե -> 'Flip or Flop' Star Christina El Mousa Lands Solo Spinoff on
+250 1513s The Bachelorette- ի տղամարդիկ պատմում են -> The Bachelor's Guys Reveal All in Episode that Neglected the
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 28476.26it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 4273.01it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8000.37it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8499.65it/s]
+{
+ "model": "Metric-AI/Ayb-0.5-4B",
+ "prompt": "system + 4 train examples + 1 retry",
+ "n": 300,
+ "english": 0.825,
+ "nllb_back": 0.7813,
+ "ayb_back": 0.7849,
+ "ayb_or_nllb_back": 0.7849,
+ "retried": 0,
+ "still_armenian": 0,
+ "agreement_with_english": {
+  "nllb": 0.91,
+  "ayb": 0.9267,
+  "ayb_or_nllb": 0.9267
+ },
+ "seconds": 1823.5
+}

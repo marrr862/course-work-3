@@ -8,11 +8,14 @@ Credentials -> API key).
 Only reviews whose checked claim shares most key words with the user's text are kept, and each
 fact-checker's own rating is shown next to its link; the module never invents a verdict.
 """
+from contextlib import nullcontext
 import math
 import os
+import re
 from pathlib import Path
 import httpx
 from .news_search import clean_headline, key_terms, relevance
+from . import live
 
 ROOT = Path(__file__).resolve().parents[1]
 API = 'https://factchecktools.googleapis.com/v1alpha1/claims:search'
@@ -34,14 +37,23 @@ def api_key():
     return key or None
 
 
+NEGATED_TRUE = re.compile(r"\b(?:in|un|not\s+|isn'?t\s+|no\s+)(?:accurate|true|correct|legit|verified)\b")
+UNVERIFIED = re.compile(r'\b(?:unverified|not\s+verified|unconfirmed|unsubstantiated)\b')
+
+
 def rating_class(text):
-    """Coarse class of a fact-checker's own rating: false, mixed, true or unknown."""
-    t = (text or '').lower()
-    if any(w in t for w in MIXED_WORDS):
+    """Coarse class of a fact-checker's own rating: false, mixed, true or unknown.
+    Words are matched whole, and negated forms come first: "Inaccurate", "Untrue", "Not correct" are false,
+    "Unverified" is unknown (a substring test used to read them as true)."""
+    t = ' '.join((text or '').lower().split())
+    has = lambda words: any(re.search(r'\b' + re.escape(w), t) for w in words)
+    if has(MIXED_WORDS):
         return 'mixed'
-    if any(w in t for w in FALSE_WORDS):
+    if UNVERIFIED.search(t):
+        return 'unknown'
+    if NEGATED_TRUE.search(t) or has(FALSE_WORDS):
         return 'false'
-    if any(w in t for w in TRUE_WORDS):
+    if has(TRUE_WORDS):
         return 'true'
     return 'unknown'
 
@@ -50,7 +62,7 @@ def factcheck_search(text, limit=3, min_relevance=0.4, client=None, timeout=10):
     """Return {'available', 'reviews', 'summary', 'error'} for published fact-checks of `text`."""
     terms = key_terms(text)[:8]
     result = {'available': False, 'reviews': [], 'summary': None, 'error': None}
-    if os.environ.get('FACTCHECK_SEARCH', '1') == '0':
+    if not live.enabled('FACTCHECK_SEARCH'):
         return {**result, 'error': 'disabled'}
     key = api_key()
     if not key:
@@ -58,10 +70,10 @@ def factcheck_search(text, limit=3, min_relevance=0.4, client=None, timeout=10):
     if len(terms) < 2:
         return {**result, 'error': 'too_few_words'}
     try:
-        http = client or httpx.Client(timeout=timeout)
-        response = http.get(API, params={'query': clean_headline(text)[:300], 'languageCode': 'en', 'pageSize': 10, 'key': key})
-        response.raise_for_status()
-        payload = response.json()
+        with nullcontext(client) if client else httpx.Client(timeout=timeout) as http:
+            response = http.get(API, params={'query': clean_headline(text)[:300], 'languageCode': 'en', 'pageSize': 10, 'key': key})
+            response.raise_for_status()
+            payload = response.json()
     except (httpx.HTTPError, ValueError) as error:
         return {**result, 'error': type(error).__name__}
     reviews = []

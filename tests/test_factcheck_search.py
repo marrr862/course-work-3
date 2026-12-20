@@ -62,9 +62,10 @@ def test_bot_formatting_and_escaping():
     text = format_factchecks({'available': True, 'summary': 'false', 'reviews': [
         {'claim': 'Mars <b>has</b> no moons', 'rating': 'False', 'rating_class': 'false', 'publisher': 'Snopes',
          'date': '2026-03-02', 'url': 'https://www.snopes.com/x'}]})
-    assert 'Snopes' in text and 'կեղծ' in text and '&lt;b&gt;' in text and '2026-03-02' in text
+    assert 'Snopes' in text and 'կեղծ' in text and '2026-03-02' in text
+    assert '<b>has</b>' not in text  # the claim text from the API is never inserted as raw HTML
     assert format_factchecks({'available': False, 'reviews': [], 'error': 'api_key_missing'}) == ''
-    assert 'չի գտնվել' in format_factchecks({'available': True, 'reviews': []})
+    assert format_factchecks({'available': True, 'reviews': []}) == ''  # nothing found: the bot stays quiet
 
 
 def test_bot_calls_factcheck_for_news():
@@ -72,6 +73,7 @@ def test_bot_calls_factcheck_for_news():
     seen = []
     def fake(text):
         seen.append(text)
-        return {'available': True, 'reviews': [], 'summary': None}
-    answer = reply_for('Mars has no moons.', Analyzer(StubClient(), news_search=lambda t: {'available': False}, factcheck=fake))
+        return {'available': True, 'summary': 'false', 'reviews': [{'claim': text, 'rating': 'False', 'rating_class': 'false',
+                'publisher': 'Snopes', 'date': '2026-03-02', 'url': 'https://www.snopes.com/x'}]}
+    answer = reply_for('Mars has no moons.', Analyzer(StubClient(), news_search=lambda *a, **k: {'available': False}, factcheck=fake))
     assert seen == ['Mars has no moons.'] and 'Փաստաստուգողներ' in answer

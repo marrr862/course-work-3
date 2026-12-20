@@ -1,0 +1,12 @@
+model,component,coef_towards_fake,mean_abs_shap,share_%
+S4 text,stage1,0.186,0.3007,18.1
+S4 text,roberta,0.2994,0.6472,38.9
+S4 text,electra,0.1956,0.4715,28.3
+S4 text,lr_text,0.1923,0.2456,14.8
+S4 domain,stage1,0.1397,0.2257,6.1
+S4 domain,roberta,0.0199,0.043,1.2
+S4 domain,electra,0.1307,0.315,8.6
+S4 domain,rb_url,0.3501,0.8626,23.4
+S4 domain,lr_text,-0.1556,0.1987,5.4
+S4 domain,lr_domain,-0.3985,0.6437,17.5
+S4 domain,lr_url,0.7964,1.391,37.8

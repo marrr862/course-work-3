@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8429.54it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8491.35it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9092.97it/s]
+771 test titles, 547 of 6-12 words after cleaning (46 fake)
+                                     model  health as is  health plain  health plain 6-12 words  health plain 6-12 words, virus name neutral
+                  style features only (LR)        0.9142        0.5021                   0.4781                                       0.4781
+style features only (LR), trained on plain        0.7150        0.7150                   0.4781                                       0.4781
+               fnn_coaid_fnntrain_rb_title        0.7296        0.6475                   0.6144                                       0.6150
+                  fnn_coaid_plain_rb_title        0.9468        0.9399                   0.9182                                       0.8727
+                        fnn_coaid_rb_title        0.9738        0.8496                   0.6962                                       0.7536

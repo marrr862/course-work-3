@@ -1,0 +1,35 @@
+{
+  "model": "google/electra-base-discriminator",
+  "input": "title",
+  "seed": 2026,
+  "classes": [
+    "fake",
+    "real"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.7742,
+      "mean_loss": 0.5012,
+      "seconds": 309.8
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.8041,
+      "mean_loss": 0.3717,
+      "seconds": 313.3
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.8063,
+      "mean_loss": 0.2897,
+      "seconds": 326.8
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.8016,
+      "mean_loss": 0.2271,
+      "seconds": 333.9
+    }
+  ]
+}

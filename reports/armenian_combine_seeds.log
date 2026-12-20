@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10844.25it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 10492.51it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8746.84it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8322.28it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8881.28it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9148.92it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10206.11it/s]
+deployed today macro-F1 0.7628
+                                                    pipeline  val_macro_f1_cv  macro_f1  delta_vs_deployed_pp delta_95ci_pp  mcnemar_p
+                          NLLB -> stage 4 + xlmr_mix seed 42           0.7846    0.7759                  1.31  [0.26, 2.45]     0.0709
+                           NLLB -> stage 4 + xlmr_mix seed 7           0.7868    0.7667                  0.39 [-0.73, 1.60]     0.3674
+                        NLLB -> stage 4 + xlmr_mix seed 2026           0.7830    0.7766                  1.38  [0.17, 2.60]     0.0334
+NLLB -> stage 4 + xlmr_mix averaged over seeds [7, 42, 2026]           0.7872    0.7759                  1.31  [0.15, 2.57]     0.0232

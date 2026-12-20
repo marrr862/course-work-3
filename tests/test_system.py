@@ -66,7 +66,9 @@ def test_out_of_vocabulary_abstention():
 
 
 def test_key_missing(monkeypatch):
+    import fakenews.factcheck_search as fc
     monkeypatch.delenv('GOOGLE_FACT_CHECK_API_KEY', raising=False)
+    monkeypatch.setattr(fc, 'api_key', lambda: None)   # key comes from the environment or practical/.env
     assert EvidenceLookup().search('A new unknown claim', online=True)['online_status'] == 'api_key_missing'
 
 
@@ -160,7 +162,8 @@ def test_malformed_online_response_is_safe(monkeypatch, payload):
 
 def test_current_endpoint_returns_factchecks_and_news(monkeypatch):
     monkeypatch.setattr('fakenews.factcheck_search.factcheck_search', lambda text: {'available': True, 'reviews': [], 'summary': None, 'error': None, 'seen': text})
-    monkeypatch.setattr('fakenews.news_search.recent_news', lambda text: {'available': True, 'articles': [], 'query': text, 'error': None})
+    monkeypatch.setattr('fakenews.news_search.recent_news_multilingual',
+                        lambda text, original=None, language='en': {'available': True, 'articles': [], 'query': text, 'error': None})
     data = client.post('/current', json={'text': 'Mars has no moons.'}).json()
     assert data['factchecks']['seen'] == 'Mars has no moons.' and data['news']['query'] == 'Mars has no moons.'
     assert data['analyzed_text'] == 'Mars has no moons.'

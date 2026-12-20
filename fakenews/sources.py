@@ -3,9 +3,11 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
+import logging
+import os
 from pathlib import Path
 import re
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
 import httpx
 from bs4 import BeautifulSoup
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
@@ -13,7 +15,11 @@ from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'data/source_cache'
 HEADERS = {'User-Agent': 'FakeNewsResearch/1.0 (local academic fact verification prototype)'}
+log = logging.getLogger(__name__)
 ALLOWED_HOSTS = {'science.nasa.gov', 'www.nasa.gov', 'en.wikipedia.org'}
+# Wikipedia pages that are not encyclopedia articles (anyone can write user pages, drafts and talk pages)
+WIKI_NAMESPACES = {'user', 'talk', 'wikipedia', 'wp', 'draft', 'template', 'special', 'file', 'image', 'category',
+                   'portal', 'help', 'module', 'mediawiki', 'book', 'timedtext', 'gadget', 'topic'}
 
 
 def sentences(text):
@@ -28,7 +34,18 @@ def valid_url(url):
         raise ValueError('Use an HTTPS NASA or English Wikipedia article URL.')
     if not parsed.path or parsed.path == '/':
         raise ValueError('Provide an article URL, not a homepage.')
+    if parsed.hostname == 'en.wikipedia.org':
+        title = unquote(parsed.path[len('/wiki/'):]) if parsed.path.startswith('/wiki/') else ''
+        namespace = title.split(':', 1)[0].replace('_', ' ').strip().lower() if ':' in title else ''
+        if not title or namespace in WIKI_NAMESPACES or namespace.endswith(' talk'):
+            raise ValueError('Use a Wikipedia article URL (https://en.wikipedia.org/wiki/Title), not a user, talk or draft page.')
     return parsed
+
+
+def canonical_url(url):
+    """https://host/path without query and fragment: one cache entry per article, however the link is decorated."""
+    parsed = urlparse(url)
+    return f'https://{parsed.hostname}{parsed.path}'
 
 
 def _cache_file(url, cache_dir=None):
@@ -37,6 +54,7 @@ def _cache_file(url, cache_dir=None):
 
 def fetch_article(url, refresh=False, cache_dir=None):
     parsed = valid_url(url)
+    url = canonical_url(url)
     path = _cache_file(url, cache_dir)
     if path.exists() and not refresh:
         cached = json.loads(path.read_text())
@@ -73,7 +91,9 @@ def fetch_article(url, refresh=False, cache_dir=None):
             'sha256': hashlib.sha256(text.encode()).hexdigest(),
             'source_type': 'primary_agency' if 'nasa.gov' in parsed.hostname else 'encyclopedia'}
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(item, ensure_ascii=False, indent=2))
+    tmp = path.with_suffix(f'.{os.getpid()}.tmp')
+    tmp.write_text(json.dumps(item, ensure_ascii=False, indent=2))
+    os.replace(tmp, path)  # atomic: a crash mid-write never leaves a truncated cache file
     return item
 
 
@@ -113,4 +133,10 @@ def wikipedia_search(claim):
 
 def cached_sources():
     if not CACHE.exists(): return []
-    return [{**json.loads(p.read_text()), 'delivery':'cached_snapshot'} for p in sorted(CACHE.glob('*.json'))]
+    documents = []
+    for p in sorted(CACHE.glob('*.json')):
+        try:
+            documents.append({**json.loads(p.read_text()), 'delivery':'cached_snapshot'})
+        except (OSError, ValueError, TypeError) as error:
+            log.warning('skipping unreadable source cache file %s: %s', p.name, type(error).__name__)
+    return documents

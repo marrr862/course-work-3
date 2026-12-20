@@ -1,0 +1,105 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9481.21it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: FacebookAI/xlm-roberta-base
+Key                         | Status     | 
+----------------------------+------------+-
+lm_head.layer_norm.weight   | UNEXPECTED | 
+lm_head.dense.bias          | UNEXPECTED | 
+lm_head.layer_norm.bias     | UNEXPECTED | 
+lm_head.bias                | UNEXPECTED | 
+lm_head.dense.weight        | UNEXPECTED | 
+roberta.pooler.dense.bias   | UNEXPECTED | 
+roberta.pooler.dense.weight | UNEXPECTED | 
+classifier.out_proj.bias    | MISSING    | 
+classifier.dense.bias       | MISSING    | 
+classifier.out_proj.weight  | MISSING    | 
+classifier.dense.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fakenewsnet_xlmr_mix_s2026 device mps model FacebookAI/xlm-roberta-base input title_mix train 30222
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 0 / 1889 loss 0.6736
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 100 / 1889 loss 0.5815
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 200 / 1889 loss 0.5868
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 300 / 1889 loss 0.5357
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 400 / 1889 loss 0.5728
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 500 / 1889 loss 0.334
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 600 / 1889 loss 0.716
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 700 / 1889 loss 0.6005
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 800 / 1889 loss 0.3559
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 900 / 1889 loss 0.5973
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1000 / 1889 loss 0.2122
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1100 / 1889 loss 0.7836
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1200 / 1889 loss 0.308
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1300 / 1889 loss 0.7165
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1400 / 1889 loss 0.5327
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1500 / 1889 loss 0.4259
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1600 / 1889 loss 0.7998
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1700 / 1889 loss 0.3405
+fakenewsnet_xlmr_mix_s2026 epoch 1 step 1800 / 1889 loss 0.4639
+fakenewsnet_xlmr_mix_s2026 EPOCH {"epoch": 1, "val_macro_f1": 0.7223, "mean_loss": 0.5461, "seconds": 914.4}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.66it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.66it/s]
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 0 / 1889 loss 0.4912
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 100 / 1889 loss 0.3048
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 200 / 1889 loss 0.7242
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 300 / 1889 loss 0.6056
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 400 / 1889 loss 0.4433
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 500 / 1889 loss 0.2179
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 600 / 1889 loss 0.8374
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 700 / 1889 loss 0.2702
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 800 / 1889 loss 0.4614
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 900 / 1889 loss 0.2346
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1000 / 1889 loss 0.6127
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1100 / 1889 loss 0.4618
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1200 / 1889 loss 0.5986
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1300 / 1889 loss 0.2383
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1400 / 1889 loss 0.3319
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1500 / 1889 loss 0.4316
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1600 / 1889 loss 0.4025
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1700 / 1889 loss 0.2635
+fakenewsnet_xlmr_mix_s2026 epoch 2 step 1800 / 1889 loss 0.3739
+fakenewsnet_xlmr_mix_s2026 EPOCH {"epoch": 2, "val_macro_f1": 0.7476, "mean_loss": 0.4282, "seconds": 874.7}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 0 / 1889 loss 0.1409
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 100 / 1889 loss 0.1822
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 200 / 1889 loss 0.2364
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 300 / 1889 loss 0.7865
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 400 / 1889 loss 0.7007
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 500 / 1889 loss 0.6489
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 600 / 1889 loss 0.5653
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 700 / 1889 loss 0.273
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 800 / 1889 loss 0.6263
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 900 / 1889 loss 0.2299
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1000 / 1889 loss 0.0824
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1100 / 1889 loss 0.2879
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1200 / 1889 loss 0.1595
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1300 / 1889 loss 0.3556
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1400 / 1889 loss 0.0514
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1500 / 1889 loss 0.0915
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1600 / 1889 loss 0.6941
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1700 / 1889 loss 0.4547
+fakenewsnet_xlmr_mix_s2026 epoch 3 step 1800 / 1889 loss 0.6539
+fakenewsnet_xlmr_mix_s2026 EPOCH {"epoch": 3, "val_macro_f1": 0.7504, "mean_loss": 0.359, "seconds": 828.3}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.62it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.61it/s]
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 0 / 1889 loss 0.1543
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 100 / 1889 loss 0.391
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 200 / 1889 loss 0.0652
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 300 / 1889 loss 0.5351
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 400 / 1889 loss 0.4465
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 500 / 1889 loss 0.2374
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 600 / 1889 loss 0.1322
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 700 / 1889 loss 0.1963
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 800 / 1889 loss 0.6662
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 900 / 1889 loss 0.5251
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1000 / 1889 loss 0.322
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1100 / 1889 loss 0.1693
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1200 / 1889 loss 0.1706
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1300 / 1889 loss 0.1463
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1400 / 1889 loss 0.1276
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1500 / 1889 loss 0.323
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1600 / 1889 loss 0.4373
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1700 / 1889 loss 0.1033
+fakenewsnet_xlmr_mix_s2026 epoch 4 step 1800 / 1889 loss 0.0328
+fakenewsnet_xlmr_mix_s2026 EPOCH {"epoch": 4, "val_macro_f1": 0.751, "mean_loss": 0.2925, "seconds": 970.0}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.83it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.82it/s]
+fakenewsnet_xlmr_mix_s2026 BEST val macro-F1 0.751

@@ -1,0 +1,167 @@
+/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:09, 20.66it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1337.61it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+pooler.dense.weight                     | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+classifier.weight                       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fakenewsnet_deberta device mps model microsoft/deberta-v3-base input title train 15111
+fakenewsnet_deberta epoch 1 step 0 / 945 loss 0.6412
+fakenewsnet_deberta epoch 1 step 100 / 945 loss 0.5557
+fakenewsnet_deberta epoch 1 step 200 / 945 loss 0.715
+fakenewsnet_deberta epoch 1 step 300 / 945 loss 0.4575
+fakenewsnet_deberta epoch 1 step 400 / 945 loss 0.3155
+fakenewsnet_deberta epoch 1 step 500 / 945 loss 0.7354
+fakenewsnet_deberta epoch 1 step 600 / 945 loss 0.5666
+fakenewsnet_deberta epoch 1 step 700 / 945 loss 0.7364
+fakenewsnet_deberta epoch 1 step 800 / 945 loss 0.4487
+fakenewsnet_deberta epoch 1 step 900 / 945 loss 0.4095
+fakenewsnet_deberta EPOCH {"epoch": 1, "val_macro_f1": 0.7521, "mean_loss": 0.4807, "seconds": 851.1}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.60it/s]
+fakenewsnet_deberta epoch 2 step 0 / 945 loss 0.6963
+fakenewsnet_deberta epoch 2 step 100 / 945 loss 0.5941
+fakenewsnet_deberta epoch 2 step 200 / 945 loss 0.5531
+fakenewsnet_deberta epoch 2 step 300 / 945 loss 0.7019
+fakenewsnet_deberta epoch 2 step 400 / 945 loss 0.642
+fakenewsnet_deberta epoch 2 step 500 / 945 loss 0.2006
+fakenewsnet_deberta epoch 2 step 600 / 945 loss 0.3236
+fakenewsnet_deberta epoch 2 step 700 / 945 loss 0.2031
+fakenewsnet_deberta epoch 2 step 800 / 945 loss 0.2293
+fakenewsnet_deberta epoch 2 step 900 / 945 loss 0.4814
+fakenewsnet_deberta EPOCH {"epoch": 2, "val_macro_f1": 0.8126, "mean_loss": 0.3406, "seconds": 777.3}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.33it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.32it/s]
+fakenewsnet_deberta epoch 3 step 0 / 945 loss 0.3069
+fakenewsnet_deberta epoch 3 step 100 / 945 loss 0.1395
+fakenewsnet_deberta epoch 3 step 200 / 945 loss 0.2897
+fakenewsnet_deberta epoch 3 step 300 / 945 loss 0.2735
+fakenewsnet_deberta epoch 3 step 400 / 945 loss 0.2515
+fakenewsnet_deberta epoch 3 step 500 / 945 loss 0.2807
+fakenewsnet_deberta epoch 3 step 600 / 945 loss 0.2817
+fakenewsnet_deberta epoch 3 step 700 / 945 loss 0.5092
+fakenewsnet_deberta epoch 3 step 800 / 945 loss 0.244
+fakenewsnet_deberta epoch 3 step 900 / 945 loss 0.2191
+fakenewsnet_deberta EPOCH {"epoch": 3, "val_macro_f1": 0.8125, "mean_loss": 0.2564, "seconds": 945.9}
+fakenewsnet_deberta epoch 4 step 0 / 945 loss 0.2201
+fakenewsnet_deberta epoch 4 step 100 / 945 loss 0.2515
+fakenewsnet_deberta epoch 4 step 200 / 945 loss 0.1379
+fakenewsnet_deberta epoch 4 step 300 / 945 loss 0.0334
+fakenewsnet_deberta epoch 4 step 400 / 945 loss 0.1675
+fakenewsnet_deberta epoch 4 step 500 / 945 loss 0.2615
+fakenewsnet_deberta epoch 4 step 600 / 945 loss 0.3085
+fakenewsnet_deberta epoch 4 step 700 / 945 loss 0.0682
+fakenewsnet_deberta epoch 4 step 800 / 945 loss 0.0561
+fakenewsnet_deberta epoch 4 step 900 / 945 loss 0.1278
+fakenewsnet_deberta EPOCH {"epoch": 4, "val_macro_f1": 0.8104, "mean_loss": 0.1924, "seconds": 833.5}
+fakenewsnet_deberta BEST val macro-F1 0.8126
+/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/jit/_script.py:1485: FutureWarning: `torch.jit.script` is not supported in Python 3.14+ and may break. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   2%|▏         | 3/198 [00:00<00:11, 16.78it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 1091.72it/s]
+[transformers] [1mDebertaV2ForSequenceClassification LOAD REPORT[0m from: microsoft/deberta-v3-base
+Key                                     | Status     | 
+----------------------------------------+------------+-
+lm_predictions.lm_head.bias             | UNEXPECTED | 
+mask_predictions.classifier.bias        | UNEXPECTED | 
+lm_predictions.lm_head.dense.bias       | UNEXPECTED | 
+mask_predictions.LayerNorm.bias         | UNEXPECTED | 
+mask_predictions.dense.weight           | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.weight | UNEXPECTED | 
+lm_predictions.lm_head.dense.weight     | UNEXPECTED | 
+lm_predictions.lm_head.LayerNorm.bias   | UNEXPECTED | 
+mask_predictions.classifier.weight      | UNEXPECTED | 
+mask_predictions.dense.bias             | UNEXPECTED | 
+mask_predictions.LayerNorm.weight       | UNEXPECTED | 
+classifier.weight                       | MISSING    | 
+classifier.bias                         | MISSING    | 
+pooler.dense.bias                       | MISSING    | 
+pooler.dense.weight                     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fakenewsnet_deberta_url device mps model microsoft/deberta-v3-base input url_title train 15111
+fakenewsnet_deberta_url epoch 1 step 0 / 945 loss 0.6307
+fakenewsnet_deberta_url epoch 1 step 100 / 945 loss 0.6722
+fakenewsnet_deberta_url epoch 1 step 200 / 945 loss 0.7364
+fakenewsnet_deberta_url epoch 1 step 300 / 945 loss 0.5858
+fakenewsnet_deberta_url epoch 1 step 400 / 945 loss 0.3743
+fakenewsnet_deberta_url epoch 1 step 500 / 945 loss 0.5619
+fakenewsnet_deberta_url epoch 1 step 600 / 945 loss 0.6914
+fakenewsnet_deberta_url epoch 1 step 700 / 945 loss 0.5957
+fakenewsnet_deberta_url epoch 1 step 800 / 945 loss 0.3837
+fakenewsnet_deberta_url epoch 1 step 900 / 945 loss 0.3063
+fakenewsnet_deberta_url EPOCH {"epoch": 1, "val_macro_f1": 0.7425, "mean_loss": 0.4817, "seconds": 939.0}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.10it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  2.09it/s]
+fakenewsnet_deberta_url epoch 2 step 0 / 945 loss 0.5498
+fakenewsnet_deberta_url epoch 2 step 100 / 945 loss 0.4848
+fakenewsnet_deberta_url epoch 2 step 200 / 945 loss 0.5072
+fakenewsnet_deberta_url epoch 2 step 300 / 945 loss 0.4779
+fakenewsnet_deberta_url epoch 2 step 400 / 945 loss 0.4478
+fakenewsnet_deberta_url epoch 2 step 500 / 945 loss 0.1414
+fakenewsnet_deberta_url epoch 2 step 600 / 945 loss 0.167
+fakenewsnet_deberta_url epoch 2 step 700 / 945 loss 0.2376
+fakenewsnet_deberta_url epoch 2 step 800 / 945 loss 0.3499
+fakenewsnet_deberta_url epoch 2 step 900 / 945 loss 0.4962
+fakenewsnet_deberta_url EPOCH {"epoch": 2, "val_macro_f1": 0.8396, "mean_loss": 0.3195, "seconds": 893.0}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.36it/s]
+fakenewsnet_deberta_url epoch 3 step 0 / 945 loss 0.2111
+fakenewsnet_deberta_url epoch 3 step 100 / 945 loss 0.104
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/fakenews/train_transformer.py", line 139, in <module>
+    main()
+    ~~~~^^
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/fakenews/train_transformer.py", line 115, in main
+    opt.step(); sched.step(); opt.zero_grad(set_to_none=True); total += loss.item()
+    ~~~~~~~~^^
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/lr_scheduler.py", line 166, in wrapper
+    return func.__get__(opt, opt.__class__)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 549, in wrapper
+    out = func(*args, **kwargs)
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 79, in _use_grad
+    ret = func(*args, **kwargs)
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 248, in step
+    adam(
+    ~~~~^
+        params_with_grad,
+        ^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+        decoupled_weight_decay=group["decoupled_weight_decay"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/optimizer.py", line 157, in maybe_fallback
+    return func(*args, **kwargs)
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 970, in adam
+    func(
+    ~~~~^
+        params,
+        ^^^^^^^
+    ...<17 lines>...
+        decoupled_weight_decay=decoupled_weight_decay,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/macbook/Desktop/FakeNewsNet-master/practical/.venv/lib/python3.14/site-packages/torch/optim/adam.py", line 544, in _single_tensor_adam
+    denom = (exp_avg_sq.sqrt() / bias_correction2_sqrt).add_(eps)
+             ~~~~~~~~~~~~~~~^^
+RuntimeError: MPS backend out of memory (MPS allocated: 9.13 GiB, other allocations: 12.09 MiB, max allowed: 9.47 GiB). Tried to allocate 376.00 MiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).

@@ -1,0 +1,18 @@
+dataset,model,threshold,accuracy,macro_f1,macro_precision,macro_recall,fake_precision,fake_recall
+fakenewsnet,stage1 text (TF-IDF LR),trained,0.8237,0.7679,0.7591,0.7791,0.6193,0.6932
+fakenewsnet,stage4 text (stack),trained,0.8608,0.809,0.8097,0.8083,0.7119,0.7073
+fakenewsnet,zero-shot NLI (MiniLM),valid 0.38,0.6446,0.5172,0.5171,0.5174,0.2663,0.2721
+fakenewsnet,qwen3:8b zero-shot,argmax (no tuning),0.707,0.6083,0.6061,0.6111,0.3981,0.4262
+fakenewsnet,qwen3:8b zero-shot,valid 0.55,0.7089,0.6082,0.6065,0.6101,0.3998,0.4198
+fakenewsnet,qwen3:8b few-shot,argmax (no tuning),0.7413,0.6247,0.6344,0.6187,0.455,0.3825
+fakenewsnet,qwen3:8b few-shot,valid 0.20,0.7382,0.6378,0.6394,0.6364,0.4543,0.4403
+liar 6-class,stage1 text (TF-IDF LR),trained,0.2496,0.249,0.2472,0.2558,,
+liar binary,stage1 text (6-class collapsed),trained,0.6212,0.6155,0.6154,0.6157,,
+liar 6-class,qwen3:8b zero-shot,argmax,0.2139,0.1067,0.1696,0.1926,,
+liar 6-class,qwen3:8b zero-shot + calibration,valid LR,0.2179,0.2164,0.2225,0.2505,,
+liar binary,qwen3:8b zero-shot + calibration,valid LR,0.6101,0.6033,0.6034,0.6032,,
+liar binary,qwen3:8b zero-shot,argmax collapsed,0.5895,0.4438,0.6672,0.5332,,
+liar 6-class,qwen3:8b few-shot,argmax,0.2187,0.116,0.2245,0.2003,,
+liar 6-class,qwen3:8b few-shot + calibration,valid LR,0.2132,0.2002,0.2199,0.2563,,
+liar binary,qwen3:8b few-shot + calibration,valid LR,0.6094,0.6056,0.6055,0.6067,,
+liar binary,qwen3:8b few-shot,argmax collapsed,0.5856,0.4366,0.6521,0.5289,,

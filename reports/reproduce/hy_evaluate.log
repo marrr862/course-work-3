@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9065.24it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 11262.32it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8275.63it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8823.92it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8683.95it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 9378.12it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 10086.80it/s]
+                                    pipeline  accuracy  macro_f1  macro_precision  macro_recall  fake_precision  fake_recall  delta_vs_deployed_pp  delta_95ci_pp
+                 English original -> stage 4    0.8608    0.8090           0.8097        0.8083          0.7119       0.7073                  4.62   [3.05, 5.94]
+Armenian -> NLLB -> stage 4 (deployed today)    0.8305    0.7628           0.7692        0.7573          0.6575       0.6162                  0.00   [0.00, 0.00]
+                Armenian -> ate2_hy directly    0.8324    0.7548           0.7767        0.7396          0.6850       0.5610                 -0.80  [-2.60, 0.97]
+                 English original -> ate2_hy    0.8006    0.7373           0.7297        0.7472          0.5763       0.6444                 -2.55 [-4.34, -0.58]
+               Armenian -> ate2_mix directly    0.8228    0.7526           0.7580        0.7478          0.6395       0.6033                 -1.02  [-2.51, 0.56]
+                English original -> ate2_mix    0.8577    0.7967           0.8116        0.7848          0.7318       0.6444                  3.39   [1.76, 5.08]
+               Armenian -> xlmr_mix directly    0.8271    0.7497           0.7672        0.7371          0.6662       0.5635                 -1.31  [-2.97, 0.28]
+                English original -> xlmr_mix    0.8459    0.7850           0.7910        0.7797          0.6902       0.6521                  2.22   [0.44, 3.91]

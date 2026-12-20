@@ -24,7 +24,7 @@ with tempfile.TemporaryDirectory(prefix='fake-news-release-') as temporary:
     assert counts and all(count is not None for count in counts)
     print('Archived notebook Run All passed.',flush=True)
     report={'archive_sha256':manifest['sha256'],'independent_directory':True,
-            'tests':'60 passed','notebook_code_cells_executed':len(counts),
+            'tests':[l for l in result.stdout.splitlines() if ' passed' in l][-1].strip(),'notebook_code_cells_executed':len(counts),
             'notebook_errors':0,'seconds':round(time.monotonic()-start,2),
             'environment':'Existing tested Mac Python environment; no claim of fresh OS or Colab validation',
             'status':'passed'}

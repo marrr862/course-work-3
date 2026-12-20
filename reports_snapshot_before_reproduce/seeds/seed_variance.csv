@@ -1,0 +1,5 @@
+model,accuracy_mean,accuracy_std,accuracy_min,accuracy_max,macro_f1_mean,macro_f1_std,macro_f1_min,macro_f1_max,fake_recall_mean,fake_recall_std,fake_recall_min,fake_recall_max,n_seeds
+electra alone,0.8531,0.0031,0.8496,0.8552,0.7971,0.0027,0.7941,0.7993,0.6808,0.0093,0.6701,0.6868,3
+rb_url alone,0.8778,0.0016,0.8762,0.8793,0.8237,0.0034,0.8203,0.8271,0.6731,0.0208,0.6598,0.697,3
+stage4 text (stack),0.8646,0.0042,0.8608,0.8691,0.8096,0.0019,0.8081,0.8118,0.6808,0.0242,0.6598,0.7073,3
+stage4 text+url (stack),0.8856,0.0045,0.8805,0.8892,0.8364,0.0014,0.8354,0.838,0.7022,0.0378,0.6804,0.7458,3

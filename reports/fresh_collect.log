@@ -1,0 +1,26 @@
+true page 1 20 items, kept 20
+true page 2 20 items, kept 20
+mostly-true page 1 20 items, kept 20
+mostly-true page 2 20 items, kept 40
+mostly-true page 3 20 items, kept 52
+half-true page 1 20 items, kept 20
+half-true page 2 20 items, kept 40
+half-true page 3 20 items, kept 60
+half-true page 4 20 items, kept 63
+mostly-false page 1 20 items, kept 20
+mostly-false page 2 19 items, kept 39
+mostly-false page 3 20 items, kept 59
+mostly-false page 4 20 items, kept 77
+mostly-false page 5 20 items, kept 97
+mostly-false page 6 20 items, kept 112
+false page 1 20 items, kept 20
+false page 2 20 items, kept 40
+false page 3 20 items, kept 60
+false page 4 20 items, kept 80
+false page 5 20 items, kept 100
+pants-fire page 1 20 items, kept 20
+pants-fire page 2 20 items, kept 40
+pants-fire page 3 20 items, kept 60
+pants-fire page 4 20 items, kept 80
+pants-fire page 5 20 items, kept 100
+{'barely-true': 100, 'false': 100, 'half-true': 63, 'mostly-true': 52, 'pants-fire': 100, 'true': 20} 2025-01-06 2026-11-18 collected 2026-11-26

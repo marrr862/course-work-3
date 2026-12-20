@@ -1,0 +1,229 @@
+{
+  "runs": [
+    {
+      "model": "electra alone",
+      "seed": 42,
+      "accuracy": 0.8496,
+      "macro_f1": 0.7941,
+      "macro_precision": 0.7943,
+      "macro_recall": 0.794,
+      "fake_precision": 0.6877,
+      "fake_recall": 0.6868
+    },
+    {
+      "model": "rb_url alone",
+      "seed": 42,
+      "accuracy": 0.878,
+      "macro_f1": 0.8271,
+      "macro_precision": 0.8402,
+      "macro_recall": 0.8162,
+      "fake_precision": 0.7735,
+      "fake_recall": 0.697
+    },
+    {
+      "model": "stage4 text (stack)",
+      "seed": 42,
+      "accuracy": 0.8608,
+      "macro_f1": 0.809,
+      "macro_precision": 0.8097,
+      "macro_recall": 0.8083,
+      "fake_precision": 0.7119,
+      "fake_recall": 0.7073
+    },
+    {
+      "model": "stage4 text+url (stack)",
+      "seed": 42,
+      "accuracy": 0.887,
+      "macro_f1": 0.8354,
+      "macro_precision": 0.8616,
+      "macro_recall": 0.8164,
+      "fake_precision": 0.8192,
+      "fake_recall": 0.6804
+    },
+    {
+      "model": "electra alone",
+      "seed": 7,
+      "accuracy": 0.8546,
+      "macro_f1": 0.7993,
+      "macro_precision": 0.8019,
+      "macro_recall": 0.7968,
+      "fake_precision": 0.7026,
+      "fake_recall": 0.6855
+    },
+    {
+      "model": "rb_url alone",
+      "seed": 7,
+      "accuracy": 0.8793,
+      "macro_f1": 0.8236,
+      "macro_precision": 0.8506,
+      "macro_recall": 0.8043,
+      "fake_precision": 0.8031,
+      "fake_recall": 0.6598
+    },
+    {
+      "model": "stage4 text (stack)",
+      "seed": 7,
+      "accuracy": 0.8638,
+      "macro_f1": 0.8081,
+      "macro_precision": 0.8182,
+      "macro_recall": 0.7994,
+      "fake_precision": 0.7367,
+      "fake_recall": 0.6752
+    },
+    {
+      "model": "stage4 text+url (stack)",
+      "seed": 7,
+      "accuracy": 0.8892,
+      "macro_f1": 0.838,
+      "macro_precision": 0.8662,
+      "macro_recall": 0.8178,
+      "fake_precision": 0.8281,
+      "fake_recall": 0.6804
+    },
+    {
+      "model": "electra alone",
+      "seed": 2026,
+      "accuracy": 0.8552,
+      "macro_f1": 0.7978,
+      "macro_precision": 0.8043,
+      "macro_recall": 0.792,
+      "fake_precision": 0.7112,
+      "fake_recall": 0.6701
+    },
+    {
+      "model": "rb_url alone",
+      "seed": 2026,
+      "accuracy": 0.8762,
+      "macro_f1": 0.8203,
+      "macro_precision": 0.8436,
+      "macro_recall": 0.8031,
+      "fake_precision": 0.789,
+      "fake_recall": 0.6624
+    },
+    {
+      "model": "stage4 text (stack)",
+      "seed": 2026,
+      "accuracy": 0.8691,
+      "macro_f1": 0.8118,
+      "macro_precision": 0.8302,
+      "macro_recall": 0.7976,
+      "fake_precision": 0.7637,
+      "fake_recall": 0.6598
+    },
+    {
+      "model": "stage4 text+url (stack)",
+      "seed": 2026,
+      "accuracy": 0.8805,
+      "macro_f1": 0.8358,
+      "macro_precision": 0.8372,
+      "macro_recall": 0.8345,
+      "fake_precision": 0.7545,
+      "fake_recall": 0.7458
+    }
+  ],
+  "summary": [
+    {
+      "model": "electra alone",
+      "accuracy_mean": 0.8531,
+      "accuracy_std": 0.0031,
+      "accuracy_min": 0.8496,
+      "accuracy_max": 0.8552,
+      "macro_f1_mean": 0.7971,
+      "macro_f1_std": 0.0027,
+      "macro_f1_min": 0.7941,
+      "macro_f1_max": 0.7993,
+      "fake_recall_mean": 0.6808,
+      "fake_recall_std": 0.0093,
+      "fake_recall_min": 0.6701,
+      "fake_recall_max": 0.6868,
+      "n_seeds": 3
+    },
+    {
+      "model": "rb_url alone",
+      "accuracy_mean": 0.8778,
+      "accuracy_std": 0.0016,
+      "accuracy_min": 0.8762,
+      "accuracy_max": 0.8793,
+      "macro_f1_mean": 0.8237,
+      "macro_f1_std": 0.0034,
+      "macro_f1_min": 0.8203,
+      "macro_f1_max": 0.8271,
+      "fake_recall_mean": 0.6731,
+      "fake_recall_std": 0.0208,
+      "fake_recall_min": 0.6598,
+      "fake_recall_max": 0.697,
+      "n_seeds": 3
+    },
+    {
+      "model": "stage4 text (stack)",
+      "accuracy_mean": 0.8646,
+      "accuracy_std": 0.0042,
+      "accuracy_min": 0.8608,
+      "accuracy_max": 0.8691,
+      "macro_f1_mean": 0.8096,
+      "macro_f1_std": 0.0019,
+      "macro_f1_min": 0.8081,
+      "macro_f1_max": 0.8118,
+      "fake_recall_mean": 0.6808,
+      "fake_recall_std": 0.0242,
+      "fake_recall_min": 0.6598,
+      "fake_recall_max": 0.7073,
+      "n_seeds": 3
+    },
+    {
+      "model": "stage4 text+url (stack)",
+      "accuracy_mean": 0.8856,
+      "accuracy_std": 0.0045,
+      "accuracy_min": 0.8805,
+      "accuracy_max": 0.8892,
+      "macro_f1_mean": 0.8364,
+      "macro_f1_std": 0.0014,
+      "macro_f1_min": 0.8354,
+      "macro_f1_max": 0.838,
+      "fake_recall_mean": 0.7022,
+      "fake_recall_std": 0.0378,
+      "fake_recall_min": 0.6804,
+      "fake_recall_max": 0.7458,
+      "n_seeds": 3
+    }
+  ],
+  "validation_history": {
+    "electra seed 42": [
+      0.7573,
+      0.7968,
+      0.8041,
+      0.8013
+    ],
+    "electra seed 7": [
+      0.7543,
+      0.7983,
+      0.8019,
+      0.8008
+    ],
+    "electra seed 2026": [
+      0.7742,
+      0.8041,
+      0.8063,
+      0.8016
+    ],
+    "rb_url seed 42": [
+      0.7488,
+      0.8275,
+      0.8326,
+      0.8268
+    ],
+    "rb_url seed 7": [
+      0.7899,
+      0.8288,
+      0.8217,
+      0.8269
+    ],
+    "rb_url seed 2026": [
+      0.7966,
+      0.8362,
+      0.8257,
+      0.8323
+    ]
+  },
+  "note": "std is the sample standard deviation over seeds; seed 42 = the published run."
+}

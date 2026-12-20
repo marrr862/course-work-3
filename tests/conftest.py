@@ -22,6 +22,11 @@ REQUIRED_PATHS = [
 ]
 
 HEAVY_TESTS = {
+    'test_new_experiments.py': {
+        'test_warm_up_runs_requests_and_reports_in_health',
+        'test_armenian_mode_is_used_only_for_armenian_headlines',
+        'test_armenian_mode_reports_missing_models',
+    },
     'test_advanced_models.py': {
         'test_embeddings_invariant_to_padding_and_batch_neighbors',
         'test_active_model_metrics_match_saved_predictions',

@@ -1,0 +1,35 @@
+{
+  "model": "microsoft/deberta-v3-base",
+  "input": "title",
+  "seed": 42,
+  "classes": [
+    "fake",
+    "real"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.7521,
+      "mean_loss": 0.4807,
+      "seconds": 851.1
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.8126,
+      "mean_loss": 0.3406,
+      "seconds": 777.3
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.8125,
+      "mean_loss": 0.2564,
+      "seconds": 945.9
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.8104,
+      "mean_loss": 0.1924,
+      "seconds": 833.5
+    }
+  ]
+}

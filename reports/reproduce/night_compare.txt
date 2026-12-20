@@ -1,0 +1,6 @@
+reproduce.sh exit code: 0 (0 = all steps and tests passed)
+finished: 2026-11-25 01:32
+
+Reports that changed compared with the snapshot (csv/json):
+Files reports_snapshot_before_reproduce/translation/round_trip_metrics.json and reports/translation/round_trip_metrics.json differ
+none

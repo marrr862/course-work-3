@@ -1,0 +1,35 @@
+{
+  "model": "Metric-AI/armenian-text-embeddings-2-large",
+  "input": "title_mix",
+  "seed": 42,
+  "classes": [
+    "fake",
+    "real"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.7646,
+      "mean_loss": 0.4755,
+      "seconds": 4403.1
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.7625,
+      "mean_loss": 0.3324,
+      "seconds": 3272.2
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.7693,
+      "mean_loss": 0.2157,
+      "seconds": 2956.5
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.762,
+      "mean_loss": 0.1299,
+      "seconds": 2964.2
+    }
+  ]
+}

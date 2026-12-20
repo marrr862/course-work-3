@@ -1,0 +1,35 @@
+{
+  "model": "FacebookAI/xlm-roberta-base",
+  "input": "title_mix",
+  "seed": 2026,
+  "classes": [
+    "fake",
+    "real"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.7223,
+      "mean_loss": 0.5461,
+      "seconds": 914.4
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.7476,
+      "mean_loss": 0.4282,
+      "seconds": 874.7
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.7504,
+      "mean_loss": 0.359,
+      "seconds": 828.3
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.751,
+      "mean_loss": 0.2925,
+      "seconds": 970.0
+    }
+  ]
+}

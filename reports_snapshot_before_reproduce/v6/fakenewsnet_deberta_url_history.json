@@ -1,0 +1,23 @@
+{
+  "model": "microsoft/deberta-v3-base",
+  "input": "url_title",
+  "seed": 42,
+  "classes": [
+    "fake",
+    "real"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.7425,
+      "mean_loss": 0.4817,
+      "seconds": 939.0
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.8396,
+      "mean_loss": 0.3195,
+      "seconds": 893.0
+    }
+  ]
+}

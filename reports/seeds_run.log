@@ -1,0 +1,20 @@
+fakenewsnet_electra_s7 EPOCH {"epoch": 1, "val_macro_f1": 0.7543, "mean_loss": 0.5008, "seconds": 565.6}
+fakenewsnet_electra_s7 EPOCH {"epoch": 2, "val_macro_f1": 0.7983, "mean_loss": 0.3738, "seconds": 422.5}
+fakenewsnet_electra_s7 EPOCH {"epoch": 3, "val_macro_f1": 0.8019, "mean_loss": 0.2978, "seconds": 429.9}
+fakenewsnet_electra_s7 EPOCH {"epoch": 4, "val_macro_f1": 0.8008, "mean_loss": 0.2336, "seconds": 405.8}
+fakenewsnet_electra_s7 BEST val macro-F1 0.8019
+fakenewsnet_rb_url_s7 EPOCH {"epoch": 1, "val_macro_f1": 0.7899, "mean_loss": 0.4617, "seconds": 2145.3}
+fakenewsnet_rb_url_s7 EPOCH {"epoch": 2, "val_macro_f1": 0.8288, "mean_loss": 0.323, "seconds": 2048.6}
+fakenewsnet_rb_url_s7 EPOCH {"epoch": 3, "val_macro_f1": 0.8217, "mean_loss": 0.2491, "seconds": 10530.2}
+fakenewsnet_rb_url_s7 EPOCH {"epoch": 4, "val_macro_f1": 0.8269, "mean_loss": 0.1879, "seconds": 526.1}
+fakenewsnet_rb_url_s7 BEST val macro-F1 0.8288
+fakenewsnet_electra_s2026 EPOCH {"epoch": 1, "val_macro_f1": 0.7742, "mean_loss": 0.5012, "seconds": 309.8}
+fakenewsnet_electra_s2026 EPOCH {"epoch": 2, "val_macro_f1": 0.8041, "mean_loss": 0.3717, "seconds": 313.3}
+fakenewsnet_electra_s2026 EPOCH {"epoch": 3, "val_macro_f1": 0.8063, "mean_loss": 0.2897, "seconds": 326.8}
+fakenewsnet_electra_s2026 EPOCH {"epoch": 4, "val_macro_f1": 0.8016, "mean_loss": 0.2271, "seconds": 333.9}
+fakenewsnet_electra_s2026 BEST val macro-F1 0.8063
+fakenewsnet_rb_url_s2026 EPOCH {"epoch": 1, "val_macro_f1": 0.7966, "mean_loss": 0.4598, "seconds": 532.4}
+fakenewsnet_rb_url_s2026 EPOCH {"epoch": 2, "val_macro_f1": 0.8362, "mean_loss": 0.3239, "seconds": 644.2}
+fakenewsnet_rb_url_s2026 EPOCH {"epoch": 3, "val_macro_f1": 0.8257, "mean_loss": 0.2408, "seconds": 563.8}
+fakenewsnet_rb_url_s2026 EPOCH {"epoch": 4, "val_macro_f1": 0.8323, "mean_loss": 0.1828, "seconds": 564.3}
+fakenewsnet_rb_url_s2026 BEST val macro-F1 0.8362

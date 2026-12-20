@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9675.95it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fnn_coaid_plain_rb_title device mps model roberta-base input title train 18709
+fnn_coaid_plain_rb_title epoch 1 step 0 / 585 loss 0.7777
+fnn_coaid_plain_rb_title epoch 1 step 100 / 585 loss 0.3841
+fnn_coaid_plain_rb_title epoch 1 step 200 / 585 loss 0.5256
+fnn_coaid_plain_rb_title epoch 1 step 300 / 585 loss 0.2266
+fnn_coaid_plain_rb_title epoch 1 step 400 / 585 loss 0.2397
+fnn_coaid_plain_rb_title epoch 1 step 500 / 585 loss 0.5561
+fnn_coaid_plain_rb_title EPOCH {"epoch": 1, "val_macro_f1": 0.8235, "mean_loss": 0.4497, "seconds": 369.1}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.80it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.78it/s]
+fnn_coaid_plain_rb_title epoch 2 step 0 / 585 loss 0.1969
+fnn_coaid_plain_rb_title epoch 2 step 100 / 585 loss 0.5676
+fnn_coaid_plain_rb_title epoch 2 step 200 / 585 loss 0.4823
+fnn_coaid_plain_rb_title epoch 2 step 300 / 585 loss 0.315
+fnn_coaid_plain_rb_title epoch 2 step 400 / 585 loss 0.4891
+fnn_coaid_plain_rb_title epoch 2 step 500 / 585 loss 0.3003
+fnn_coaid_plain_rb_title EPOCH {"epoch": 2, "val_macro_f1": 0.832, "mean_loss": 0.3188, "seconds": 404.5}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.73it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.72it/s]
+fnn_coaid_plain_rb_title epoch 3 step 0 / 585 loss 0.3521
+fnn_coaid_plain_rb_title epoch 3 step 100 / 585 loss 0.1047
+fnn_coaid_plain_rb_title epoch 3 step 200 / 585 loss 0.3452
+fnn_coaid_plain_rb_title epoch 3 step 300 / 585 loss 0.4171
+fnn_coaid_plain_rb_title epoch 3 step 400 / 585 loss 0.3144
+fnn_coaid_plain_rb_title epoch 3 step 500 / 585 loss 0.0888
+fnn_coaid_plain_rb_title EPOCH {"epoch": 3, "val_macro_f1": 0.8191, "mean_loss": 0.2446, "seconds": 419.8}
+fnn_coaid_plain_rb_title epoch 4 step 0 / 585 loss 0.1135
+fnn_coaid_plain_rb_title epoch 4 step 100 / 585 loss 0.1072
+fnn_coaid_plain_rb_title epoch 4 step 200 / 585 loss 0.1975
+fnn_coaid_plain_rb_title epoch 4 step 300 / 585 loss 0.3319
+fnn_coaid_plain_rb_title epoch 4 step 400 / 585 loss 0.2215
+fnn_coaid_plain_rb_title epoch 4 step 500 / 585 loss 0.1204
+fnn_coaid_plain_rb_title EPOCH {"epoch": 4, "val_macro_f1": 0.8261, "mean_loss": 0.1874, "seconds": 475.6}
+fnn_coaid_plain_rb_title BEST val macro-F1 0.832

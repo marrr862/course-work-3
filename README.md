@@ -1,6 +1,6 @@
 # Կեղծ լուրերի հայտնաբերման և ճշգրտման համակարգ
 
-> **Repository contents.** The code, tests, notebook (`Final_Practical.ipynb`), datasets, results (`reports/`) and the final course work (`deliverables/Կուրսային աշխատանք 3 (փուլ 5).docx` and `.pdf`) are included. The Python environment and the large neural models (fine-tuned MiniLM, RoBERTa, ELECTRA, DeBERTa NLI, NLLB-200, about 5 GB) are not, because of GitHub's file-size limits. Only small models (`models/*.joblib`, stages 1–4 without neural weights) are included. To rebuild the rest, follow the commands below (`fakenews.train`, `setup_encoder`, `optimize`, `setup_verifier`, `improve_v2`, `train_large`, `train_transformer`, `stack_v4 --build`, `translate --download`).
+> **Պահոցի պարունակությունը։** Ներառված են կոդը, թեստերը, notebook-ը (`Final_Practical.ipynb`), տվյալները, արդյունքները (`reports/`) և հանձնվող կուրսային աշխատանքը՝ մեկ Word փաստաթուղթ, 30 էջ (`deliverables/Հանձնում/Կուրսային աշխատանք 3 – Ղազարյան Մարիամ.docx`), ընդլայնված տարբերակը (`deliverables/Կուրսային աշխատանք 3 (փուլ 8).docx`, 60 էջ), պաշտպանության սլայդները, իսկ նախորդ տարբերակները՝ `deliverables/archive/`։ Python միջավայրը և մեծ նեյրոնային մոդելները (ուսուցված MiniLM, RoBERTa, ELECTRA, DeBERTa NLI, NLLB-200, մոտ 5 ԳԲ) ներառված չեն GitHub-ի ֆայլերի չափի սահմանափակման պատճառով․ պահոցում են միայն փոքր մոդելները (`models/*.joblib`, փուլեր 1–4 առանց նեյրոնային կշիռների)։ Մնացածը վերականգնելու համար՝ `./reproduce.command full` (տե՛ս «Վերարտադրում» բաժինը)։
 
 
 **Հիմնական գործարկում՝ START_HERE_HY.md → open_notebook.command → Final_Practical.ipynb։** Notebook-ը սկզբից մինչև վերջ գործարկված է։ Պատրաստի վեբ ցուցադրությունը՝ start.command։
@@ -20,6 +20,8 @@
 
 **FakeNewsNet։** Փուլ 4-ից փուլ 5 աճը ստացվում է թվիթների տարածման հատկանիշներից, որոնք նոր լուրի համար հասանելի չեն, ուստի API-ում աշխատում է փուլ 4-ը։ Շփոթության մատրիցները՝ `reports/fakenewsnet/confusion_matrix.png`, `reports/liar/confusion_matrix.png`, `reports/v5/fig_confusion_v4_v5.png`։
 
+**Թարմ տվյալներով ստուգումներ (փուլեր 7–8)։** PolitiFact 2025–2026 թթ. 423 պնդումներում (ուսուցում՝ մինչև 2024-ի վերջը) RoBERTa-ն ստանում է 34.56 ± 2.00% macro-F1 երեք seed-ով, նախկին մոդելը՝ 27.58%։ CoAID-ում 97.38%-ը ոճական արտեֆակտ էր, մաքրված տվյալներով՝ 91.82%։ Մանրամասները՝ «Փուլեր 7–8» բաժնում։
+
 ## Արագ մեկնարկ
 
 Տերմինալում՝
@@ -38,11 +40,19 @@ cd course-work-3   # the cloned repository folder
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m fakenews.train   # uses data/raw/liar and data/raw/fakenewsnet by default
-.venv/bin/python -m pytest -q   # առանց մեծ մոդելների՝ 96 passed, 16 skipped
+.venv/bin/python -m fakenews.train --liar /Users/macbook/Desktop/liar_dataset --fakenews /Users/macbook/Desktop/FakeNewsNet-master/dataset
+.venv/bin/python -m pytest -q
 ```
 
 Փորձարկված միջավայրի ճշգրիտ փաթեթները՝ `requirements.txt`, Python տարբերակն ու տվյալների SHA-256-երը՝ `reports/reproducibility.json`։ Ուսուցումն աշխատում է CPU-ով։ `train.command`-ը կատարում է նույն ուսուցումը լռելյայն հարակից պանակներով։
+
+**Մեկ հրամանով ամբողջ ընթացակարգը** (`tools/reproduce.sh`, յուրաքանչյուր քայլի log-ը՝ `reports/reproduce/`, առաջին սխալի դեպքում կանգ է առնում)․
+
+```bash
+./reproduce.command            # միայն վերլուծություն պահպանված կանխատեսումներից (~1–2 ժամ)
+./reproduce.command full       # նախ փուլեր 1–5-ի ամբողջական ուսուցումը, հետո վերլուծությունը (~10+ ժամ M4-ի վրա)
+./reproduce.command tests      # միայն թեստերը
+```
 
 ## Կառուցվածք
 
@@ -52,8 +62,7 @@ python3 -m venv .venv
 - `fakenews/app.py`, `index.html` — ծառայություն և միջերես։
 - `fakenews/verify.py`, `sources.py` — NLI, աղբյուրների ստացում և նոր պնդումների ուղղում։
 - `fakenews/setup_verifier.py`, `evaluate_verifier.py` — մոդելի տեղադրում և առանձին գնահատում։
-- `models/` — փուլեր 1–4-ի փոքր joblib մոդելները (`liar*`, `fakenewsnet*`) և `active_models.json`։ Նեյրոնային կշիռները git-ում չեն, վերակառուցվում են ստորև նշված հրամաններով։ Մի բեռնեք անվստահելի joblib ֆայլեր։
-- `tools/` — Word/PDF փաստաթղթերի, notebook-ի և նկարների կառուցման օգնական սկրիպտներ։
+- `models/` — երկու ուսուցված մոդել։ Մի բեռնեք անվստահելի joblib ֆայլեր։
 - `reports/` — տվյալների աուդիտ, բաժանման մանիֆեստ, համեմատություններ, կանխատեսումներ, սխալներ, գրաֆիկներ, չափումներ և վերարտադրման տվյալներ։
 - `PRACTICAL_REPORT_HY.md` — գործնական արդյունքների հայերեն բացատրություն՝ հետագա Word փաստաթղթի հիմք։
 - `experiments.ipynb` — պատրաստի արդյունքների ուսումնասիրման նոթատետր։
@@ -99,10 +108,10 @@ NLI մոդելը մոտ 0.6 GB է և տեղադրվում է տեղային `mod
 - Առաջարկվել է վեց ուղղում. վեցն էլ հերքվող պնդումների համար են և բառացի պահպանել են աղբյուրի հատվածը։ Սա փոքր նմուշ է, ոչ 100% ընդհանուր որակի ապացույց։
 - Մեկ սխալ հաստատում կա՝ `Mercury has a moon.`։ Ամբողջ սխալների ցանկը՝ `reports/verification/errors.json`։
 - 20 ձեռքով վերաշարադրված արխիվային հարցման որոնումը՝ Recall@1=80%, Recall@5=100%։
-- Ամբողջական միջավայրում անցել են բոլոր 112 ավտոմատ թեստերը և բրաուզերի փորձարկումը։ Թարմ clone-ում, առանց մեծ մոդելների, 96 թեստն անցնում է, իսկ 16-ը, որոնք պահանջում են torch և մեծ մոդելներ, ինքնաբերաբար բաց են թողնվում (`tests/conftest.py`)։
+- Ամբողջական միջավայրում անցնում են բոլոր 222 ավտոմատ թեստերը և բրաուզերի փորձարկումը։ Թարմ clone-ում, առանց մեծ մոդելների, 200 թեստն անցնում է, իսկ 22-ը ինքնաբերաբար բաց է թողնվում (`tests/conftest.py`)։
 - Առցանց ստուգումը իրականում փորձարկվել է Ֆրանսիայի մայրաքաղաքի ճիշտ և սխալ պնդումներով՝ `reports/live_verification.json`։
 
-Աղբյուրները կարող են հնանալ, որոնումն ու NLI-ն կարող են սխալվել, իսկ կորպուսից դուրս կամ բարդ պնդումները կարող են մնալ չստուգված։ Մոդելները հայերենով չեն ուսուցանվել․ հայերեն և ռուսերեն տեքստը մեքենայական թարգմանվում է, ինչը կարող է փոխել արդյունքը։ Google Fact Check-ի ընտրովի միակցիչի համար անհրաժեշտ է `GOOGLE_FACT_CHECK_API_KEY`․ այն իրական բանալիով չի փորձարկվել և չի պահանջվում հիմնական շղթայի համար։
+Աղբյուրները կարող են հնանալ, որոնումն ու NLI-ն կարող են սխալվել, իսկ կորպուսից դուրս կամ բարդ պնդումները կարող են մնալ չստուգված։ Մոդելները հայերենով չեն ուսուցանվել․ հայերեն և ռուսերեն տեքստը մեքենայական թարգմանվում է, ինչը կարող է փոխել արդյունքը։ Google Fact Check-ի ընտրովի միակցիչի համար անհրաժեշտ է `GOOGLE_FACT_CHECK_API_KEY`․ այն իրական բանալիով չի փորձարկվել և չի պահանջվում հիմնական շղթայի համար։ Ինտերնետում ինքնաշխատ որոնումը (Google News, լրատվամիջոցների RSS, Wikipedia, Google Fact Check) լռելյայն անջատված է․ կայքը և բոտը պատասխանում են միայն ուսուցված մոդելներով և տեղային արխիվով։ Որոնումը միացնելու համար սերվերը գործարկիր `LIVE_SEARCH=1` միջավայրի փոփոխականով։
 
 ## Միջերեսի փորձարկում
 
@@ -213,6 +222,33 @@ FakeNewsNet-ի `tweet_ids` սյունակից, առանց Twitter API-ի, Snowfl
 .venv/bin/python -m fakenews.error_analysis    # սխալներ, տրամաչափում, գրաֆիկներ
 ```
 
+**Աուդիտ** (`reports/v5_audit/RESULTS_RU.md`)․ ժամանակային բաժանման վրա 24 ժամվա հատկանիշները կայուն են (macro-F1 80.2% → 80.1%), իսկ անսահմանափակ պատուհանի հատկանիշները կորցնում են 4.6 տոկոսային կետ՝ տվյալների հավաքման պատուհանի արտեֆակտի պատճառով։ Հիմնական արդյունքը՝ «առաջին 24 ժամ» տարբերակը։
+
+```bash
+.venv/bin/python -m fakenews.social_audit      # reports/v5_audit/, ~40 րոպե
+```
+
+### Համեմատություն LLM-ի հետ
+
+Տեղային `qwen3:8b` (Ollama) zero-shot և few-shot, նույն թեստային բաժանման վրա, միայն տեքստով (`reports/llm/RESULTS_RU.md`)։ FakeNewsNet macro-F1՝ 63.78% (few-shot) փուլ 4-ի 80.90%-ի դիմաց, LIAR 6 դաս՝ 21.64% (կալիբրացիայով) փուլ 1-ի 24.90%-ի դիմաց։ PolitiFact-ում LLM-ը չի զիջում (77.94% vs 75.09%, 147 օրինակ), GossipCop-ում զգալիորեն զիջում է։
+
+```bash
+ollama pull qwen3:8b
+.venv/bin/python -m fakenews.llm_baseline      # reports/llm/, ~2 ժամ
+```
+
+### Վիճակագրական նշանակալիություն, կայունություն և լրացուցիչ փորձեր
+
+- **ՄակՆեմարի թեստ** (`reports/significance/`)․ տեքստային աճը ապահովում է միայն TF-IDF → նեյրոնային անցումը, իսկ փուլեր 2–4-ի տեքստային տարբերակները անտարբերելի են։ Նշանակալի են հղումը (+2.6 տ.կ.) և տարածման 24 ժամը (+6.1 տ.կ.)։
+- **Seed-եր** (`reports/seeds/`, 42/7/2026)․ փուլ 4՝ 80.96 ± 0.19% (տեքստ), 83.64 ± 0.14% (տեքստ + հղում)։
+- **Լրացուցիչ փորձեր** (`reports/extra/RESULTS_RU.md`)․ ուսուցման կոր, աղավաղումների նկատմամբ կայունություն (հղումով մոդելը կորցնում է ≤1 տ.կ., առանց հղման՝ 69.9%), մետա-մոդելի բաղադրիչների SHAP և ablation, GossipCop ↔ PolitiFact տեղափոխում (≈ պատահական մակարդակ)։
+
+```bash
+.venv/bin/python -m fakenews.significance        # reports/significance/
+.venv/bin/python -m fakenews.seed_variance       # reports/seeds/ (նախ՝ seed-երով ուսուցում, տե՛ս ֆայլի docstring-ը)
+.venv/bin/python -m fakenews.extra_experiments   # reports/extra/, ~1.5 ժամ CPU-ով
+```
+
 ### Հայերեն և ռուսերեն մուտք
 
 Լեզուն որոշվում է այբուբենով, իսկ թարգմանությունը կատարվում է տեղում՝ `facebook/nllb-200-distilled-600M` մոդելով (`models/mt_nllb`)։ Պատասխանում վերադարձվում են `detected_language`, `translated_text` և `analyzed_text` դաշտերը։ Շրջադարձային գնահատում (300 թեստային վերնագիր, EN → HY/RU → EN)՝ macro-F1 82.50% (անգլերեն), 78.13% (հայերեն), 79.90% (ռուսերեն)։
@@ -231,18 +267,16 @@ FakeNewsNet-ի `tweet_ids` սյունակից, առանց Twitter API-ի, Snowfl
 1. @BotFather-ով ստեղծիր բոտ և token-ը գրիր `.env` ֆայլում՝ `TELEGRAM_BOT_TOKEN=...` (ֆայլը git-ում չի պահվում)։
 2. Գործարկիր `./telegram_bot.command` կամ `.venv/bin/python -m fakenews.telegram_bot`։
 3. Ինքնաշխատ գործարկման համար՝ `bash tools/install_bot_service.sh`։ Մուտք գործելիս բոտը բացվում է Terminal-ում (`tools/bot_forever.command`), կանգ առնելու դեպքում վերագործարկվում է և թույլ չի տալիս Mac-ին քնել։ Հեռացնել՝ `bash tools/install_bot_service.sh remove`։
-4. Բոտը աղբյուր նշում է միայն այն դեպքում, երբ աղբյուրը իսկապես հաստատել կամ հերքել է պնդումը։ Բացի այդ, այն Google News-ում (առանց API բանալու) որոնում է այս թեմայով թարմ հրապարակումներ և ցույց է տալիս միայն այն հոդվածները, որոնց վերնագրում կան պնդման հիմնական բառերի մեծ մասը (`fakenews/news_search.py`)։ Սա որոնում է, ոչ թե ստուգում։ Անջատել՝ `NEWS_SEARCH=0`։
-5. Հրապարակված փաստաստուգումներ մինչև այսօր (`fakenews/factcheck_search.py`)՝ Google Fact Check Tools API-ով (PolitiFact, Snopes, Reuters, AFP և այլն, թարմացվում է ամեն օր)։ Բոտը ցույց է տալիս միայն այն ստուգումները, որոնց պնդումը պարունակում է հաղորդագրության հիմնական բառերի մեծ մասը, յուրաքանչյուրի համար՝ փաստաստուգողի սեփական գնահատականը, հրատարակիչը, ամսաթիվը և հղումը։ Անհրաժեշտ է անվճար բանալի՝ Google Cloud Console → «Fact Check Tools API»-ի միացում → Credentials → API key, որը գրվում է `.env` ֆայլում՝ `GOOGLE_FACT_CHECK_API_KEY=...`։ Առանց բանալու այս բաժինը չի ցուցադրվում։
 
 Բոտը ընդունում է վերնագիր անգլերեն, հայերեն կամ ռուսերեն (ցանկության դեպքում՝ հղումով) և հայերենով վերադարձնում է թարգմանությունը, դասակարգումը, ամենաազդեցիկ բառերը, աղբյուրներով ստուգումը և արխիվային համընկնումը։ `/liar <պնդում>` հրամանը գնահատում է քաղաքական պնդումը։ Բոտն աշխատում է long polling-ով, հաղորդագրությունները չի պահում։
 
-### Reliability modes and scientific evidence
+### Որոշման ռեժիմներ և գիտական ապացույցներ
 
-The default FakeNewsNet threshold remains 0.50. `decision_mode` on `/analyze` also accepts `balanced` (0.47) or `high_recall` (0.30). Thresholds were selected on validation only. The high-recall mode catches more fake headlines but raises more false alarms; model scores are not calibrated truth probabilities. See `reports/reliability/decision_modes_test.json` for the full tradeoff. Coverage curves are descriptive and are not deployed as confidence guarantees.
+FakeNewsNet-ի լռելյայն շեմը մնում է 0.50։ `/analyze`-ի `decision_mode` դաշտը ընդունում է նաև `balanced` (0.47) և `high_recall` (0.30) արժեքները։ Շեմերն ընտրվել են միայն validation-ի վրա։ `high_recall` ռեժիմը հայտնաբերում է ավելի շատ կեղծ վերնագրեր, բայց տալիս է ավելի շատ կեղծ ահազանգեր․ մոդելի գնահատականները ճշմարտության կալիբրացված հավանականություններ չեն։ Ամբողջական համեմատությունը՝ `reports/reliability/decision_modes_test.json`։ Ծածկույթի կորերը նկարագրական են և որպես վստահության երաշխիք չեն օգտագործվում։
 
-`/verify-science` accepts one English scientific claim (up to 100 words), searches 5,183 fixed SciFact abstracts, and evaluates source support/contradiction. Source links open local corpus abstracts with dataset provenance. It does not generate replacement scientific claims. This is a fixed research corpus, not a current-news or clinical service. The scientific model is separate from the general NASA/Wikipedia verifier.
+`/verify-science`-ը ընդունում է մեկ անգլերեն գիտական պնդում (մինչև 100 բառ), որոնում է SciFact-ի 5183 ֆիքսված ամփոփագրերում և գնահատում՝ աղբյուրը հաստատում է, թե հերքում պնդումը։ Աղբյուրների հղումները բացում են տեղային ամփոփագրերը՝ տվյալների ծագման նշումով։ Փոխարինող գիտական պնդումներ չեն գեներացվում։ Սա ֆիքսված հետազոտական կորպուս է, ոչ թե ընթացիկ լուրերի կամ կլինիկական ծառայություն։ Գիտական մոդելը առանձնացված է NASA/Wikipedia ընդհանուր ստուգիչից։
 
-Reproduce after installing the original NLI and MiniLM assets:
+Վերարտադրում (բնօրինակ NLI և MiniLM մոդելները տեղադրելուց հետո)․
 
 ```sh
 .venv/bin/python -m fakenews.setup_science
@@ -253,11 +287,26 @@ Reproduce after installing the original NLI and MiniLM assets:
 .venv/bin/python -m fakenews.reliability_modes
 ```
 
-Use a fresh experiment output directory when changing weights or data: benchmark score files are cached. Official SciFact train is split into 659 training and 150 tuning claims. Official dev (300 claims) is reserved as this project's final holdout; it is public, and pretraining overlap is unknown. Reported claim-level scoring is not the official SciFact evidence-set leaderboard metric. Retrieval never receives gold evidence IDs. Assumed-neutral non-gold training passages may contain unannotated evidence.
+Կշիռները կամ տվյալները փոխելիս օգտագործիր նոր ելքային պանակ․ benchmark-ի գնահատականները պահվում են cache-ում։ SciFact-ի պաշտոնական train-ը բաժանված է 659 ուսուցման և 150 կարգավորման պնդումների։ Պաշտոնական dev-ը (300 պնդում) պահված է որպես այս նախագծի վերջնական holdout․ այն հանրային է, և նախնական ուսուցման մեջ դրա առկայությունը հայտնի չէ։ Ներկայացված գնահատումը պնդման մակարդակում է և չի համընկնում SciFact-ի պաշտոնական evidence-set չափանիշի հետ։ Որոնման փուլը երբեք չի ստանում ճիշտ ապացույցների ID-ները։ Ուսուցման «չեզոք» համարված հատվածները կարող են պարունակել չնշված ապացույցներ։
 
-Context-window and refreshed-source experiments did not improve the small general-verifier test. They remain experimental and are not the default `/verify` path. Original source snapshots and models are preserved.
+Համատեքստային պատուհանի և թարմացված աղբյուրների փորձերը չբարելավեցին ընդհանուր ստուգիչի փոքր թեստային արդյունքը։ Դրանք մնում են փորձնական և լռելյայն `/verify` ուղում չեն օգտագործվում։ Բնօրինակ աղբյուրներն ու մոդելները պահպանված են։
 
-### Փուլ 6՝ LIAR-PLUS հիմնավորումներ (հետազոտական)
+### Փուլեր 7–8՝ թարմ տվյալներ, «վստահ չեմ» պատասխան, CoAID և հայերեն մոդելներ
+
+- **PolitiFact 2025–2026** (`reports/politifact2026/`, `reports/politifact2026_seeds/`)․ PolitiFact-ի 26 084 պնդում՝ 2007–2026, բաժանում ըստ ժամանակի (ուսուցում մինչև 2024-ի վերջը, թեստ՝ 2025 թ. հուլիս – 2026 թ. նոյեմբեր, 423 պնդում)։ RoBERTa (տեքստ + հեղինակ)՝ 34.56 ± 2.00% macro-F1 երեք seed-ով (42՝ 35.53%, 7՝ 35.90%, 2026՝ 32.26%), նախկին LIAR մոդելը՝ 27.58%, TF-IDF-ը՝ 29.26%։ Սա է հիմա աշխատում կայքում և բոտում։
+- **«Վստահ չեմ» պատասխան** (`reports/politifact2026_uncertain/`)․ 0.85 վստահության շեմով մոդելը պատասխանում է պնդումների 57%-ին՝ «կեղծ / ճիշտ» 90.0% ճշգրտությամբ (95% Վիլսոն՝ 85.6–93.2%)։ Շեմը ժամանակի հետ շեղվում է, ուստի ֆունկցիան միացված չէ։
+- **CoAID (COVID-19)** (`reports/coaid/`)․ 97.38%-ը ոճական արտեֆակտ էր (միայն կետադրությամբ ու երկարությամբ մոդելը՝ 91.4%)։ Ոճական հուշումները հեռացնելուց հետո՝ 91.82% [87.5–95.6]։
+- **Հայերեն մոդելներ** (`reports/armenian/`)․ NLLB թարգմանություն + փուլ 4՝ 76.28%, XLM-R՝ 74.97%, ATE-2՝ 75.48%, թարգմանություն + XLM-R՝ 77.59% (+1.31, p = 0.023 առանց բազմակի համեմատությունների ուղղման)։ Անգլերենով՝ 80.90%։
+
+```bash
+.venv/bin/python -m fakenews.politifact2026          # reports/politifact2026/ (հին մոդելը՝ legacy_liar_model()-ով)
+.venv/bin/python -m fakenews.politifact2026_seeds    # reports/politifact2026_seeds/
+.venv/bin/python -m fakenews.selective               # reports/politifact2026_uncertain/selective.csv
+.venv/bin/python -m fakenews.coaid                   # reports/coaid/
+.venv/bin/python -m fakenews.armenian                # reports/armenian/
+```
+
+### Լրացուցիչ փորձ Ա՝ LIAR-PLUS հիմնավորումներ (հետազոտական)
 
 LIAR-PLUS-ը (Alhindi et al., 2018) յուրաքանչյուր LIAR պնդմանը կցում է PolitiFact-ի եզրակացության հոդվածից արտահանված հիմնավորումը։ Ներբեռնվել են նաև `val2.tsv` և `test2.tsv` ֆայլերը (`data/liar_plus/`), հիմնավորումը միացվել է ըստ պնդման id-ի, իսկ փուլ 1-ի մաքրված բաժանումները մնացել են անփոփոխ (հիմնավորում ունի գրառումների 99%-ից ավելին)։ Մոդելը՝ TF-IDF + լոգիստիկ ռեգրեսիա, C-ն ընտրված է միայն validation macro-F1-ով։
 
@@ -291,7 +340,7 @@ LIAR-PLUS-ը (Alhindi et al., 2018) յուրաքանչյուր LIAR պնդման
 
 Validation-ով ընտրված տարբերակը համադրությունն է (test macro-F1՝ 29.03%), որը փուլ 4-ից բարձր է 0.16 տոկոսային կետով, իսկ առանձին RoBERTa-ն՝ 0.81 կետով։ Աճը փոքր է և, հավանաբար, թեստային նմուշի փոփոխականության սահմաններում (փուլ 1-ի bootstrap միջակայքի լայնությունը մոտ ±2.4 կետ է)։ Բացի այդ, հիմնավորումը նոր պնդումների համար հասանելի չէ, ուստի աշխատող մոդելը չի փոխվել։ Էպոխների պատմությունը՝ `reports/v4/liar_rb_plus_history.json`, արդյունքները՝ `reports/v6/liar_plus_rb_plus_results.json`։
 
-### Փուլ 7՝ ավելի շատ և ավելի թարմ տվյալներ (LIAR2, մինչև 2023 թ. հուլիս, հետազոտական)
+### Լրացուցիչ փորձ Բ՝ LIAR2, պնդումներ մինչև 2023 թ. հուլիս (հետազոտական)
 
 LIAR2-ը (Xu & Kechadi, 2024) պարունակում է PolitiFact-ի մոտ 23 000 պնդում՝ ամսաթվերով մինչև 2023 թ. հուլիս (`data/liar2/`)։ Դրանցից մոտ 9 600-ը LIAR-ի պնդումներն են նոր համարներով, ուստի համընկնումը որոշվում է տեքստով, ոչ թե id-ով։ Առաջին փորձը տվեց 39% accuracy LIAR-ի թեստում, բայց դա արտահոսք էր․ մոտ 300 թեստային պնդում LIAR2-ում կար՝ տարբերվելով միայն ապաթարցերով ու չակերտներով, միշտ նույն պիտակով։ Այժմ տեքստերը համեմատվում են միայն տառերով ու թվերով, և ուսուցումից հանվում են բոլոր այն պնդումները, որոնց TF-IDF նմանությունը ցանկացած թեստային կամ validation պնդման հետ ≥ 0.6 է (`fakenews/liar2_stage7.py`, `tests/test_liar2_stage7.py`)։ Մոդել՝ TF-IDF + լոգիստիկ ռեգրեսիա, C-ն ընտրված է միայն validation-ով։
 

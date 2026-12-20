@@ -1,0 +1,92 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6566.75it/s]
+curve TF-IDF LR (headline) 0.05 0 0.7074
+curve TF-IDF LR (headline + URL) 0.05 0 0.7347
+curve MiniLM embeddings + LR (headline) 0.05 0 0.6952
+curve TF-IDF LR (headline) 0.05 1 0.7016
+curve TF-IDF LR (headline + URL) 0.05 1 0.7256
+curve MiniLM embeddings + LR (headline) 0.05 1 0.6828
+curve TF-IDF LR (headline) 0.05 2 0.6908
+curve TF-IDF LR (headline + URL) 0.05 2 0.7385
+curve MiniLM embeddings + LR (headline) 0.05 2 0.6805
+curve TF-IDF LR (headline) 0.1 0 0.7304
+curve TF-IDF LR (headline + URL) 0.1 0 0.7587
+curve MiniLM embeddings + LR (headline) 0.1 0 0.709
+curve TF-IDF LR (headline) 0.1 1 0.7241
+curve TF-IDF LR (headline + URL) 0.1 1 0.7514
+curve MiniLM embeddings + LR (headline) 0.1 1 0.7043
+curve TF-IDF LR (headline) 0.1 2 0.7166
+curve TF-IDF LR (headline + URL) 0.1 2 0.7598
+curve MiniLM embeddings + LR (headline) 0.1 2 0.708
+curve TF-IDF LR (headline) 0.25 0 0.7468
+curve TF-IDF LR (headline + URL) 0.25 0 0.7753
+curve MiniLM embeddings + LR (headline) 0.25 0 0.7287
+curve TF-IDF LR (headline) 0.25 1 0.7457
+curve TF-IDF LR (headline + URL) 0.25 1 0.7803
+curve MiniLM embeddings + LR (headline) 0.25 1 0.7127
+curve TF-IDF LR (headline) 0.25 2 0.75
+curve TF-IDF LR (headline + URL) 0.25 2 0.7948
+curve MiniLM embeddings + LR (headline) 0.25 2 0.7264
+curve TF-IDF LR (headline) 0.5 0 0.7606
+curve TF-IDF LR (headline + URL) 0.5 0 0.7952
+curve MiniLM embeddings + LR (headline) 0.5 0 0.7394
+curve TF-IDF LR (headline) 0.5 1 0.7745
+curve TF-IDF LR (headline + URL) 0.5 1 0.8012
+curve MiniLM embeddings + LR (headline) 0.5 1 0.7426
+curve TF-IDF LR (headline) 0.5 2 0.7626
+curve TF-IDF LR (headline + URL) 0.5 2 0.7949
+curve MiniLM embeddings + LR (headline) 0.5 2 0.729
+curve TF-IDF LR (headline) 1.0 0 0.7738
+curve TF-IDF LR (headline + URL) 1.0 0 0.8079
+curve MiniLM embeddings + LR (headline) 1.0 0 0.7385
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2395.23it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6894.63it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3798.40it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 5070.37it/s]
+robust clean {'S1 TF-IDF LR': 0.7679, 'S4 text': 0.809, 'S4 text+url': 0.8354}
+robust typos (20% of words) {'S1 TF-IDF LR': 0.751, 'S4 text': 0.7929, 'S4 text+url': 0.8256}
+robust word drop (20%) {'S1 TF-IDF LR': 0.7488, 'S4 text': 0.7788, 'S4 text+url': 0.8283}
+robust first half of headline {'S1 TF-IDF LR': 0.7423, 'S4 text': 0.7756, 'S4 text+url': 0.8264}
+robust lower case {'S1 TF-IDF LR': 0.7679, 'S4 text': 0.8024, 'S4 text+url': 0.8252}
+robust no punctuation {'S1 TF-IDF LR': 0.7679, 'S4 text': 0.8045, 'S4 text+url': 0.8374}
+cross TF-IDF LR (headline) gossipcop {'gossipcop test': 0.7787, 'politifact test': 0.5254, 'politifact all splits': 0.4968}
+cross TF-IDF LR (headline) politifact {'gossipcop test': 0.4168, 'politifact test': 0.8135, 'gossipcop all splits': 0.4162}
+cross TF-IDF LR (headline) both {'gossipcop test': 0.7798, 'politifact test': 0.6638}
+cross MiniLM embeddings + LR (headline) gossipcop {'gossipcop test': 0.7528, 'politifact test': 0.4844, 'politifact all splits': 0.5378}
+cross MiniLM embeddings + LR (headline) politifact {'gossipcop test': 0.3332, 'politifact test': 0.8288, 'gossipcop all splits': 0.336}
+cross MiniLM embeddings + LR (headline) both {'gossipcop test': 0.7458, 'politifact test': 0.6017}
+                            model  share     mean      std  count  n_train
+MiniLM embeddings + LR (headline)   0.05 0.686167 0.007907      3      756
+MiniLM embeddings + LR (headline)   0.10 0.707100 0.002476      3     1511
+MiniLM embeddings + LR (headline)   0.25 0.722600 0.008650      3     3778
+MiniLM embeddings + LR (headline)   0.50 0.737000 0.007111      3     7556
+MiniLM embeddings + LR (headline)   1.00 0.738500      NaN      1    15111
+       TF-IDF LR (headline + URL)   0.05 0.732933 0.006629      3      756
+       TF-IDF LR (headline + URL)   0.10 0.756633 0.004565      3     1511
+       TF-IDF LR (headline + URL)   0.25 0.783467 0.010128      3     3778
+       TF-IDF LR (headline + URL)   0.50 0.797100 0.003554      3     7556
+       TF-IDF LR (headline + URL)   1.00 0.807900      NaN      1    15111
+             TF-IDF LR (headline)   0.05 0.699933 0.008425      3      756
+             TF-IDF LR (headline)   0.10 0.723700 0.006909      3     1511
+             TF-IDF LR (headline)   0.25 0.747500 0.002234      3     3778
+             TF-IDF LR (headline)   0.50 0.765900 0.007515      3     7556
+             TF-IDF LR (headline)   1.00 0.773800      NaN      1    15111
+       model           perturbation  accuracy  macro_f1  macro_precision  macro_recall  fake_precision  fake_recall  delta_pp    delta_95ci_pp  changed_predictions
+S1 TF-IDF LR                  clean    0.8237    0.7679           0.7591        0.7791          0.6193       0.6932      0.00     [0.00, 0.00]                    0
+     S4 text                  clean    0.8608    0.8090           0.8097        0.8083          0.7119       0.7073      0.00     [0.00, 0.00]                    0
+ S4 text+url                  clean    0.8870    0.8354           0.8616        0.8164          0.8192       0.6804      0.00     [0.00, 0.00]                    0
+ S4 text+url           link removed    0.7265    0.6992           0.7063        0.7804          0.4640       0.8845    -13.62 [-15.51, -11.72]                  856
+S1 TF-IDF LR   typos (20% of words)    0.8148    0.7510           0.7468        0.7557          0.6090       0.6418     -1.69   [-2.81, -0.64]                  201
+     S4 text   typos (20% of words)    0.8518    0.7929           0.7995        0.7871          0.7040       0.6624     -1.61   [-2.66, -0.64]                  153
+ S4 text+url   typos (20% of words)    0.8827    0.8256           0.8619        0.8017          0.8287       0.6457     -0.98   [-1.75, -0.24]                   66
+S1 TF-IDF LR        word drop (20%)    0.8126    0.7488           0.7441        0.7543          0.6039       0.6418     -1.91   [-3.10, -0.71]                  234
+     S4 text        word drop (20%)    0.8336    0.7788           0.7716        0.7874          0.6415       0.6983     -3.02   [-4.07, -1.87]                  204
+ S4 text+url        word drop (20%)    0.8821    0.8283           0.8538        0.8096          0.8068       0.6701     -0.71    [-1.55, 0.16]                   98
+S1 TF-IDF LR first half of headline    0.8021    0.7423           0.7328        0.7557          0.5767       0.6662     -2.56   [-3.96, -1.18]                  378
+     S4 text first half of headline    0.8305    0.7756           0.7677        0.7853          0.6340       0.6983     -3.34   [-4.64, -2.01]                  322
+ S4 text+url first half of headline    0.8799    0.8264           0.8482        0.8100          0.7946       0.6752     -0.90    [-1.86, 0.13]                  135
+S1 TF-IDF LR             lower case    0.8237    0.7679           0.7591        0.7791          0.6193       0.6932      0.00     [0.00, 0.00]                    0
+     S4 text             lower case    0.8595    0.8024           0.8116        0.7944          0.7256       0.6688     -0.66    [-1.60, 0.31]                  122
+ S4 text+url             lower case    0.8858    0.8252           0.8794        0.7941          0.8698       0.6175     -1.02   [-1.98, -0.16]                  100
+S1 TF-IDF LR         no punctuation    0.8237    0.7679           0.7591        0.7791          0.6193       0.6932      0.00     [0.00, 0.00]                    0
+     S4 text         no punctuation    0.8555    0.8045           0.8012        0.8079          0.6932       0.7163     -0.45    [-1.26, 0.34]                  103
+ S4 text+url         no punctuation    0.8895    0.8374           0.8690        0.8154          0.8357       0.6727      0.20    [-0.37, 0.80]                   46

@@ -4,7 +4,13 @@ import pandas as pd
 import pytest
 from fakenews import coaid, armenian, stage6
 from fakenews.improve_v2 import ROOT
-from fakenews.train_transformer import load
+
+
+def load(dataset, kind):
+    """fakenews.train_transformer.load; skipped where torch is not installed (CI on a fresh clone)."""
+    pytest.importorskip('torch')
+    from fakenews.train_transformer import load as load_split
+    return load_split(dataset, kind)
 
 
 # ---------------- CoAID ----------------

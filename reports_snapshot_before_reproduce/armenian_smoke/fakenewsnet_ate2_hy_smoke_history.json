@@ -1,0 +1,16 @@
+{
+  "model": "Metric-AI/armenian-text-embeddings-2-base",
+  "input": "title_hy",
+  "seed": 42,
+  "classes": [
+    "fake"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 1.0,
+      "mean_loss": 0.0,
+      "seconds": 5.4
+    }
+  ]
+}

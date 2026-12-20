@@ -6,7 +6,7 @@ import numpy as np
 from scipy import sparse
 ROOT=Path(__file__).resolve().parents[1]
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=16)  # the site uses 10 encoders (stage 4, LIAR, 3 XLM-R); 8 made them reload from disk
 def encoder(path, classification=False, device='cpu'):
     import torch
     from transformers import AutoTokenizer, AutoModel, AutoModelForSequenceClassification

@@ -1,0 +1,6 @@
+{"archive": "Final_Practical_Code.tar.gz", "files": 696, "bytes": 5471518941, "sha256": "174e4630bbc61294502d46bbaf54074bd1131e04a3dcbbffd77ac6180fbc478b", "armenian_mode_models": false, "excluded": "Python environment, .env secrets, logs, unused or experiment model weights (armenian, armenian_seeds, armenian_smoke, coaid, fakenewsnet_rl_title, mt_hy_en, mt_ru_en, seeds, v6), Word documents, PDF files, document renders and caches"}
+Archive hash verified; independent extraction complete.
+Archived project tests passed.
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Archived notebook Run All passed.
+{"archive_sha256": "174e4630bbc61294502d46bbaf54074bd1131e04a3dcbbffd77ac6180fbc478b", "independent_directory": true, "tests": "191 passed, 2 warnings in 35.02s", "notebook_code_cells_executed": 21, "notebook_errors": 0, "seconds": 83.99, "environment": "Existing tested Mac Python environment; no claim of fresh OS or Colab validation", "status": "passed"}

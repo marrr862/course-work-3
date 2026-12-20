@@ -1,0 +1,287 @@
+{
+  "rebuild_check": {
+    "S1 TF-IDF LR": {
+      "expected": 0.7679,
+      "rebuilt": 0.7679
+    },
+    "S2 text": {
+      "expected": 0.7982,
+      "rebuilt": 0.7982
+    },
+    "S2 domain": {
+      "expected": 0.8177,
+      "rebuilt": 0.8177
+    },
+    "S3 text": {
+      "expected": 0.8077,
+      "rebuilt": 0.8077
+    },
+    "S3 domain": {
+      "expected": 0.8265,
+      "rebuilt": 0.8265
+    },
+    "S4 text": {
+      "expected": 0.809,
+      "rebuilt": 0.809
+    },
+    "S4 text+url": {
+      "expected": 0.8354,
+      "rebuilt": 0.8354
+    },
+    "S5 text+url+social": {
+      "expected": 0.9236,
+      "rebuilt": 0.9236
+    },
+    "S5 text+url+social 24h": {
+      "expected": 0.8967,
+      "rebuilt": 0.8967
+    },
+    "LLM qwen3:8b few-shot": {
+      "expected": 0.6378,
+      "rebuilt": 0.6378
+    }
+  },
+  "planned": [
+    {
+      "A": "S1 TF-IDF LR",
+      "B": "S1+ MiniLM ensemble",
+      "macro_f1_A": 0.7679,
+      "macro_f1_B": 0.7978,
+      "delta_pp": 2.99,
+      "delta_95ci_pp": [
+        1.68,
+        4.35
+      ],
+      "only_A_wrong": 196,
+      "only_B_wrong": 90,
+      "p_value": 3.380047651837207e-10,
+      "p_holm": 3.380047651837207e-09,
+      "significant_0.05": true
+    },
+    {
+      "A": "S1+ MiniLM ensemble",
+      "B": "S2 text",
+      "macro_f1_A": 0.7978,
+      "macro_f1_B": 0.7982,
+      "delta_pp": 0.04,
+      "delta_95ci_pp": [
+        -0.45,
+        0.53
+      ],
+      "only_A_wrong": 19,
+      "only_B_wrong": 14,
+      "p_value": 0.48685024166479707,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    },
+    {
+      "A": "S2 text",
+      "B": "S3 text",
+      "macro_f1_A": 0.7982,
+      "macro_f1_B": 0.8077,
+      "delta_pp": 0.95,
+      "delta_95ci_pp": [
+        0.02,
+        1.88
+      ],
+      "only_A_wrong": 74,
+      "only_B_wrong": 66,
+      "p_value": 0.5542689157763164,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    },
+    {
+      "A": "S3 text",
+      "B": "S4 text",
+      "macro_f1_A": 0.8077,
+      "macro_f1_B": 0.809,
+      "delta_pp": 0.13,
+      "delta_95ci_pp": [
+        -0.68,
+        0.95
+      ],
+      "only_A_wrong": 51,
+      "only_B_wrong": 50,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_0.05": false
+    },
+    {
+      "A": "S1 TF-IDF LR",
+      "B": "S4 text",
+      "macro_f1_A": 0.7679,
+      "macro_f1_B": 0.809,
+      "delta_pp": 4.11,
+      "delta_95ci_pp": [
+        2.7,
+        5.44
+      ],
+      "only_A_wrong": 222,
+      "only_B_wrong": 102,
+      "p_value": 2.2697213280427492e-11,
+      "p_holm": 2.496693460847024e-10,
+      "significant_0.05": true
+    },
+    {
+      "A": "S4 text",
+      "B": "S2 domain",
+      "macro_f1_A": 0.809,
+      "macro_f1_B": 0.8177,
+      "delta_pp": 0.87,
+      "delta_95ci_pp": [
+        -0.41,
+        1.98
+      ],
+      "only_A_wrong": 130,
+      "only_B_wrong": 86,
+      "p_value": 0.0033415572682082865,
+      "p_holm": 0.020049343609249717,
+      "significant_0.05": true
+    },
+    {
+      "A": "S2 domain",
+      "B": "S3 domain",
+      "macro_f1_A": 0.8177,
+      "macro_f1_B": 0.8265,
+      "delta_pp": 0.88,
+      "delta_95ci_pp": [
+        0.17,
+        1.59
+      ],
+      "only_A_wrong": 42,
+      "only_B_wrong": 27,
+      "p_value": 0.09118649056701154,
+      "p_holm": 0.3647459622680462,
+      "significant_0.05": false
+    },
+    {
+      "A": "S3 domain",
+      "B": "S4 text+url",
+      "macro_f1_A": 0.8265,
+      "macro_f1_B": 0.8354,
+      "delta_pp": 0.89,
+      "delta_95ci_pp": [
+        -0.17,
+        1.98
+      ],
+      "only_A_wrong": 92,
+      "only_B_wrong": 66,
+      "p_value": 0.04636935439219192,
+      "p_holm": 0.2318467719609596,
+      "significant_0.05": false
+    },
+    {
+      "A": "S2 domain",
+      "B": "S4 text+url",
+      "macro_f1_A": 0.8177,
+      "macro_f1_B": 0.8354,
+      "delta_pp": 1.77,
+      "delta_95ci_pp": [
+        0.65,
+        2.99
+      ],
+      "only_A_wrong": 110,
+      "only_B_wrong": 69,
+      "p_value": 0.0026910338342748716,
+      "p_holm": 0.018837236839924103,
+      "significant_0.05": true
+    },
+    {
+      "A": "S4 text",
+      "B": "S4 text+url",
+      "macro_f1_A": 0.809,
+      "macro_f1_B": 0.8354,
+      "delta_pp": 2.64,
+      "delta_95ci_pp": [
+        1.38,
+        3.85
+      ],
+      "only_A_wrong": 157,
+      "only_B_wrong": 72,
+      "p_value": 1.9742687824352875e-08,
+      "p_holm": 1.7768419041917587e-07,
+      "significant_0.05": true
+    },
+    {
+      "A": "S4 text+url",
+      "B": "S5 text+url+social 24h",
+      "macro_f1_A": 0.8354,
+      "macro_f1_B": 0.8967,
+      "delta_pp": 6.13,
+      "delta_95ci_pp": [
+        4.75,
+        7.68
+      ],
+      "only_A_wrong": 197,
+      "only_B_wrong": 75,
+      "p_value": 8.336808622476402e-14,
+      "p_holm": 1.0004170346971682e-12,
+      "significant_0.05": true
+    },
+    {
+      "A": "S5 text+url+social 24h",
+      "B": "S5 text+url+social",
+      "macro_f1_A": 0.8967,
+      "macro_f1_B": 0.9236,
+      "delta_pp": 2.69,
+      "delta_95ci_pp": [
+        1.74,
+        3.66
+      ],
+      "only_A_wrong": 98,
+      "only_B_wrong": 35,
+      "p_value": 4.292058431471203e-08,
+      "p_holm": 3.4336467451769625e-07,
+      "significant_0.05": true
+    },
+    {
+      "A": "S4 text+url",
+      "B": "S5 text+url+social",
+      "macro_f1_A": 0.8354,
+      "macro_f1_B": 0.9236,
+      "delta_pp": 8.82,
+      "delta_95ci_pp": [
+        7.47,
+        10.34
+      ],
+      "only_A_wrong": 242,
+      "only_B_wrong": 57,
+      "p_value": 2.716624115706461e-28,
+      "p_holm": 3.8032737619890454e-27,
+      "significant_0.05": true
+    },
+    {
+      "A": "LLM qwen3:8b few-shot",
+      "B": "S4 text",
+      "macro_f1_A": 0.6378,
+      "macro_f1_B": 0.809,
+      "delta_pp": 17.12,
+      "delta_95ci_pp": [
+        14.8,
+        19.31
+      ],
+      "only_A_wrong": 617,
+      "only_B_wrong": 220,
+      "p_value": 2.5540791225925875e-44,
+      "p_holm": 3.8311186838888816e-43,
+      "significant_0.05": true
+    },
+    {
+      "A": "LLM qwen3:8b few-shot",
+      "B": "S1 TF-IDF LR",
+      "macro_f1_A": 0.6378,
+      "macro_f1_B": 0.7679,
+      "delta_pp": 13.01,
+      "delta_95ci_pp": [
+        10.68,
+        15.24
+      ],
+      "only_A_wrong": 614,
+      "only_B_wrong": 337,
+      "p_value": 1.9883095136717628e-19,
+      "p_holm": 2.5848023677732916e-18,
+      "significant_0.05": true
+    }
+  ],
+  "note": "McNemar exact (binomial) test on test-set errors; Holm correction over the planned comparisons. Stage-5 rows use propagation features (see reports/v5_audit for the collection-artefact caveat)."
+}

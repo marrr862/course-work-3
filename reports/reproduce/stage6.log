@@ -1,0 +1,24 @@
+                         variant  val_macro_f1_cv  macro_f1  delta_vs_stage4_pp delta_95ci_pp  mcnemar_p
+                   text: stage 4           0.8175    0.8090                0.00    [0.0, 0.0]     1.0000
+             text: seed-averaged           0.8174    0.8102                0.12  [-0.44, 0.6]     1.0000
+       text: seed-averaged + new           0.8261    0.8080               -0.10  [-1.0, 0.71]     0.1797
+   text: seed-averaged + deberta           0.8261    0.8080               -0.10  [-1.0, 0.71]     0.1797
+                    url: stage 4           0.8454    0.8354                0.00    [0.0, 0.0]     1.0000
+              url: seed-averaged           0.8442    0.8383                0.29 [-0.49, 1.13]     0.5764
+        url: seed-averaged + new           0.8486    0.8345               -0.09  [-1.02, 0.8]     0.1933
+url: seed-averaged + deberta_url           0.8471    0.8323               -0.31 [-1.15, 0.47]     0.1239
+    url: seed-averaged + deberta           0.8464    0.8321               -0.33 [-1.26, 0.58]     0.0264
+{
+ "text": {
+  "variant": "text: seed-averaged + new",
+  "macro_f1": 0.808,
+  "delta_vs_stage4_pp": -0.1,
+  "mcnemar_p": 0.1797
+ },
+ "url": {
+  "variant": "url: seed-averaged + new",
+  "macro_f1": 0.8345,
+  "delta_vs_stage4_pp": -0.09,
+  "mcnemar_p": 0.1933
+ }
+}

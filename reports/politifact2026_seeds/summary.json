@@ -1,0 +1,41 @@
+{
+  "test_claims": 423,
+  "per_seed": {
+    "42": {
+      "macro_f1": 35.53,
+      "accuracy": 42.55,
+      "delta_vs_previous_pp": 7.95,
+      "delta_95ci_pp": [
+        2.46,
+        13.61
+      ],
+      "mcnemar_p": 0.0099
+    },
+    "7": {
+      "macro_f1": 35.9,
+      "accuracy": 45.86,
+      "delta_vs_previous_pp": 8.32,
+      "delta_95ci_pp": [
+        2.5,
+        13.7
+      ],
+      "mcnemar_p": 0.0002
+    },
+    "2026": {
+      "macro_f1": 32.26,
+      "accuracy": 42.08,
+      "delta_vs_previous_pp": 4.68,
+      "delta_95ci_pp": [
+        -0.78,
+        9.98
+      ],
+      "mcnemar_p": 0.02
+    }
+  },
+  "macro_f1_mean": 34.56,
+  "macro_f1_sd": 2.0,
+  "accuracy_mean": 43.5,
+  "accuracy_sd": 2.06,
+  "gain_over_previous_model_pp": 6.98,
+  "min_gain_over_previous_model_pp": 4.68
+}

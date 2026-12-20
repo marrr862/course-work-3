@@ -1,0 +1,98 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 9503.24it/s]
+[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: Metric-AI/armenian-text-embeddings-2-base
+Key                        | Status     | 
+---------------------------+------------+-
+pooler.dense.weight        | UNEXPECTED | 
+pooler.dense.bias          | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+fakenewsnet_ate2_mix device mps model Metric-AI/armenian-text-embeddings-2-base input title_mix train 30222
+fakenewsnet_ate2_mix epoch 1 step 0 / 1889 loss 0.6426
+fakenewsnet_ate2_mix epoch 1 step 100 / 1889 loss 0.5489
+fakenewsnet_ate2_mix epoch 1 step 200 / 1889 loss 0.4941
+fakenewsnet_ate2_mix epoch 1 step 300 / 1889 loss 0.468
+fakenewsnet_ate2_mix epoch 1 step 400 / 1889 loss 0.5246
+fakenewsnet_ate2_mix epoch 1 step 500 / 1889 loss 0.428
+fakenewsnet_ate2_mix epoch 1 step 600 / 1889 loss 0.503
+fakenewsnet_ate2_mix epoch 1 step 700 / 1889 loss 0.4111
+fakenewsnet_ate2_mix epoch 1 step 800 / 1889 loss 0.3381
+fakenewsnet_ate2_mix epoch 1 step 900 / 1889 loss 0.4482
+fakenewsnet_ate2_mix epoch 1 step 1000 / 1889 loss 0.629
+fakenewsnet_ate2_mix epoch 1 step 1100 / 1889 loss 0.4036
+fakenewsnet_ate2_mix epoch 1 step 1200 / 1889 loss 0.3869
+fakenewsnet_ate2_mix epoch 1 step 1300 / 1889 loss 0.5107
+fakenewsnet_ate2_mix epoch 1 step 1400 / 1889 loss 0.5959
+fakenewsnet_ate2_mix epoch 1 step 1500 / 1889 loss 0.2175
+fakenewsnet_ate2_mix epoch 1 step 1600 / 1889 loss 0.5374
+fakenewsnet_ate2_mix epoch 1 step 1700 / 1889 loss 0.5576
+fakenewsnet_ate2_mix epoch 1 step 1800 / 1889 loss 0.1514
+fakenewsnet_ate2_mix EPOCH {"epoch": 1, "val_macro_f1": 0.7566, "mean_loss": 0.4762, "seconds": 888.2}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.89it/s]
+fakenewsnet_ate2_mix epoch 2 step 0 / 1889 loss 0.3818
+fakenewsnet_ate2_mix epoch 2 step 100 / 1889 loss 0.373
+fakenewsnet_ate2_mix epoch 2 step 200 / 1889 loss 0.3833
+fakenewsnet_ate2_mix epoch 2 step 300 / 1889 loss 0.2403
+fakenewsnet_ate2_mix epoch 2 step 400 / 1889 loss 0.6842
+fakenewsnet_ate2_mix epoch 2 step 500 / 1889 loss 0.4719
+fakenewsnet_ate2_mix epoch 2 step 600 / 1889 loss 0.652
+fakenewsnet_ate2_mix epoch 2 step 700 / 1889 loss 0.286
+fakenewsnet_ate2_mix epoch 2 step 800 / 1889 loss 0.4563
+fakenewsnet_ate2_mix epoch 2 step 900 / 1889 loss 0.1089
+fakenewsnet_ate2_mix epoch 2 step 1000 / 1889 loss 0.4286
+fakenewsnet_ate2_mix epoch 2 step 1100 / 1889 loss 0.333
+fakenewsnet_ate2_mix epoch 2 step 1200 / 1889 loss 0.2934
+fakenewsnet_ate2_mix epoch 2 step 1300 / 1889 loss 0.1422
+fakenewsnet_ate2_mix epoch 2 step 1400 / 1889 loss 0.2915
+fakenewsnet_ate2_mix epoch 2 step 1500 / 1889 loss 0.4723
+fakenewsnet_ate2_mix epoch 2 step 1600 / 1889 loss 0.1968
+fakenewsnet_ate2_mix epoch 2 step 1700 / 1889 loss 0.695
+fakenewsnet_ate2_mix epoch 2 step 1800 / 1889 loss 0.1032
+fakenewsnet_ate2_mix EPOCH {"epoch": 2, "val_macro_f1": 0.7613, "mean_loss": 0.337, "seconds": 828.2}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.92it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.91it/s]
+fakenewsnet_ate2_mix epoch 3 step 0 / 1889 loss 0.1083
+fakenewsnet_ate2_mix epoch 3 step 100 / 1889 loss 0.0317
+fakenewsnet_ate2_mix epoch 3 step 200 / 1889 loss 0.5997
+fakenewsnet_ate2_mix epoch 3 step 300 / 1889 loss 0.8085
+fakenewsnet_ate2_mix epoch 3 step 400 / 1889 loss 0.1921
+fakenewsnet_ate2_mix epoch 3 step 500 / 1889 loss 0.0525
+fakenewsnet_ate2_mix epoch 3 step 600 / 1889 loss 0.1054
+fakenewsnet_ate2_mix epoch 3 step 700 / 1889 loss 0.103
+fakenewsnet_ate2_mix epoch 3 step 800 / 1889 loss 0.3976
+fakenewsnet_ate2_mix epoch 3 step 900 / 1889 loss 0.3263
+fakenewsnet_ate2_mix epoch 3 step 1000 / 1889 loss 0.0292
+fakenewsnet_ate2_mix epoch 3 step 1100 / 1889 loss 0.7104
+fakenewsnet_ate2_mix epoch 3 step 1200 / 1889 loss 0.3706
+fakenewsnet_ate2_mix epoch 3 step 1300 / 1889 loss 0.1917
+fakenewsnet_ate2_mix epoch 3 step 1400 / 1889 loss 0.1479
+fakenewsnet_ate2_mix epoch 3 step 1500 / 1889 loss 0.3421
+fakenewsnet_ate2_mix epoch 3 step 1600 / 1889 loss 0.1698
+fakenewsnet_ate2_mix epoch 3 step 1700 / 1889 loss 0.3029
+fakenewsnet_ate2_mix epoch 3 step 1800 / 1889 loss 0.2011
+fakenewsnet_ate2_mix EPOCH {"epoch": 3, "val_macro_f1": 0.7577, "mean_loss": 0.238, "seconds": 838.3}
+fakenewsnet_ate2_mix epoch 4 step 0 / 1889 loss 0.0292
+fakenewsnet_ate2_mix epoch 4 step 100 / 1889 loss 0.0036
+fakenewsnet_ate2_mix epoch 4 step 200 / 1889 loss 0.0353
+fakenewsnet_ate2_mix epoch 4 step 300 / 1889 loss 0.0057
+fakenewsnet_ate2_mix epoch 4 step 400 / 1889 loss 0.0345
+fakenewsnet_ate2_mix epoch 4 step 500 / 1889 loss 0.0099
+fakenewsnet_ate2_mix epoch 4 step 600 / 1889 loss 0.1001
+fakenewsnet_ate2_mix epoch 4 step 700 / 1889 loss 0.2749
+fakenewsnet_ate2_mix epoch 4 step 800 / 1889 loss 0.3169
+fakenewsnet_ate2_mix epoch 4 step 900 / 1889 loss 0.5439
+fakenewsnet_ate2_mix epoch 4 step 1000 / 1889 loss 0.1065
+fakenewsnet_ate2_mix epoch 4 step 1100 / 1889 loss 0.0969
+fakenewsnet_ate2_mix epoch 4 step 1200 / 1889 loss 0.0346
+fakenewsnet_ate2_mix epoch 4 step 1300 / 1889 loss 0.0611
+fakenewsnet_ate2_mix epoch 4 step 1400 / 1889 loss 0.2826
+fakenewsnet_ate2_mix epoch 4 step 1500 / 1889 loss 0.0091
+fakenewsnet_ate2_mix epoch 4 step 1600 / 1889 loss 0.152
+fakenewsnet_ate2_mix epoch 4 step 1700 / 1889 loss 0.4358
+fakenewsnet_ate2_mix epoch 4 step 1800 / 1889 loss 0.1471
+fakenewsnet_ate2_mix EPOCH {"epoch": 4, "val_macro_f1": 0.7514, "mean_loss": 0.171, "seconds": 779.8}
+fakenewsnet_ate2_mix BEST val macro-F1 0.7613

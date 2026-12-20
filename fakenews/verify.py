@@ -116,7 +116,7 @@ def verify_text(text, live=False, source_urls=None, *, verifier=None, initial_do
     started=time.perf_counter()
     claims=split_claims(text)
     if len(claims)>5 or any(len(c.split())>100 or re.search(r'\b(and|but|whereas|although)\b|;', c, re.I) for c in claims):
-        return {'status':'needs_shorter_claims','claims':[],'corrected_text':None,'message':'Use at most five short factual sentences, each up to 100 words.'}
+        return {'status':'needs_shorter_claims','claims':[],'corrected_text':None,'message':'Send at most five short sentences, one fact each (up to 100 words, no "and", "but", "whereas", "although" or ";"). Split compound claims into separate sentences.'}
     documents=cached_sources() if initial_documents is None else list(initial_documents)
     errors=[]
     for url in source_urls or []:

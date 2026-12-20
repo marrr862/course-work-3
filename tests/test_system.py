@@ -66,7 +66,9 @@ def test_out_of_vocabulary_abstention():
 
 
 def test_key_missing(monkeypatch):
+    import fakenews.factcheck_search as fc
     monkeypatch.delenv('GOOGLE_FACT_CHECK_API_KEY', raising=False)
+    monkeypatch.setattr(fc, 'api_key', lambda: None)   # key comes from the environment or practical/.env
     assert EvidenceLookup().search('A new unknown claim', online=True)['online_status'] == 'api_key_missing'
 
 

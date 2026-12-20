@@ -1,0 +1,16 @@
+                     A                      B  macro_f1_A  macro_f1_B  delta_pp  only_A_wrong  only_B_wrong      p_value       p_holm  significant_0.05
+          S1 TF-IDF LR    S1+ MiniLM ensemble      0.7679      0.7978      2.99           196            90 3.380048e-10 3.380048e-09              True
+   S1+ MiniLM ensemble                S2 text      0.7978      0.7982      0.04            19            14 4.868502e-01 1.000000e+00             False
+               S2 text                S3 text      0.7982      0.8077      0.95            74            66 5.542689e-01 1.000000e+00             False
+               S3 text                S4 text      0.8077      0.8090      0.13            51            50 1.000000e+00 1.000000e+00             False
+          S1 TF-IDF LR                S4 text      0.7679      0.8090      4.11           222           102 2.269721e-11 2.496693e-10              True
+               S4 text              S2 domain      0.8090      0.8177      0.87           130            86 3.341557e-03 2.004934e-02              True
+             S2 domain              S3 domain      0.8177      0.8265      0.88            42            27 9.118649e-02 3.647460e-01             False
+             S3 domain            S4 text+url      0.8265      0.8354      0.89            92            66 4.636935e-02 2.318468e-01             False
+             S2 domain            S4 text+url      0.8177      0.8354      1.77           110            69 2.691034e-03 1.883724e-02              True
+               S4 text            S4 text+url      0.8090      0.8354      2.64           157            72 1.974269e-08 1.776842e-07              True
+           S4 text+url S5 text+url+social 24h      0.8354      0.8967      6.13           197            75 8.336809e-14 1.000417e-12              True
+S5 text+url+social 24h     S5 text+url+social      0.8967      0.9236      2.69            98            35 4.292058e-08 3.433647e-07              True
+           S4 text+url     S5 text+url+social      0.8354      0.9236      8.82           242            57 2.716624e-28 3.803274e-27              True
+ LLM qwen3:8b few-shot                S4 text      0.6378      0.8090     17.12           617           220 2.554079e-44 3.831119e-43              True
+ LLM qwen3:8b few-shot           S1 TF-IDF LR      0.6378      0.7679     13.01           614           337 1.988310e-19 2.584802e-18              True

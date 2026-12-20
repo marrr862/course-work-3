@@ -1,0 +1,317 @@
+{
+  "descriptive": [
+    {
+      "source": "gossipcop",
+      "label": "fake",
+      "rows": 4771,
+      "zero_tweet_share": 0.038,
+      "median_tweets": 12.0,
+      "median_span_days": 8.6,
+      "first_tweet_p10": "2014-08-25",
+      "first_tweet_p50": "2017-10-06",
+      "last_tweet_p50": "2018-03-02",
+      "last_tweet_p90": "2018-10-15"
+    },
+    {
+      "source": "gossipcop",
+      "label": "real",
+      "rows": 15837,
+      "zero_tweet_share": 0.062,
+      "median_tweets": 45.0,
+      "median_span_days": 2.2,
+      "first_tweet_p10": "2017-05-16",
+      "first_tweet_p50": "2017-11-30",
+      "last_tweet_p50": "2017-12-30",
+      "last_tweet_p90": "2018-06-30"
+    },
+    {
+      "source": "politifact",
+      "label": "fake",
+      "rows": 425,
+      "zero_tweet_share": 0.094,
+      "median_tweets": 79.0,
+      "median_span_days": 157.1,
+      "first_tweet_p10": "2016-02-10",
+      "first_tweet_p50": "2017-07-15",
+      "last_tweet_p50": "2018-04-14",
+      "last_tweet_p90": "2018-12-03"
+    },
+    {
+      "source": "politifact",
+      "label": "real",
+      "rows": 555,
+      "zero_tweet_share": 0.364,
+      "median_tweets": 6.0,
+      "median_span_days": 965.1,
+      "first_tweet_p10": "2010-11-28",
+      "first_tweet_p50": "2013-01-03",
+      "last_tweet_p50": "2018-09-22",
+      "last_tweet_p90": "2018-12-14"
+    }
+  ],
+  "artefact_baselines": [
+    {
+      "model": "absolute first/last tweet date + source (artefact probe)",
+      "val_macro_f1": 0.7306,
+      "accuracy": 0.8268,
+      "macro_f1": 0.7305,
+      "macro_precision": 0.7789,
+      "macro_recall": 0.707,
+      "fake_precision": 0.708,
+      "fake_recall": 0.4763
+    },
+    {
+      "model": "rule: log tweets <= 2.71 -> fake",
+      "val_macro_f1": 0.6309,
+      "accuracy": 0.7218,
+      "macro_f1": 0.6454,
+      "macro_precision": 0.6388,
+      "macro_recall": 0.6581,
+      "fake_precision": 0.4362,
+      "fake_recall": 0.5353
+    },
+    {
+      "model": "rule: span days >= 41.6 -> fake",
+      "val_macro_f1": 0.6553,
+      "accuracy": 0.7681,
+      "macro_f1": 0.6587,
+      "macro_precision": 0.6747,
+      "macro_recall": 0.6491,
+      "fake_precision": 0.5224,
+      "fake_recall": 0.4198
+    },
+    {
+      "model": "rule: has tweets <= 0 -> fake",
+      "val_macro_f1": 0.4527,
+      "accuracy": 0.7092,
+      "macro_f1": 0.4493,
+      "macro_precision": 0.4529,
+      "macro_recall": 0.4827,
+      "fake_precision": 0.1532,
+      "fake_recall": 0.0462
+    },
+    {
+      "model": "lookup: majority label per (source, has tweets)",
+      "val_macro_f1": null,
+      "accuracy": 0.7595,
+      "macro_f1": 0.495,
+      "macro_precision": 0.6346,
+      "macro_recall": 0.5254,
+      "fake_precision": 0.5,
+      "fake_recall": 0.0745
+    }
+  ],
+  "window_ablation": [
+    {
+      "window": "1h",
+      "val_macro_f1": 0.7657,
+      "accuracy": 0.8206,
+      "macro_f1": 0.7811,
+      "macro_precision": 0.7636,
+      "macro_recall": 0.8214,
+      "fake_precision": 0.5913,
+      "fake_recall": 0.8228
+    },
+    {
+      "window": "6h",
+      "val_macro_f1": 0.776,
+      "accuracy": 0.8348,
+      "macro_f1": 0.7941,
+      "macro_precision": 0.7767,
+      "macro_recall": 0.8268,
+      "fake_precision": 0.6196,
+      "fake_recall": 0.8113
+    },
+    {
+      "window": "24h",
+      "val_macro_f1": 0.7877,
+      "accuracy": 0.862,
+      "macro_f1": 0.8021,
+      "macro_precision": 0.8189,
+      "macro_recall": 0.789,
+      "fake_precision": 0.7448,
+      "fake_recall": 0.6483
+    },
+    {
+      "window": "7d",
+      "val_macro_f1": 0.8038,
+      "accuracy": 0.8626,
+      "macro_f1": 0.8105,
+      "macro_precision": 0.813,
+      "macro_recall": 0.8082,
+      "fake_precision": 0.7192,
+      "fake_recall": 0.7035
+    },
+    {
+      "window": "unlimited",
+      "val_macro_f1": 0.8506,
+      "accuracy": 0.8978,
+      "macro_f1": 0.859,
+      "macro_precision": 0.8621,
+      "macro_recall": 0.856,
+      "fake_precision": 0.7947,
+      "fake_recall": 0.7754
+    }
+  ],
+  "temporal_splits": [
+    {
+      "split": "train",
+      "rows": 14099,
+      "fake_share": 0.252,
+      "gossipcop_share": 0.958,
+      "from": "2010-11-04",
+      "to": "2018-02-20"
+    },
+    {
+      "split": "valid",
+      "rows": 3021,
+      "fake_share": 0.192,
+      "gossipcop_share": 0.985,
+      "from": "2018-02-20",
+      "to": "2018-05-11"
+    },
+    {
+      "split": "test",
+      "rows": 3022,
+      "fake_share": 0.28,
+      "gossipcop_share": 0.98,
+      "from": "2018-05-11",
+      "to": "2018-12-01"
+    }
+  ],
+  "temporal_vs_random": [
+    {
+      "setting": "random split (original)",
+      "model": "text only (TF-IDF LR)",
+      "val_macro_f1": 0.7937,
+      "accuracy": 0.8469,
+      "macro_f1": 0.7754,
+      "macro_precision": 0.8002,
+      "macro_recall": 0.7584,
+      "fake_precision": 0.7235,
+      "fake_recall": 0.5879
+    },
+    {
+      "setting": "random split (original)",
+      "model": "social unlimited only",
+      "val_macro_f1": 0.8506,
+      "accuracy": 0.8978,
+      "macro_f1": 0.859,
+      "macro_precision": 0.8621,
+      "macro_recall": 0.856,
+      "fake_precision": 0.7947,
+      "fake_recall": 0.7754
+    },
+    {
+      "setting": "random split (original)",
+      "model": "text + social unlimited (w_text=0.55)",
+      "val_macro_f1": 0.9064,
+      "accuracy": 0.9287,
+      "macro_f1": 0.9013,
+      "macro_precision": 0.9059,
+      "macro_recall": 0.8969,
+      "fake_precision": 0.8634,
+      "fake_recall": 0.8357
+    },
+    {
+      "setting": "random split (original)",
+      "model": "social 24h only",
+      "val_macro_f1": 0.7877,
+      "accuracy": 0.862,
+      "macro_f1": 0.8021,
+      "macro_precision": 0.8189,
+      "macro_recall": 0.789,
+      "fake_precision": 0.7448,
+      "fake_recall": 0.6483
+    },
+    {
+      "setting": "random split (original)",
+      "model": "text + social 24h (w_text=0.55)",
+      "val_macro_f1": 0.8751,
+      "accuracy": 0.9046,
+      "macro_f1": 0.8657,
+      "macro_precision": 0.8772,
+      "macro_recall": 0.8556,
+      "fake_precision": 0.8282,
+      "fake_recall": 0.7612
+    },
+    {
+      "setting": "temporal split (oldest -> newest)",
+      "model": "text only (TF-IDF LR)",
+      "val_macro_f1": 0.7899,
+      "accuracy": 0.8269,
+      "macro_f1": 0.7783,
+      "macro_precision": 0.7886,
+      "macro_recall": 0.7702,
+      "fake_precision": 0.7113,
+      "fake_recall": 0.6414
+    },
+    {
+      "setting": "temporal split (oldest -> newest)",
+      "model": "social unlimited only",
+      "val_macro_f1": 0.8671,
+      "accuracy": 0.8501,
+      "macro_f1": 0.8128,
+      "macro_precision": 0.8148,
+      "macro_recall": 0.8109,
+      "fake_precision": 0.7367,
+      "fake_recall": 0.7219
+    },
+    {
+      "setting": "temporal split (oldest -> newest)",
+      "model": "text + social unlimited (w_text=0.50)",
+      "val_macro_f1": 0.911,
+      "accuracy": 0.8961,
+      "macro_f1": 0.8673,
+      "macro_precision": 0.8794,
+      "macro_recall": 0.8573,
+      "fake_precision": 0.8453,
+      "fake_recall": 0.7692
+    },
+    {
+      "setting": "temporal split (oldest -> newest)",
+      "model": "social 24h only",
+      "val_macro_f1": 0.821,
+      "accuracy": 0.8415,
+      "macro_f1": 0.801,
+      "macro_precision": 0.8047,
+      "macro_recall": 0.7977,
+      "fake_precision": 0.7248,
+      "fake_recall": 0.6982
+    },
+    {
+      "setting": "temporal split (oldest -> newest)",
+      "model": "text + social 24h (w_text=0.55)",
+      "val_macro_f1": 0.8927,
+      "accuracy": 0.8971,
+      "macro_f1": 0.8688,
+      "macro_precision": 0.88,
+      "macro_recall": 0.8594,
+      "fake_precision": 0.845,
+      "fake_recall": 0.774
+    }
+  ],
+  "macro_f1_diff_95ci": {
+    "random": {
+      "text + social unlimited vs text": [
+        0.1093,
+        0.142
+      ],
+      "text + social 24h vs text": [
+        0.0737,
+        0.1065
+      ]
+    },
+    "temporal": {
+      "text + social unlimited vs text": [
+        0.0709,
+        0.1067
+      ],
+      "text + social 24h vs text": [
+        0.0752,
+        0.1066
+      ]
+    }
+  },
+  "note": "Text model here is a fast TF-IDF LR (not the stage-4 stack) so that it can be retrained on the temporal split; compare rows within this file, not with stage-4/5 numbers."
+}

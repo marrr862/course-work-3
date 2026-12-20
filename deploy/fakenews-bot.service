@@ -1,0 +1,18 @@
+[Unit]
+Description=Fake-news detection Telegram bot (coursework)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=fakenews
+WorkingDirectory=/opt/fakenews
+Environment=HF_HOME=/opt/fakenews/.hf
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/fakenews/.venv/bin/python -u -m fakenews.telegram_bot
+Restart=always
+RestartSec=15
+# exit code 3: another copy already holds the lock, restarting would not help
+RestartPreventExitStatus=3
+
+[Install]
+WantedBy=multi-user.target

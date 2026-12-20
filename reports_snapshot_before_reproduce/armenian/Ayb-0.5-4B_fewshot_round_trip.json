@@ -1,0 +1,45 @@
+{
+  "model": "Metric-AI/Ayb-0.5-4B",
+  "prompt": "system + 4 train examples + 1 retry",
+  "n": 300,
+  "english": {
+    "accuracy": 0.8767,
+    "macro_f1": 0.825,
+    "macro_precision": 0.8378,
+    "macro_recall": 0.8143,
+    "fake_precision": 0.7692,
+    "fake_recall": 0.6944
+  },
+  "nllb_back": {
+    "accuracy": 0.8467,
+    "macro_f1": 0.7813,
+    "macro_precision": 0.7944,
+    "macro_recall": 0.7708,
+    "fake_precision": 0.7031,
+    "fake_recall": 0.625
+  },
+  "ayb_back": {
+    "accuracy": 0.85,
+    "macro_f1": 0.7849,
+    "macro_precision": 0.8002,
+    "macro_recall": 0.773,
+    "fake_precision": 0.7143,
+    "fake_recall": 0.625
+  },
+  "ayb_or_nllb_back": {
+    "accuracy": 0.85,
+    "macro_f1": 0.7849,
+    "macro_precision": 0.8002,
+    "macro_recall": 0.773,
+    "fake_precision": 0.7143,
+    "fake_recall": 0.625
+  },
+  "retried": 0,
+  "still_armenian": 0,
+  "agreement_with_english": {
+    "nllb": 0.91,
+    "ayb": 0.9267,
+    "ayb_or_nllb": 0.9267
+  },
+  "seconds": 1823.5
+}

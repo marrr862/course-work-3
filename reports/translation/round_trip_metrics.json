@@ -17,7 +17,7 @@
     "fake_recall": 0.625,
     "agreement_with_english": 0.91,
     "mean_abs_change_p_fake": 0.0848,
-    "seconds": 275.5
+    "seconds": 264.2
   },
   "ru": {
     "accuracy": 0.8533,
@@ -28,6 +28,6 @@
     "fake_recall": 0.6944,
     "agreement_with_english": 0.9233,
     "mean_abs_change_p_fake": 0.0714,
-    "seconds": 182.5
+    "seconds": 211.0
   }
 }

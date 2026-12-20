@@ -1,0 +1,33 @@
+{
+  "model": "Metric-AI/Ayb-0.5-4B",
+  "n": 300,
+  "english": {
+    "accuracy": 0.8767,
+    "macro_f1": 0.825,
+    "macro_precision": 0.8378,
+    "macro_recall": 0.8143,
+    "fake_precision": 0.7692,
+    "fake_recall": 0.6944
+  },
+  "nllb_back": {
+    "accuracy": 0.8467,
+    "macro_f1": 0.7813,
+    "macro_precision": 0.7944,
+    "macro_recall": 0.7708,
+    "fake_precision": 0.7031,
+    "fake_recall": 0.625
+  },
+  "ayb_back": {
+    "accuracy": 0.8567,
+    "macro_f1": 0.7827,
+    "macro_precision": 0.824,
+    "macro_recall": 0.7584,
+    "fake_precision": 0.7736,
+    "fake_recall": 0.5694
+  },
+  "agreement_with_english": {
+    "nllb": 0.91,
+    "ayb": 0.8867
+  },
+  "seconds": 780.6
+}

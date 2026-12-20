@@ -1,0 +1,21 @@
+dataset,cosine,test,test_label,train,train_label
+fakenewsnet,1.0,The Flash (season 4),real,The Flash (season 5),real
+fakenewsnet,0.957,Princess Diana Is ‘Helping’ Prince William And Kate Middleton Raise Their Children,real,How Princess Diana Is Helping Prince William and Kate Middleton Raise Their Children,fake
+fakenewsnet,0.944,Saturday Savings: Olivia Munn's Shearling Jacket Is Now Only $50! - Parker XL,real,Saturday Savings: Olivia Munn’s Shearling Jacket Is Now Only $50!,real
+fakenewsnet,0.923,5 Reasons Why Tarek El Moussa Will Overcome His Latest Back Injury,fake,E! NEWS EXCLUSIVE: 5 Reasons Why Tarek El Moussa Will Overcome His Latest Back Injury,real
+fakenewsnet,0.913,Taylor Swift Jealous Of Harry Styles Dunkirk,fake,Taylor Swift Jealous Of Harry Styles ,fake
+fakenewsnet,0.905,Brad Pitt  Angelina Jolie Agree To Spend Christmas Together With The Kids ,fake,Brad Pitt & Angelina Jolie Reportedly Agree To Spend Christmas Together With The Kids,fake
+fakenewsnet,0.859,2018 TV COUPLES MARCH MADNESS CHALLENGE,real,2018 TV Couples March Madness Challenge: Vote Now!,real
+fakenewsnet,0.851,"Death of Diana, Princess of Wales",real,"Diana, Princess of Wales",real
+fakenewsnet,0.85,U.S. Senate: U.S. Senate Roll Call Votes 103rd Congress,real,U.S. Senate: U.S. Senate Roll Call Votes 110th Congress,real
+fakenewsnet,0.85,U.S. Senate: U.S. Senate Roll Call Votes 111th Congress,real,U.S. Senate: U.S. Senate Roll Call Votes 110th Congress,real
+liar,0.985,Says Newt Gingrich co-sponsored a bill with Nancy Pelosi that would have given $60 million a year to a U.N. program supporting Chinas brutal one-child policy.,pants-fire,Newt Gingrich co-sponsored a bill with Nancy Pelosi that would have given $60 million a year to a U.N. program supporting Chinas brutal one-child policy.,pants-fire
+liar,0.937,"On the new dollar coins, ""'In God We Trust' is gone!""",false,"On new dollar coins, In God We Trust is gone!",false
+liar,0.868,Foreign Chinese prostitution money is allegedly behind the groups funding Congressman Sean Duffys Republican Majority.,pants-fire,Foreign Chinese prostitution money is allegedly behind the groups funding Congressman Jim Renaccis Republican majority.,pants-fire
+liar,0.822,Says President Barack Obama is a socialist.,pants-fire,Says Barack Obama is a socialist.,pants-fire
+liar,0.804,The average age of the minimum wage worker is 35 years old.,barely-true,The average minimum wage worker is 35 years old.,barely-true
+liar,0.773,On in-state tuition for unauthorized immigrants.,half-true,On in-state tuition for illegal immigrants.,false
+liar,0.702,"I wrote to Secretary Paulson, I wrote to Federal Reserve Chairman Bernanke [in March 2007], and told them this is something we have to deal with, and nobody did anything about it.",half-true,"Two years ago...I wrote to Secretary Paulson, I wrote to Federal Reserve Chairman Bernanke, and told them [subprime lending] is something we have to deal with.",true
+liar,0.68,I never favored cap and trade.,false,I have never supported cap and trade.,mostly-true
+liar,0.663,Says Barack Obama promised he would cut the deficit in half but didnt.,true,"Says President Barack Obama promised he would cut the deficit in half, but instead will at least double it.",barely-true
+liar,0.639,Says Charlie Crist voted against raising the minimum wage.,half-true,Says Charlie Crist voted against minimum wage when he was in the Senate.,false

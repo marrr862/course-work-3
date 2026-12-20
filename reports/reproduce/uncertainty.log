@@ -1,0 +1,84 @@
+{
+ "target_uncertain_share_on_validation": 0.15,
+ "rule": "uncertain if |P(fake) - threshold| < band; band chosen on out-of-fold validation probabilities",
+ "text": {
+  "threshold": 0.33,
+  "band": 0.14,
+  "validation_oof": {
+   "uncertain_share": 0.1384,
+   "all": {
+    "n": 3238,
+    "accuracy": 0.8657,
+    "macro_f1": 0.8175
+   },
+   "confident": {
+    "n": 2790,
+    "accuracy": 0.9029,
+    "macro_f1": 0.8623
+   },
+   "uncertain": {
+    "n": 448,
+    "accuracy": 0.6339,
+    "macro_f1": 0.5891
+   }
+  },
+  "test": {
+   "uncertain_share": 0.1343,
+   "all": {
+    "n": 3239,
+    "accuracy": 0.8608,
+    "macro_f1": 0.809
+   },
+   "confident": {
+    "n": 2804,
+    "accuracy": 0.9023,
+    "macro_f1": 0.8601
+   },
+   "uncertain": {
+    "n": 435,
+    "accuracy": 0.5931,
+    "macro_f1": 0.5414
+   }
+  }
+ },
+ "domain": {
+  "threshold": 0.47,
+  "band": 0.25,
+  "validation_oof": {
+   "uncertain_share": 0.1427,
+   "all": {
+    "n": 3238,
+    "accuracy": 0.8925,
+    "macro_f1": 0.8454
+   },
+   "confident": {
+    "n": 2776,
+    "accuracy": 0.9319,
+    "macro_f1": 0.8914
+   },
+   "uncertain": {
+    "n": 462,
+    "accuracy": 0.6558,
+    "macro_f1": 0.6413
+   }
+  },
+  "test": {
+   "uncertain_share": 0.1445,
+   "all": {
+    "n": 3239,
+    "accuracy": 0.887,
+    "macro_f1": 0.8354
+   },
+   "confident": {
+    "n": 2771,
+    "accuracy": 0.9311,
+    "macro_f1": 0.8895
+   },
+   "uncertain": {
+    "n": 468,
+    "accuracy": 0.6261,
+    "macro_f1": 0.6029
+   }
+  }
+ }
+}

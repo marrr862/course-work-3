@@ -1,0 +1,58 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10737.44it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+politifact2026_rb_meta_s7 device mps model roberta-base input liar_meta train 25209
+politifact2026_rb_meta_s7 epoch 1 step 0 / 788 loss 1.8112
+politifact2026_rb_meta_s7 epoch 1 step 100 / 788 loss 1.6098
+politifact2026_rb_meta_s7 epoch 1 step 200 / 788 loss 1.7146
+politifact2026_rb_meta_s7 epoch 1 step 300 / 788 loss 1.6297
+politifact2026_rb_meta_s7 epoch 1 step 400 / 788 loss 1.3769
+politifact2026_rb_meta_s7 epoch 1 step 500 / 788 loss 1.6051
+politifact2026_rb_meta_s7 epoch 1 step 600 / 788 loss 1.672
+politifact2026_rb_meta_s7 epoch 1 step 700 / 788 loss 1.5631
+politifact2026_rb_meta_s7 EPOCH {"epoch": 1, "val_macro_f1": 0.2901, "mean_loss": 1.554, "seconds": 797.8}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.69it/s]
+politifact2026_rb_meta_s7 epoch 2 step 0 / 788 loss 1.3078
+politifact2026_rb_meta_s7 epoch 2 step 100 / 788 loss 1.4108
+politifact2026_rb_meta_s7 epoch 2 step 200 / 788 loss 1.248
+politifact2026_rb_meta_s7 epoch 2 step 300 / 788 loss 1.5601
+politifact2026_rb_meta_s7 epoch 2 step 400 / 788 loss 1.305
+politifact2026_rb_meta_s7 epoch 2 step 500 / 788 loss 1.3621
+politifact2026_rb_meta_s7 epoch 2 step 600 / 788 loss 1.4478
+politifact2026_rb_meta_s7 epoch 2 step 700 / 788 loss 1.3487
+politifact2026_rb_meta_s7 EPOCH {"epoch": 2, "val_macro_f1": 0.3622, "mean_loss": 1.4366, "seconds": 972.0}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.00it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.98it/s]
+politifact2026_rb_meta_s7 epoch 3 step 0 / 788 loss 1.5646
+politifact2026_rb_meta_s7 epoch 3 step 100 / 788 loss 1.3353
+politifact2026_rb_meta_s7 epoch 3 step 200 / 788 loss 1.3131
+politifact2026_rb_meta_s7 epoch 3 step 300 / 788 loss 1.5807
+politifact2026_rb_meta_s7 epoch 3 step 400 / 788 loss 1.2424
+politifact2026_rb_meta_s7 epoch 3 step 500 / 788 loss 1.6133
+politifact2026_rb_meta_s7 epoch 3 step 600 / 788 loss 1.641
+politifact2026_rb_meta_s7 epoch 3 step 700 / 788 loss 1.3605
+politifact2026_rb_meta_s7 EPOCH {"epoch": 3, "val_macro_f1": 0.3797, "mean_loss": 1.3315, "seconds": 877.3}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.88s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.88s/it]
+politifact2026_rb_meta_s7 epoch 4 step 0 / 788 loss 1.324
+politifact2026_rb_meta_s7 epoch 4 step 100 / 788 loss 1.1403
+politifact2026_rb_meta_s7 epoch 4 step 200 / 788 loss 1.3045
+politifact2026_rb_meta_s7 epoch 4 step 300 / 788 loss 1.1552
+politifact2026_rb_meta_s7 epoch 4 step 400 / 788 loss 1.4098
+politifact2026_rb_meta_s7 epoch 4 step 500 / 788 loss 1.4147
+politifact2026_rb_meta_s7 epoch 4 step 600 / 788 loss 1.2657
+politifact2026_rb_meta_s7 epoch 4 step 700 / 788 loss 1.443
+politifact2026_rb_meta_s7 EPOCH {"epoch": 4, "val_macro_f1": 0.3473, "mean_loss": 1.2345, "seconds": 842.5}
+politifact2026_rb_meta_s7 BEST val macro-F1 0.3797

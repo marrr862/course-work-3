@@ -25,6 +25,20 @@ OUT = ROOT / 'reports/v4'
 
 
 def load(dataset, kind):
+    if dataset == 'politifact2026':  # PolitiFact 2007-2026, time split (fakenews.politifact2026 build)
+        from .politifact2026 import second_segment
+        df = pd.read_csv(ROOT / 'reports/politifact2026/split_manifest.csv').fillna({'context': '', 'speaker': ''})
+        df['second'] = second_segment(df) if kind == 'liar_meta' else None
+        return [df[df.split == s].reset_index(drop=True) for s in ['train', 'valid', 'test']]
+    if dataset.startswith('fnn_coaid'):  # FakeNewsNet + CoAID health news (fakenews.coaid prepare), headline only, same order as coaid.by_topic
+        df = pd.concat([pd.read_csv(ROOT / f'reports/{d}/split_manifest.csv')[['id', 'text', 'label', 'split']] for d in ['fakenewsnet', 'coaid']])
+        df['second'] = None
+        if dataset == 'fnn_coaid_fnntrain':  # control: train on FakeNewsNet only, validate/test on both
+            df = df[(df.split != 'train') | ~df.id.str.startswith('coaid')]
+        if dataset == 'fnn_coaid_plain':  # same rows without quotes and final punctuation (CoAID style cues)
+            from .coaid import plain
+            df['text'] = df.text.map(plain)
+        return [df[df.split == s].reset_index(drop=True) for s in ['train', 'valid', 'test']]
     df = pd.read_csv(ROOT / f'reports/{dataset}/split_manifest.csv')
     if dataset == 'fakenewsnet':
         urls = pd.concat([pd.read_csv(ROOT / f'data/raw/fakenewsnet/{s}_{l}.csv', usecols=['id', 'news_url'])
@@ -38,6 +52,12 @@ def load(dataset, kind):
         df = df.merge(raw[['id', 'subject', 'speaker', 'job', 'state', 'party', 'context']].drop_duplicates('id'), on='id', how='left').fillna('')
         df['second'] = ('speaker: ' + df.speaker.str.replace('-', ' ') + '; party: ' + df.party + '; state: ' + df.state + '; job: ' + df.job +
                         '; context: ' + df.context + '; subject: ' + df.subject.str.replace(',', ', ')) if kind == 'liar_meta' else None
+    if kind in ('title_hy', 'title_mix'):  # Armenian headlines machine-translated by fakenews.armenian translate
+        hy = pd.read_csv(ROOT / 'data/processed/fakenewsnet_hy.csv')
+        df = df.merge(hy, on='id', how='inner')
+        en, df = df.copy(), df.assign(text=df.text_hy.fillna(df.text))  # NLLB left one train headline empty
+        if kind == 'title_mix':  # train on English + Armenian; validation and test stay Armenian
+            df = pd.concat([en[en.split == 'train'], df])
     return [df[df.split == s].reset_index(drop=True) for s in ['train', 'valid', 'test']]
 
 
@@ -58,9 +78,9 @@ def predict(model, tok, frame, max_len, bs=64):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dataset', choices=['fakenewsnet', 'liar'], default='fakenewsnet')
+    ap.add_argument('--dataset', choices=['fakenewsnet', 'liar', 'fnn_coaid', 'fnn_coaid_fnntrain', 'fnn_coaid_plain', 'politifact2026'], default='fakenewsnet')
     ap.add_argument('--model', default='roberta-base')
-    ap.add_argument('--input', choices=['title', 'url_title', 'liar_meta'], default='title')
+    ap.add_argument('--input', choices=['title', 'url_title', 'liar_meta', 'title_hy', 'title_mix'], default='title')
     ap.add_argument('--tag', required=True)
     ap.add_argument('--epochs', type=int, default=4)
     ap.add_argument('--lr', type=float, default=2e-5)
@@ -68,23 +88,35 @@ def main():
     ap.add_argument('--max-len', type=int, default=96)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--limit', type=int, default=0, help='smoke test: use only the first N rows of each split')
+    ap.add_argument('--report-dir', default=None, help='where to write *_valid/test.npy (default reports/v4; '
+                    'use another folder for seed-variance runs so stack_v4 does not pick them up)')
+    ap.add_argument('--model-dir', default=None, help='parent folder for the checkpoint (default models/)')
+    ap.add_argument('--freeze-embeddings', action='store_true', help='keep the word embeddings fixed; XLM-R (250k vocab) '
+                    'otherwise needs ~2.3 GB more for their gradients and Adam state and runs out of MPS memory')
     a = ap.parse_args()
+    global OUT
+    if a.report_dir:
+        OUT = ROOT / a.report_dir
     from transformers import AutoTokenizer, AutoModelForSequenceClassification, get_linear_schedule_with_warmup
     OUT.mkdir(parents=True, exist_ok=True)
     name = f'{a.dataset}_{a.tag}'
-    out_dir = ROOT / 'models' / name
+    model_root = ROOT / (a.model_dir or 'models')
+    out_dir = model_root / name
     tr, va, te = load(a.dataset, a.input)
     if a.limit:
         tr, va, te = tr.head(a.limit), va.head(a.limit), te.head(a.limit)
-        name += '_smoke'; out_dir = ROOT / 'models' / name
+        name += '_smoke'; out_dir = model_root / name
     classes = np.sort(tr.label.unique())
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     tok = AutoTokenizer.from_pretrained(a.model)
-    model = AutoModelForSequenceClassification.from_pretrained(a.model, num_labels=len(classes)).to(DEVICE)
+    # dtype: transformers 5 keeps the checkpoint dtype; deberta-v3 is stored in float16, which overflows (NaN) when trained
+    model = AutoModelForSequenceClassification.from_pretrained(a.model, num_labels=len(classes), dtype=torch.float32).to(DEVICE)
     y = torch.tensor([list(classes).index(v) for v in tr.label])
     counts = np.bincount(y.numpy(), minlength=len(classes))
     weights = torch.tensor(np.sqrt(len(y) / (len(classes) * counts)), dtype=torch.float32, device=DEVICE)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=.01)
+    if a.freeze_embeddings:
+        model.get_input_embeddings().weight.requires_grad_(False)
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=.01)
     steps = (len(y) + a.batch - 1) // a.batch
     sched = get_linear_schedule_with_warmup(opt, int(steps * .1), steps * a.epochs)
     print(name, 'device', DEVICE, 'model', a.model, 'input', a.input, 'train', len(tr), flush=True)
@@ -105,6 +137,8 @@ def main():
         f = float(f1_score(va.label, classes[prob.argmax(1)], average='macro'))
         history.append({'epoch': epoch, 'val_macro_f1': round(f, 4), 'mean_loss': round(total / steps, 4), 'seconds': round(time.monotonic() - start, 1)})
         print(name, 'EPOCH', json.dumps(history[-1]), flush=True)
+        if DEVICE == 'mps':
+            torch.mps.empty_cache()  # padded batches of varying length fragment the MPS pool over epochs
         if f > best:
             best, stale = f, 0
             model.save_pretrained(out_dir); tok.save_pretrained(out_dir)

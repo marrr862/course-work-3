@@ -1,0 +1,5 @@
+pipeline,val_macro_f1_cv,accuracy,macro_f1,macro_precision,macro_recall,fake_precision,fake_recall,C,threshold,delta_vs_deployed_pp,delta_95ci_pp,mcnemar_p,xlmr_alone_macro_f1
+NLLB -> stage 4 + xlmr_mix seed 42,0.7846,0.8385,0.7759,0.78,0.7722,0.6711,0.6444,0.3,0.34,1.31,"[0.26, 2.45]",0.0709,0.7497
+NLLB -> stage 4 + xlmr_mix seed 7,0.7868,0.8348,0.7667,0.7762,0.7588,0.6718,0.6123,0.3,0.36,0.39,"[-0.73, 1.60]",0.3674,0.7442
+NLLB -> stage 4 + xlmr_mix seed 2026,0.783,0.8407,0.7766,0.784,0.7701,0.6814,0.6341,0.03,0.36,1.38,"[0.17, 2.60]",0.0334,0.7538
+"NLLB -> stage 4 + xlmr_mix averaged over seeds [7, 42, 2026]",0.7872,0.841,0.7759,0.785,0.7681,0.6849,0.6277,0.3,0.37,1.31,"[0.15, 2.57]",0.0232,

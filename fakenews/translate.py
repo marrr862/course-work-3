@@ -20,17 +20,25 @@ SUPPORTED = {'hy': 'hye_Armn', 'ru': 'rus_Cyrl'}
 ARMENIAN = re.compile(r'[Ա-և]')
 CYRILLIC = re.compile(r'[Ѐ-ӿ]')
 LATIN = re.compile(r'[A-Za-z]')
-OTHER_SCRIPT = re.compile(r'[֐-ۿऀ-෿฀-໿ᄀ-ᇿ぀-ヿ㐀-鿿가-힯]')
+OTHER_SCRIPT = re.compile(r'[\u0370-\u03ff\u0590-\u06ff\u0900-\u0dff\u0e00-\u0eff\u10a0-\u10ff\u1100-\u11ff\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]')  # Greek, Hebrew/Arabic, Indic, Thai/Lao, Georgian, CJK, Hangul
+MIN_SHARE = .25   # an Armenian/Russian text often carries Latin names ("Taylor Swift-ը ..."): a quarter of its letters is enough
 
 
 def detect_language(text):
-    """'hy', 'ru', 'en' by dominant script; 'other' for scripts we cannot translate."""
+    """'hy' or 'ru' when Armenian / Cyrillic letters make at least MIN_SHARE of the letters, otherwise 'en';
+    'other' for scripts we cannot translate (Greek, Georgian, Arabic, CJK, ...)."""
     text = text or ''
     counts = {'hy': len(ARMENIAN.findall(text)), 'ru': len(CYRILLIC.findall(text)), 'en': len(LATIN.findall(text))}
-    if len(OTHER_SCRIPT.findall(text)) > max(counts.values()):
+    other = len(OTHER_SCRIPT.findall(text))
+    total = sum(counts.values()) + other
+    if not total:
         return 'other'
-    lang = max(counts, key=counts.get)
-    return lang if counts[lang] else 'other'
+    if other >= MIN_SHARE * total and other >= max(counts['hy'], counts['ru']):
+        return 'other'
+    local = max(('hy', 'ru'), key=counts.get)
+    if counts[local] >= MIN_SHARE * total:
+        return local
+    return 'en' if counts['en'] else 'other'
 
 
 def available(lang):
@@ -57,10 +65,41 @@ def generate(texts, src, tgt, batch_size=16):
     return out
 
 
+@lru_cache(maxsize=2048)
+def cached(text, src, tgt):
+    """One translation, remembered: the page sends the same text to /analyze, /current and /verify."""
+    return generate([text], src, tgt)[0]
+
+
+MAX_PART = 300   # characters per translated piece: well under NLLB's 256-token input limit for Armenian/Russian
+MAX_TRANSLATE_CHARS = 2000   # beam search under one lock: longer hy/ru pastes would block every other translation for minutes
+
+
+def pieces(text):
+    """Sentences, and sentences longer than MAX_PART split further at commas/semicolons (then at spaces),
+    so no piece is truncated by the tokenizer."""
+    out = []
+    for sentence in [p for p in re.split(r'(?<=[.!?։:])\s+|\n+', text.strip()) if p.strip()] or [text]:
+        chunk = ''
+        for part in re.split(r'(?<=[,;՝])\s+', sentence):
+            while len(part) > MAX_PART:  # one comma-less run: cut at the last space before the limit
+                cut = part.rfind(' ', 0, MAX_PART)
+                cut = cut if cut > 0 else MAX_PART
+                if chunk:
+                    out.append(chunk); chunk = ''
+                out.append(part[:cut].strip()); part = part[cut:].strip()
+            if chunk and len(chunk) + 1 + len(part) > MAX_PART:
+                out.append(chunk); chunk = part
+            else:
+                chunk = f'{chunk} {part}'.strip()
+        if chunk:
+            out.append(chunk)
+    return out
+
+
 def translate(text, lang):
-    """Translate hy/ru text to English, sentence by sentence so long inputs are not cut."""
-    parts = [p for p in re.split(r'(?<=[.!?։:])\s+|\n+', text.strip()) if p.strip()] or [text]
-    return ' '.join(generate(parts, SUPPORTED[lang], 'eng_Latn')).strip()
+    """Translate hy/ru text to English piece by piece (see pieces), so long inputs are not cut."""
+    return ' '.join(cached(p, SUPPORTED[lang], 'eng_Latn') for p in pieces(text)).strip()
 
 
 def to_english(text):
@@ -72,6 +111,8 @@ def to_english(text):
         raise ValueError('Supported languages: English, Armenian, Russian.')
     if not available(lang):
         raise ValueError(f'Translation model for {lang} is not installed: run python -m fakenews.translate --download')
+    if len(text) > MAX_TRANSLATE_CHARS:
+        raise ValueError(f'Armenian and Russian texts are limited to {MAX_TRANSLATE_CHARS} characters: send a headline or a short claim.')
     return translate(text, lang), lang
 
 

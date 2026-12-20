@@ -1,0 +1,22 @@
+{
+  "model": "Metric-AI/Ayb-0.5-4B",
+  "valid_n": 600,
+  "threshold": 0.8,
+  "valid_macro_f1": 0.5594,
+  "test_argmax": {
+    "accuracy": 0.498,
+    "macro_f1": 0.487,
+    "macro_precision": 0.5596,
+    "macro_recall": 0.5774,
+    "fake_precision": 0.2866,
+    "fake_recall": 0.7304
+  },
+  "test_calibrated": {
+    "accuracy": 0.6135,
+    "macro_f1": 0.5506,
+    "macro_precision": 0.5571,
+    "macro_recall": 0.574,
+    "fake_precision": 0.3106,
+    "fake_recall": 0.4981
+  }
+}

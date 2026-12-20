@@ -1,0 +1,390 @@
+{
+  "model": "qwen3:8b",
+  "note": "Text-only input; first-token log-probabilities; thresholds tuned on a stratified validation sample; test evaluated once. LIAR/PolitiFact claims may appear in LLM pretraining data (possible contamination).",
+  "fakenewsnet_macro_f1_diff_95ci": {
+    "zero-shot NLI (MiniLM) vs stage4 text": [
+      -0.313,
+      -0.2695
+    ],
+    "qwen3:8b zero-shot vs stage4 text": [
+      -0.2235,
+      -0.1782
+    ],
+    "qwen3:8b few-shot vs stage4 text": [
+      -0.1931,
+      -0.148
+    ]
+  },
+  "fakenewsnet_test_rows": 3239,
+  "liar_confusion_matrices": {
+    "qwen3:8b zero-shot": [
+      [
+        18,
+        4,
+        0,
+        70,
+        0,
+        0
+      ],
+      [
+        16,
+        3,
+        0,
+        226,
+        2,
+        0
+      ],
+      [
+        2,
+        6,
+        0,
+        204,
+        0,
+        0
+      ],
+      [
+        11,
+        2,
+        0,
+        246,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        238,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        201,
+        3,
+        0
+      ]
+    ],
+    "qwen3:8b zero-shot + calibration": [
+      [
+        46,
+        14,
+        7,
+        7,
+        5,
+        13
+      ],
+      [
+        39,
+        42,
+        48,
+        37,
+        14,
+        67
+      ],
+      [
+        45,
+        28,
+        45,
+        37,
+        15,
+        42
+      ],
+      [
+        44,
+        33,
+        50,
+        50,
+        16,
+        70
+      ],
+      [
+        20,
+        21,
+        33,
+        64,
+        20,
+        83
+      ],
+      [
+        23,
+        12,
+        36,
+        43,
+        21,
+        72
+      ]
+    ],
+    "qwen3:8b few-shot": [
+      [
+        21,
+        0,
+        0,
+        70,
+        1,
+        0
+      ],
+      [
+        15,
+        0,
+        1,
+        231,
+        0,
+        0
+      ],
+      [
+        7,
+        0,
+        1,
+        204,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        1,
+        245,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        231,
+        9,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        199,
+        4,
+        0
+      ]
+    ],
+    "qwen3:8b few-shot + calibration": [
+      [
+        50,
+        9,
+        16,
+        2,
+        5,
+        10
+      ],
+      [
+        57,
+        32,
+        68,
+        20,
+        6,
+        64
+      ],
+      [
+        38,
+        34,
+        73,
+        16,
+        9,
+        42
+      ],
+      [
+        45,
+        36,
+        68,
+        21,
+        11,
+        82
+      ],
+      [
+        26,
+        19,
+        75,
+        15,
+        13,
+        93
+      ],
+      [
+        27,
+        22,
+        55,
+        13,
+        10,
+        80
+      ]
+    ]
+  },
+  "results": [
+    {
+      "dataset": "fakenewsnet",
+      "model": "stage1 text (TF-IDF LR)",
+      "threshold": "trained",
+      "accuracy": 0.8237,
+      "macro_f1": 0.7679,
+      "macro_precision": 0.7591,
+      "macro_recall": 0.7791,
+      "fake_precision": 0.6193,
+      "fake_recall": 0.6932
+    },
+    {
+      "dataset": "fakenewsnet",
+      "model": "stage4 text (stack)",
+      "threshold": "trained",
+      "accuracy": 0.8608,
+      "macro_f1": 0.809,
+      "macro_precision": 0.8097,
+      "macro_recall": 0.8083,
+      "fake_precision": 0.7119,
+      "fake_recall": 0.7073
+    },
+    {
+      "dataset": "fakenewsnet",
+      "model": "zero-shot NLI (MiniLM)",
+      "threshold": "valid 0.38",
+      "accuracy": 0.6446,
+      "macro_f1": 0.5172,
+      "macro_precision": 0.5171,
+      "macro_recall": 0.5174,
+      "fake_precision": 0.2663,
+      "fake_recall": 0.2721
+    },
+    {
+      "dataset": "fakenewsnet",
+      "model": "qwen3:8b zero-shot",
+      "threshold": "argmax (no tuning)",
+      "accuracy": 0.707,
+      "macro_f1": 0.6083,
+      "macro_precision": 0.6061,
+      "macro_recall": 0.6111,
+      "fake_precision": 0.3981,
+      "fake_recall": 0.4262
+    },
+    {
+      "dataset": "fakenewsnet",
+      "model": "qwen3:8b zero-shot",
+      "threshold": "valid 0.55",
+      "accuracy": 0.7089,
+      "macro_f1": 0.6082,
+      "macro_precision": 0.6065,
+      "macro_recall": 0.6101,
+      "fake_precision": 0.3998,
+      "fake_recall": 0.4198
+    },
+    {
+      "dataset": "fakenewsnet",
+      "model": "qwen3:8b few-shot",
+      "threshold": "argmax (no tuning)",
+      "accuracy": 0.7413,
+      "macro_f1": 0.6247,
+      "macro_precision": 0.6344,
+      "macro_recall": 0.6187,
+      "fake_precision": 0.455,
+      "fake_recall": 0.3825
+    },
+    {
+      "dataset": "fakenewsnet",
+      "model": "qwen3:8b few-shot",
+      "threshold": "valid 0.20",
+      "accuracy": 0.7382,
+      "macro_f1": 0.6378,
+      "macro_precision": 0.6394,
+      "macro_recall": 0.6364,
+      "fake_precision": 0.4543,
+      "fake_recall": 0.4403
+    },
+    {
+      "dataset": "liar 6-class",
+      "model": "stage1 text (TF-IDF LR)",
+      "threshold": "trained",
+      "accuracy": 0.2496,
+      "macro_f1": 0.249,
+      "macro_precision": 0.2472,
+      "macro_recall": 0.2558
+    },
+    {
+      "dataset": "liar binary",
+      "model": "stage1 text (6-class collapsed)",
+      "threshold": "trained",
+      "accuracy": 0.6212,
+      "macro_f1": 0.6155,
+      "macro_precision": 0.6154,
+      "macro_recall": 0.6157
+    },
+    {
+      "dataset": "liar 6-class",
+      "model": "qwen3:8b zero-shot",
+      "threshold": "argmax",
+      "accuracy": 0.2139,
+      "macro_f1": 0.1067,
+      "macro_precision": 0.1696,
+      "macro_recall": 0.1926
+    },
+    {
+      "dataset": "liar 6-class",
+      "model": "qwen3:8b zero-shot + calibration",
+      "threshold": "valid LR",
+      "accuracy": 0.2179,
+      "macro_f1": 0.2164,
+      "macro_precision": 0.2225,
+      "macro_recall": 0.2505
+    },
+    {
+      "dataset": "liar binary",
+      "model": "qwen3:8b zero-shot + calibration",
+      "threshold": "valid LR",
+      "accuracy": 0.6101,
+      "macro_f1": 0.6033,
+      "macro_precision": 0.6034,
+      "macro_recall": 0.6032
+    },
+    {
+      "dataset": "liar binary",
+      "model": "qwen3:8b zero-shot",
+      "threshold": "argmax collapsed",
+      "accuracy": 0.5895,
+      "macro_f1": 0.4438,
+      "macro_precision": 0.6672,
+      "macro_recall": 0.5332
+    },
+    {
+      "dataset": "liar 6-class",
+      "model": "qwen3:8b few-shot",
+      "threshold": "argmax",
+      "accuracy": 0.2187,
+      "macro_f1": 0.116,
+      "macro_precision": 0.2245,
+      "macro_recall": 0.2003
+    },
+    {
+      "dataset": "liar 6-class",
+      "model": "qwen3:8b few-shot + calibration",
+      "threshold": "valid LR",
+      "accuracy": 0.2132,
+      "macro_f1": 0.2002,
+      "macro_precision": 0.2199,
+      "macro_recall": 0.2563
+    },
+    {
+      "dataset": "liar binary",
+      "model": "qwen3:8b few-shot + calibration",
+      "threshold": "valid LR",
+      "accuracy": 0.6094,
+      "macro_f1": 0.6056,
+      "macro_precision": 0.6055,
+      "macro_recall": 0.6067
+    },
+    {
+      "dataset": "liar binary",
+      "model": "qwen3:8b few-shot",
+      "threshold": "argmax collapsed",
+      "accuracy": 0.5856,
+      "macro_f1": 0.4366,
+      "macro_precision": 0.6521,
+      "macro_recall": 0.5289
+    }
+  ]
+}

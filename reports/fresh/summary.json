@@ -1,0 +1,18 @@
+{
+  "n_claims": 435,
+  "dates": [
+    "2025-01-06",
+    "2026-11-18"
+  ],
+  "labels": {
+    "barely-true": 100,
+    "false": 100,
+    "pants-fire": 100,
+    "half-true": 63,
+    "mostly-true": 52,
+    "true": 20
+  },
+  "binary_n": 272,
+  "binary_fake_share": 0.735,
+  "speakers_seen_in_liar_train": 0.57
+}

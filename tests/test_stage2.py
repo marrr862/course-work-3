@@ -110,6 +110,7 @@ def stub_models(monkeypatch):
     monkeypatch.setattr(app_module, 'load_v2', lambda dataset: v2)
     monkeypatch.setattr(app_module, 'load_v3', lambda dataset: None)
     monkeypatch.setattr(app_module, 'load_v4', lambda dataset: None)
+    monkeypatch.setattr(app_module, 'load_politifact2026', lambda: None)
     return stack
 
 
@@ -255,3 +256,23 @@ def test_saved_liar_stage4_reproduces_reported_metrics():
     p = np.load(ROOT / 'reports/v4/liar_v4_metadata_test_proba.npy')
     assert M(y, model.decide(p))['macro_f1'] == pytest.approx(artifact['metrics']['metadata']['macro_f1'], abs=5e-5)
     assert artifact['metrics']['metadata']['val_macro_f1'] > artifact['metrics']['stage2_reference']['val_macro_f1']
+
+
+def test_api_liar_prefers_politifact2026_model(stub_models, monkeypatch):
+    seen = []
+
+    class Recent:
+        classes_, threshold = np.array(['false', 'true']), None
+
+        def predict_proba(self, texts, metadata=None, **_):
+            seen.append(metadata)
+            return np.array([[.8, .2]] * len(texts))
+
+        def decide(self, scores):
+            return self.classes_[scores.argmax(1)]
+    monkeypatch.setattr(app_module, 'load_politifact2026', lambda: Recent())
+    r = analyze(dataset='liar', metadata={'speaker': 'Barack Obama'}).json()
+    assert r['model_version'] == 'politifact2026' and r['model_prediction'] == 'false'
+    assert analyze(dataset='liar').json()['model_version'] == 'politifact2026'
+    assert seen[0][0]['speaker'] == 'Barack Obama' and seen[1] == [None]
+    assert analyze(dataset='fakenewsnet').json()['model_version'] == 'stage2_text'   # headlines unchanged

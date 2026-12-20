@@ -1,0 +1,134 @@
+{
+ "rows": 3239,
+ "pred_stage4": {
+  "confusion_fake_real": [
+   [
+    530,
+    249
+   ],
+   [
+    117,
+    2343
+   ]
+  ],
+  "errors": 366,
+  "false_negative": 249,
+  "false_positive": 117
+ },
+ "pred_v5": {
+  "confusion_fake_real": [
+   [
+    689,
+    90
+   ],
+   [
+    91,
+    2369
+   ]
+  ],
+  "errors": 181,
+  "false_negative": 90,
+  "false_positive": 91
+ },
+ "fixed_by_social": 242,
+ "broken_by_social": 57,
+ "errors_in_both": 124,
+ "by_source": {
+  "gossipcop": {
+   "pred_stage4": 0.11,
+   "pred_v5": 0.0521,
+   "rows": 3092
+  },
+  "politifact": {
+   "pred_stage4": 0.1769,
+   "pred_v5": 0.1361,
+   "rows": 147
+  }
+ },
+ "by_tweets": [
+  {
+   "bucket": "0",
+   "rows": 235,
+   "fake_share": 0.1532,
+   "pred_stage4_error_rate": 0.0809,
+   "pred_stage4_macro_f1": 0.8424,
+   "pred_v5_error_rate": 0.0809,
+   "pred_v5_macro_f1": 0.8424
+  },
+  {
+   "bucket": "1–9",
+   "rows": 533,
+   "fake_share": 0.5422,
+   "pred_stage4_error_rate": 0.1745,
+   "pred_stage4_macro_f1": 0.8253,
+   "pred_v5_error_rate": 0.0901,
+   "pred_v5_macro_f1": 0.9091
+  },
+  {
+   "bucket": "10–99",
+   "rows": 2155,
+   "fake_share": 0.1485,
+   "pred_stage4_error_rate": 0.0854,
+   "pred_stage4_macro_f1": 0.8276,
+   "pred_v5_error_rate": 0.0367,
+   "pred_v5_macro_f1": 0.9276
+  },
+  {
+   "bucket": "≥100",
+   "rows": 316,
+   "fake_share": 0.4241,
+   "pred_stage4_error_rate": 0.2215,
+   "pred_stage4_macro_f1": 0.7549,
+   "pred_v5_error_rate": 0.1108,
+   "pred_v5_macro_f1": 0.886
+  }
+ ],
+ "by_words": [
+  {
+   "bucket": "≤5",
+   "rows": 209,
+   "fake_share": 0.2871,
+   "pred_stage4_error_rate": 0.1435,
+   "pred_stage4_macro_f1": 0.8028,
+   "pred_v5_error_rate": 0.0478,
+   "pred_v5_macro_f1": 0.9421
+  },
+  {
+   "bucket": "6–9",
+   "rows": 810,
+   "fake_share": 0.2481,
+   "pred_stage4_error_rate": 0.121,
+   "pred_stage4_macro_f1": 0.8277,
+   "pred_v5_error_rate": 0.0716,
+   "pred_v5_macro_f1": 0.9044
+  },
+  {
+   "bucket": "10–14",
+   "rows": 1615,
+   "fake_share": 0.2427,
+   "pred_stage4_error_rate": 0.1146,
+   "pred_stage4_macro_f1": 0.8348,
+   "pred_v5_error_rate": 0.0514,
+   "pred_v5_macro_f1": 0.9298
+  },
+  {
+   "bucket": "≥15",
+   "rows": 605,
+   "fake_share": 0.2083,
+   "pred_stage4_error_rate": 0.0876,
+   "pred_stage4_macro_f1": 0.861,
+   "pred_v5_error_rate": 0.0496,
+   "pred_v5_macro_f1": 0.9253
+  }
+ ],
+ "calibration": {
+  "pred_stage4": {
+   "brier": 0.0831,
+   "ece_10_bins": 0.014
+  },
+  "pred_v5": {
+   "brier": 0.0421,
+   "ece_10_bins": 0.0082
+  }
+ }
+}

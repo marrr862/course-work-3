@@ -1,0 +1,44 @@
+{
+  "fakenewsnet": {
+    "test_texts": 3239,
+    "median_nearest_similarity": 0.337,
+    "cos>=0.7": {
+      "n": 48,
+      "share": 0.0148,
+      "same_label_share": 0.771
+    },
+    "cos>=0.8": {
+      "n": 14,
+      "share": 0.0043,
+      "same_label_share": 0.786
+    },
+    "cos>=0.9": {
+      "n": 6,
+      "share": 0.0019,
+      "same_label_share": 0.667
+    },
+    "stage4_text_macro_f1": {
+      "all_test": 0.809,
+      "without_cos>=0.7": 0.8095
+    }
+  },
+  "liar": {
+    "test_texts": 1262,
+    "median_nearest_similarity": 0.238,
+    "cos>=0.7": {
+      "n": 7,
+      "share": 0.0055,
+      "same_label_share": 0.714
+    },
+    "cos>=0.8": {
+      "n": 5,
+      "share": 0.004,
+      "same_label_share": 1.0
+    },
+    "cos>=0.9": {
+      "n": 2,
+      "share": 0.0016,
+      "same_label_share": 1.0
+    }
+  }
+}

@@ -27,3 +27,8 @@ deliverables/versions/
 reports/v4/*.log
 !models/liar_v4.joblib
 ~$*
+
+# local runtime and unpacked release copies
+.telegram_bot.lock
+deliverables/FakeNews_Practical/
+qa-bug-hunt/

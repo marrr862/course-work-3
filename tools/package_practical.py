@@ -16,7 +16,7 @@ skip={'.git','.venv','.pytest_cache','.ruff_cache','__pycache__','.ipynb_checkpo
       'qa-bug-hunt'}  # qa-bug-hunt: QA run artefacts (failing repro tests by design), not part of the project
 # models not used by the working system: stopped RoBERTa-large run, superseded MarianMT and NLI weights
 unused_models={'fakenewsnet_rl_title','mt_hy_en','mt_ru_en',  # models/nli stays: llm_baseline (reproduce.sh) uses it
-               'armenian_smoke','coaid','v6','seeds','armenian','armenian_seeds','politifact2026_seeds'}  # experiment checkpoints, see docstring
+               'armenian_smoke','coaid','v6','seeds','armenian','armenian_seeds','politifact2026_seeds','politifact2026_deberta'}  # experiment checkpoints, see docstring
 ARMENIAN_MODE={('armenian','fakenewsnet_xlmr_mix'),('armenian_seeds','fakenewsnet_xlmr_mix_s7'),('armenian_seeds','fakenewsnet_xlmr_mix_s2026')}
 with_armenian='--with-armenian-models' in sys.argv[1:]
 files=[]

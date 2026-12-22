@@ -96,6 +96,24 @@ def translation_line(result):
 ICONS = {'fake': '❌', 'pants-fire': '❌', 'false': '❌', 'real': '✅', 'true': '✅', 'mostly-true': '✅'}
 
 
+def score_text(result):
+    """' · 83%'; a 'fake' verdict below 50% also names the threshold, otherwise it reads like a mistake."""
+    pred, scores = result['model_prediction'], result.get('model_scores') or {}
+    if pred not in scores:
+        return ''
+    threshold = result.get('decision_threshold')
+    limit = f' (շեմը՝ {threshold * 100:.0f}%)' if pred == 'fake' and threshold and scores[pred] < .5 else ''
+    return f' · {scores[pred] * 100:.0f}%{limit}'
+
+
+def uncertain_details(result):
+    """The fake score next to the threshold it is compared with."""
+    fake, threshold = (result.get('model_scores') or {}).get('fake'), result.get('decision_threshold')
+    if fake is None or threshold is None:
+        return ''
+    return f' (կեղծի գնահատականը՝ {fake * 100:.0f}%, շեմը՝ {threshold * 100:.0f}%)'
+
+
 def format_classification(result):
     """Short answer: verdict and score in one line, then at most two short lines."""
     scores = result.get('model_scores') or {}
@@ -104,10 +122,10 @@ def format_classification(result):
     head = head + '\n' if head else ''
     if not pred:
         return head + 'Մոդելը չի կարող գնահատել այս տեքստը։'
-    score = f' · {scores[pred] * 100:.0f}%' if pred in scores else ''
-    lines = [f"{head}{ICONS.get(pred, '⚖️')} <b>{LABELS.get(pred, pred)}</b>{score}"]
-    if result.get('uncertain'):  # stage-4 score near the threshold (fakenews.uncertainty)
-        lines.append('⚠️ Մոդելը վստահ չէ։')
+    if result.get('uncertain'):  # stage-4 score near the threshold (fakenews.uncertainty): no verdict
+        lines = [f'{head}⚠️ Տեքստային մոդելը վստահ չէ{uncertain_details(result)}']
+    else:
+        lines = [f"{head}{ICONS.get(pred, '⚖️')} <b>{LABELS.get(pred, pred)}</b>{score_text(result)}"]
     words = [w for w in ((result.get('explanation') or {}).get('words') or []) if w['effect'] > 0][:3]
     if words:
         lines.append('Բառեր՝ ' + ', '.join(f"<code>{html.escape(w['word'])}</code>" for w in words))
@@ -117,6 +135,7 @@ def format_classification(result):
 
 
 DECISIVE = {'refuted_by_sources', 'supported_by_sources'}
+SOURCE_FIRST = DECISIVE | {'correction_proposed'}  # a source settled the claim: show it above the model's score
 # Statuses that say nothing useful about a news headline. 'needs_shorter_claims' is the verifier refusing a
 # compound sentence ("and", "but", ";"): for a headline that is not the user's mistake, so stay quiet.
 QUIET_VERIFY = {'insufficient_evidence', 'needs_review', 'model_unavailable', 'needs_shorter_claims'}
@@ -127,6 +146,11 @@ def claim_to_show(claims):
     return next((c for c in claims if c.get('correction')), claims[0]) if claims else None
 
 
+def tidy_punctuation(text):
+    """Web pages leave a space before punctuation where a link ended: 'Deimos , that' -> 'Deimos, that'."""
+    return re.sub(r'\s+([,.;:!?])(?=\s|$)', r'\1', text)
+
+
 def format_verification(result):
     if result.get('status') in QUIET_VERIFY:
         return ''
@@ -134,7 +158,7 @@ def format_verification(result):
     shown = claim_to_show(result.get('claims', []))
     for claim in [shown] if shown else []:
         if claim.get('correction'):
-            lines.append(f"Ուղղում՝ <i>{html.escape(claim['correction'])}</i>")
+            lines.append(f"Ուղղում՝ <i>{html.escape(tidy_punctuation(claim['correction']))}</i>")
         evidence = claim.get('evidence') or []
         # Name a source only when it actually confirmed or refuted the claim; otherwise the first
         # retrieved page is just a search hit and can be about something else.
@@ -236,9 +260,11 @@ class Analyzer:
         r.raise_for_status()
         cls = r.json()
         v = self.client.post('/verify', json={'text': cls.get('analyzed_text', headline), 'live': live.enabled()})
-        parts = [format_classification(cls)]
-        if v.status_code == 200:
-            parts.append(format_verification(v.json()))
+        verified = v.json() if v.status_code == 200 else {'status': 'model_unavailable'}
+        if verified.get('status') in SOURCE_FIRST:
+            parts = [translation_line(cls), format_verification(verified), format_classification({**cls, 'translated_text': None})]
+        else:
+            parts = [format_classification(cls), format_verification(verified)]
         checks = self.factcheck(cls.get('analyzed_text', headline))
         if checks.get('error') not in (None, 'api_key_missing', 'too_few_words', 'disabled'):
             print('fact-check search:', checks.get('error'), flush=True)

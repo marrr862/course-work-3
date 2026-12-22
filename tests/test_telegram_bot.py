@@ -45,6 +45,7 @@ def test_news_reply_uses_url_and_shows_correction():
     assert client.calls[0] == ('/analyze', {'text': 'Mars has no moons.', 'dataset': 'fakenewsnet', 'explain': True, 'armenian_mode': True, 'source_url': 'https://example.com/story'})
     assert 'Կեղծ' in answer and '83%' in answer and 'Մոդել՝' not in answer
     assert 'Phobos' in answer and 'science.nasa.gov' in answer
+    assert answer.index('🔎') < answer.index('Կեղծ')  # a decisive source comes before the model's score
 
 
 def test_bad_url_falls_back_to_text_only():
@@ -108,10 +109,12 @@ def test_source_is_named_only_when_it_decides_the_claim():
         def post(self, path, json):
             r = super().post(path, json)
             if path == '/verify':
+                r._data['status'] = 'conflicting_evidence'
                 r._data['claims'][0]['status'] = 'insufficient_evidence'
             return r
     answer = reply_for('Mars has no moons.', Analyzer(Undecided()))
     assert 'Phobos' in answer and 'science.nasa.gov' not in answer
+    assert answer.index('Կեղծ') < answer.index('🔎')  # an undecided check stays below the model's score
 
 
 def test_classification_mentions_uncertainty_only_when_flagged():
@@ -120,6 +123,13 @@ def test_classification_mentions_uncertainty_only_when_flagged():
     assert 'վստահ չէ' in format_classification({**base, 'uncertain': True})
     assert 'վստահ չէ' not in format_classification({**base, 'uncertain': False})
     assert 'վստահ չէ' not in format_classification(base)
+    # near the threshold: the fake score and the threshold instead of a verdict
+    fake = {'model_prediction': 'fake', 'model_scores': {'fake': .34, 'real': .66}, 'decision_threshold': .33}
+    text = format_classification({**fake, 'uncertain': True})
+    assert 'կեղծի գնահատականը՝ 34%, շեմը՝ 33%' in text and '❌' not in text and '<b>Կեղծ</b>' not in text
+    # a confident 'fake' below 50% names the threshold, above 50% it does not
+    assert '<b>Կեղծ</b> · 48% (շեմը՝ 33%)' in format_classification({**fake, 'model_scores': {'fake': .48, 'real': .52}})
+    assert 'շեմը' not in format_classification({**fake, 'model_scores': {'fake': .9, 'real': .1}})
 
 
 def test_news_asks_for_armenian_mode_and_names_it():
@@ -177,6 +187,9 @@ def test_correction_is_shown_when_a_later_sentence_is_refuted():
     out = format_verification(result)
     assert 'Ուղղում՝ <i>Mars has two small moons.</i>' in out
     assert 'science.nasa.gov/mars/facts' in out and 'Red planet' not in out
+    # web pages leave a space before punctuation where a link ended
+    spaced = {'status': 'correction_proposed', 'claims': [{'status': 'refuted_by_sources', 'correction': 'Phobos and Deimos , that may be asteroids .'}]}
+    assert 'Phobos and Deimos, that may be asteroids.' in format_verification(spaced)
 
 
 def test_compound_headline_gets_no_resend_instruction():

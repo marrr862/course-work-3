@@ -1,13 +1,17 @@
 """Builds the coursework of at most 25 pages from the 30-page docx by removing repeated text and two repeated tables.
 
-Fonts, margins and line spacing stay as they are; every reference stays cited. Paragraph numbers refer to the
+Formatting follows the current university guide (margins 2.5/2/3/1 cm, 12 pt, spacing 1.5, references in alphabetical
+order); secondary references are
+dropped and the rest renumbered. Paragraph numbers refer to the
 30-page docx (checked by the asserts in cut/rewrite). Afterwards update the table of contents in Word.
 
     <python with python-docx> tools/build_short25_docx.py
 """
 from pathlib import Path
+import re
 import docx
 from docx.oxml.ns import qn
+from docx.shared import Cm
 
 FOLDER = Path(__file__).resolve().parents[1] / 'deliverables'
 SRC, DST = FOLDER / 'Կուրսային աշխատանք 3 (կրճատ).docx', FOLDER / 'Կուրսային աշխատանք 3 (25 էջ).docx'
@@ -40,7 +44,11 @@ def drop(*items):
         x.getparent().remove(x)
 
 
-# Introduction
+for section in d.sections:
+    section.top_margin, section.bottom_margin, section.left_margin, section.right_margin = Cm(2.5), Cm(2), Cm(3), Cm(1)
+# Introduction (the guide asks for the object, the subject and the method)
+cut(51, ('Համակարգը համատեղում է տեքստերի դասակարգումը, նախկինում ստուգված պնդումների որոնումը և նոր պնդումների համադրումը աղբյուրային տեղեկությունների հետ։',
+         'Հետազոտության օբյեկտը լուրերի վերնագրերն ու քաղաքական պնդումներն են, առարկան՝ դրանց հավաստիության ավտոմատ գնահատումը և ճշգրտումը, իսկ մեթոդը՝ մեքենայական ուսուցումը, աղբյուրների որոնումը և արդյունքների վիճակագրական ստուգումը։'))
 cut(50, ' Դրանց շնորհիվ նորությունները հասանելի են դառնում կարճ ժամանակում և կարող են տարածվել մեծ լսարանի շրջանում։')
 cut(52, 'ուսումնասիրել կեղծ լուրերի հայտնաբերման և փաստաստուգման առանձնահատկությունները, ')
 cut(53, ('տվյալների նախնական մշակումը և հատկանիշների դուրս բերումը', 'տվյալների մշակումը և հատկանիշները'),
@@ -118,5 +126,46 @@ for row in T[6].rows[:-1]:                       # keep table 6 on one page
         for p in cell.paragraphs:
             p.paragraph_format.keep_with_next = True
 P[154].paragraph_format.keep_with_next = P[155].paragraph_format.keep_with_next = True
+# References: drop the secondary ones (background and statistics, one passing citation each), renumber the rest.
+# Kept: the sources named in the assignment, and every dataset, model and result the work uses or compares with.
+DROPPED = {2, 9, 10, 14, 16, 20, 21, 32, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44}  # 32 (Redis) is merged into 31 (Kafka)
+FIRST_REFERENCE, REFERENCES = 201, 46
+# Papers with full bibliographic data need no link.
+for n in (1, 5, 6, 18, 28, 29):
+    cut_reference = P[FIRST_REFERENCE + n - 1]
+    set_text(cut_reference, re.sub(r'(?: (?:API|Botometer)՝)? https?://\S+$', '', cut_reference.text))
+# Shorter records: "et al." after three authors and short conference names (same style as the other records).
+for n, old, new in ((4, 'Christodoulopoulos C., Mittal A.', 'Christodoulopoulos C. et al.'), (28, 'Li C., Tremayne M.', 'Li C. et al.'),
+                    (29, 'Davis C. A., Menczer F., Flammini A.', 'Davis C. A. et al.'),
+                    (19, 'International Conference on Learning Representations (ICLR). – 2023', 'Proceedings of ICLR 2023'),
+                    (11, 'Advances in Neural Information Processing Systems 33. – 2020', 'Proceedings of NeurIPS 2020')):
+    cut(FIRST_REFERENCE + n - 1, (old, new))
+for n in (17, 23, 24, 25, 26, 27, 30, 31, 32, 46):
+    web_page = P[FIRST_REFERENCE + n - 1]
+    set_text(web_page, web_page.text.replace('. Հասանելի է՝ ', '. – '))
+kept = sorted((n for n in range(1, REFERENCES + 1) if n not in DROPPED), key=lambda n: P[FIRST_REFERENCE + n - 1].text.casefold())
+cut(142, ' Նմանատիպ արդյունք նկարագրված է նաև [36]-ում։')
+
+
+def renumber(match):
+    numbers = [str(x) for x in sorted(kept.index(int(n)) + 1 for n in match[2].split(',') if int(n) in kept)]
+    return match[1] + '[' + ', '.join(numbers) + ']' if numbers else ''
+
+
+for p in P[:FIRST_REFERENCE]:
+    if p._p.getparent() is None:
+        continue
+    new = re.sub(r'( ?)\[(\d+(?:, ?\d+)*)\]', renumber, p.text)
+    if new != p.text:
+        set_text(p, new)
+set_text(P[FIRST_REFERENCE + 30], P[FIRST_REFERENCE + 30].text + ' ; ' + P[FIRST_REFERENCE + 31].text)
+anchor = P[FIRST_REFERENCE - 1]._p                 # the heading; put the references after it alphabetically
+for n in reversed(kept):
+    reference = P[FIRST_REFERENCE + n - 1]
+    reference.paragraph_format.line_spacing = None    # inherit 1.5, 12 pt like the text
+    for run in reference.runs:
+        run.font.size = None
+    anchor.addnext(reference._p)
+drop(*(P[FIRST_REFERENCE + n - 1] for n in DROPPED))
 d.save(DST)
 print(DST)

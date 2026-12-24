@@ -1,0 +1,39 @@
+{
+  "model": "roberta-base",
+  "input": "liar_meta",
+  "seed": 42,
+  "classes": [
+    "barely-true",
+    "false",
+    "half-true",
+    "mostly-true",
+    "pants-fire",
+    "true"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "val_macro_f1": 0.2847,
+      "mean_loss": 1.6548,
+      "seconds": 828.9
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 0.3118,
+      "mean_loss": 1.5318,
+      "seconds": 806.0
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 0.3233,
+      "mean_loss": 1.4065,
+      "seconds": 772.5
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 0.3454,
+      "mean_loss": 1.2807,
+      "seconds": 681.9
+    }
+  ]
+}

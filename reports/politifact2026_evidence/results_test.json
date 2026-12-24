@@ -1,0 +1,71 @@
+{
+ "n": 423,
+ "candidate": "A",
+ "models": {
+  "deployed": {
+   "accuracy": 42.55,
+   "macro_f1": 35.53,
+   "macro_precision": 35.89,
+   "macro_recall": 40.0,
+   "binary_macro_f1": 70.42,
+   "delta_pp": 0.0,
+   "delta_95ci_pp": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  },
+  "A": {
+   "accuracy": 46.1,
+   "macro_f1": 33.78,
+   "macro_precision": 36.96,
+   "macro_recall": 33.29,
+   "binary_macro_f1": 66.4,
+   "delta_pp": -1.75,
+   "delta_95ci_pp": [
+    -7.11,
+    3.7
+   ],
+   "mcnemar_p": 0.1147
+  },
+  "explanation only: history": {
+   "accuracy": 47.04,
+   "macro_f1": 35.42,
+   "macro_precision": 37.22,
+   "macro_recall": 35.05,
+   "binary_macro_f1": 68.08,
+   "delta_pp": -0.11,
+   "delta_95ci_pp": [
+    -5.68,
+    5.22
+   ],
+   "mcnemar_p": 0.053
+  },
+  "explanation only: history_s7": {
+   "accuracy": 44.92,
+   "macro_f1": 33.33,
+   "macro_precision": 35.57,
+   "macro_recall": 32.86,
+   "binary_macro_f1": 68.5,
+   "delta_pp": -2.2,
+   "delta_95ci_pp": [
+    -7.84,
+    3.19
+   ],
+   "mcnemar_p": 0.3318
+  },
+  "explanation only: history_s2026": {
+   "accuracy": 44.92,
+   "macro_f1": 32.3,
+   "macro_precision": 35.39,
+   "macro_recall": 31.91,
+   "binary_macro_f1": 68.06,
+   "delta_pp": -3.23,
+   "delta_95ci_pp": [
+    -9.39,
+    2.68
+   ],
+   "mcnemar_p": 0.3682
+  }
+ }
+}

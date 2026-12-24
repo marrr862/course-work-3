@@ -32,3 +32,6 @@ reports/v4/*.log
 .telegram_bot.lock
 deliverables/FakeNews_Practical/
 qa-bug-hunt/
+
+# articles and claim texts cached by fakenews.evidence2026 (rebuildable)
+data/raw/politifact2026/evidence/

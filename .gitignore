@@ -9,6 +9,7 @@ __pycache__/
 
 # large build outputs
 deliverables/Final_Practical_Code.tar.gz
+deliverables/Final_Practical_Code.tar.gz.partial
 deliverables/Final_Practical_Code.manifest.json
 reports/optimization/*/*_embeddings.npy
 

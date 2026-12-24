@@ -72,6 +72,13 @@ def build():
     print(json.dumps(summary, indent=1))
 
 
+def ordinal_targets(classes, tau):
+    """Soft labels: the further a class is from the true one on the PolitiFact scale, the less probability it gets."""
+    position = np.array([LABELS.index(c) for c in classes])
+    weights = np.exp(-tau * np.abs(position[:, None] - position[None]))
+    return weights / weights.sum(1, keepdims=True)
+
+
 def second_segment(frame):
     """Same metadata text as train_transformer's liar_meta input, restricted to what both sources and the site have."""
     return 'speaker: ' + frame.speaker.fillna('').astype(str).str.replace('-', ' ') + '; context: ' + frame.context.fillna('').astype(str)

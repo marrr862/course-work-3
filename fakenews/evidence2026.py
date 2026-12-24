@@ -16,7 +16,6 @@ import re
 import time
 import numpy as np
 import pandas as pd
-import requests
 from .improve_v2 import ROOT
 from .politifact2026 import MODEL_CLASSES
 
@@ -118,6 +117,7 @@ def plain(wikitext):
 
 
 def get(session, **params):
+    import requests  # only the live Wikipedia step needs it
     for attempt in range(6):
         try:
             response = session.get(WIKI, params={'format': 'json', 'formatversion': 2, **params}, timeout=60)
@@ -147,6 +147,7 @@ def wiki_articles(session, text, date):
 
 
 def wikipedia(split, limit=0):
+    import requests  # only the live Wikipedia step needs it
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f'wikipedia_{split}.jsonl'
     done = {json.loads(line)['id'] for line in open(path)} if path.exists() else set()

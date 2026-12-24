@@ -70,8 +70,7 @@ def assert_evidence_uses_only_earlier_verdicts():
 
 
 def assert_ordinal_targets_prefer_neighbouring_classes():
-    from fakenews.train_transformer import ordinal_targets
     classes = sorted(pf.LIAR2_LABELS.values())
-    t = pd.DataFrame(ordinal_targets(classes, 1.5), index=classes, columns=classes)
+    t = pd.DataFrame(pf.ordinal_targets(classes, 1.5), index=classes, columns=classes)
     assert t.loc['false', 'false'] > t.loc['false', 'barely-true'] > t.loc['false', 'half-true'] > t.loc['false', 'true']
     assert ((t.sum(axis=1) - 1).abs() < 1e-9).all()

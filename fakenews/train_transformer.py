@@ -21,6 +21,7 @@ import pandas as pd
 import torch
 from sklearn.metrics import f1_score
 from .improve_v2 import ROOT
+from .politifact2026 import ordinal_targets
 from .stacking import url_words
 
 DEVICE = 'mps' if torch.backends.mps.is_available() else ('cuda' if torch.cuda.is_available() else 'cpu')
@@ -79,14 +80,6 @@ def encode(tok, frame, idx, max_len):
     first = frame.text.iloc[idx].tolist()
     second = frame.second.iloc[idx].tolist() if frame.second.notna().all() else None
     return tok(first, second, padding=True, truncation='longest_first' if second else True, max_length=max_len, return_tensors='pt')
-
-
-def ordinal_targets(classes, tau):
-    """Soft labels: the further a class is from the true one on the PolitiFact scale, the less probability it gets."""
-    from .data import LABELS
-    position = np.array([LABELS.index(c) for c in classes])
-    weights = np.exp(-tau * np.abs(position[:, None] - position[None]))
-    return weights / weights.sum(1, keepdims=True)
 
 
 def predict(model, tok, frame, max_len, bs=64):

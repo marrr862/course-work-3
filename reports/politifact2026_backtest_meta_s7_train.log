@@ -1,0 +1,75 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 12054.00it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+politifact2026_backtest_rb_meta_s7 device mps model roberta-base input liar_meta train 18766
+politifact2026_backtest_rb_meta_s7 epoch 1 step 0 / 1173 loss 1.7889
+politifact2026_backtest_rb_meta_s7 epoch 1 step 100 / 1173 loss 1.7228
+politifact2026_backtest_rb_meta_s7 epoch 1 step 200 / 1173 loss 1.7202
+politifact2026_backtest_rb_meta_s7 epoch 1 step 300 / 1173 loss 1.4549
+politifact2026_backtest_rb_meta_s7 epoch 1 step 400 / 1173 loss 1.5856
+politifact2026_backtest_rb_meta_s7 epoch 1 step 500 / 1173 loss 1.4206
+politifact2026_backtest_rb_meta_s7 epoch 1 step 600 / 1173 loss 1.7691
+politifact2026_backtest_rb_meta_s7 epoch 1 step 700 / 1173 loss 1.3933
+politifact2026_backtest_rb_meta_s7 epoch 1 step 800 / 1173 loss 1.5991
+politifact2026_backtest_rb_meta_s7 epoch 1 step 900 / 1173 loss 1.9562
+politifact2026_backtest_rb_meta_s7 epoch 1 step 1000 / 1173 loss 1.767
+politifact2026_backtest_rb_meta_s7 epoch 1 step 1100 / 1173 loss 1.9012
+politifact2026_backtest_rb_meta_s7 EPOCH {"epoch": 1, "val_macro_f1": 0.2862, "mean_loss": 1.6544, "seconds": 622.6}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.01it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.01it/s]
+politifact2026_backtest_rb_meta_s7 epoch 2 step 0 / 1173 loss 1.5464
+politifact2026_backtest_rb_meta_s7 epoch 2 step 100 / 1173 loss 1.3947
+politifact2026_backtest_rb_meta_s7 epoch 2 step 200 / 1173 loss 1.3823
+politifact2026_backtest_rb_meta_s7 epoch 2 step 300 / 1173 loss 1.6191
+politifact2026_backtest_rb_meta_s7 epoch 2 step 400 / 1173 loss 2.048
+politifact2026_backtest_rb_meta_s7 epoch 2 step 500 / 1173 loss 1.6797
+politifact2026_backtest_rb_meta_s7 epoch 2 step 600 / 1173 loss 1.5528
+politifact2026_backtest_rb_meta_s7 epoch 2 step 700 / 1173 loss 1.4839
+politifact2026_backtest_rb_meta_s7 epoch 2 step 800 / 1173 loss 1.8612
+politifact2026_backtest_rb_meta_s7 epoch 2 step 900 / 1173 loss 1.4228
+politifact2026_backtest_rb_meta_s7 epoch 2 step 1000 / 1173 loss 1.3182
+politifact2026_backtest_rb_meta_s7 epoch 2 step 1100 / 1173 loss 1.3982
+politifact2026_backtest_rb_meta_s7 EPOCH {"epoch": 2, "val_macro_f1": 0.3385, "mean_loss": 1.5446, "seconds": 635.6}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.01it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.01it/s]
+politifact2026_backtest_rb_meta_s7 epoch 3 step 0 / 1173 loss 1.2644
+politifact2026_backtest_rb_meta_s7 epoch 3 step 100 / 1173 loss 1.2409
+politifact2026_backtest_rb_meta_s7 epoch 3 step 200 / 1173 loss 1.6409
+politifact2026_backtest_rb_meta_s7 epoch 3 step 300 / 1173 loss 1.422
+politifact2026_backtest_rb_meta_s7 epoch 3 step 400 / 1173 loss 1.4548
+politifact2026_backtest_rb_meta_s7 epoch 3 step 500 / 1173 loss 1.4742
+politifact2026_backtest_rb_meta_s7 epoch 3 step 600 / 1173 loss 1.5972
+politifact2026_backtest_rb_meta_s7 epoch 3 step 700 / 1173 loss 1.4795
+politifact2026_backtest_rb_meta_s7 epoch 3 step 800 / 1173 loss 1.412
+politifact2026_backtest_rb_meta_s7 epoch 3 step 900 / 1173 loss 1.5962
+politifact2026_backtest_rb_meta_s7 epoch 3 step 1000 / 1173 loss 1.4724
+politifact2026_backtest_rb_meta_s7 epoch 3 step 1100 / 1173 loss 1.5608
+politifact2026_backtest_rb_meta_s7 EPOCH {"epoch": 3, "val_macro_f1": 0.345, "mean_loss": 1.4235, "seconds": 648.8}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.90it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.90it/s]
+politifact2026_backtest_rb_meta_s7 epoch 4 step 0 / 1173 loss 1.4792
+politifact2026_backtest_rb_meta_s7 epoch 4 step 100 / 1173 loss 1.3627
+politifact2026_backtest_rb_meta_s7 epoch 4 step 200 / 1173 loss 1.1173
+politifact2026_backtest_rb_meta_s7 epoch 4 step 300 / 1173 loss 1.4117
+politifact2026_backtest_rb_meta_s7 epoch 4 step 400 / 1173 loss 1.389
+politifact2026_backtest_rb_meta_s7 epoch 4 step 500 / 1173 loss 1.274
+politifact2026_backtest_rb_meta_s7 epoch 4 step 600 / 1173 loss 1.3142
+politifact2026_backtest_rb_meta_s7 epoch 4 step 700 / 1173 loss 1.2227
+politifact2026_backtest_rb_meta_s7 epoch 4 step 800 / 1173 loss 1.3774
+politifact2026_backtest_rb_meta_s7 epoch 4 step 900 / 1173 loss 1.2843
+politifact2026_backtest_rb_meta_s7 epoch 4 step 1000 / 1173 loss 1.4505
+politifact2026_backtest_rb_meta_s7 epoch 4 step 1100 / 1173 loss 1.4302
+politifact2026_backtest_rb_meta_s7 EPOCH {"epoch": 4, "val_macro_f1": 0.3537, "mean_loss": 1.2895, "seconds": 655.0}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.30it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.30it/s]
+politifact2026_backtest_rb_meta_s7 BEST val macro-F1 0.3537

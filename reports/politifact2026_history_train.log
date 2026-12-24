@@ -1,0 +1,91 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 11273.93it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+politifact2026_rb_history device mps model roberta-base input liar_history train 25209
+politifact2026_rb_history epoch 1 step 0 / 1576 loss 1.8448
+politifact2026_rb_history epoch 1 step 100 / 1576 loss 1.7473
+politifact2026_rb_history epoch 1 step 200 / 1576 loss 1.6113
+politifact2026_rb_history epoch 1 step 300 / 1576 loss 1.6396
+politifact2026_rb_history epoch 1 step 400 / 1576 loss 1.7349
+politifact2026_rb_history epoch 1 step 500 / 1576 loss 1.5714
+politifact2026_rb_history epoch 1 step 600 / 1576 loss 1.6671
+politifact2026_rb_history epoch 1 step 700 / 1576 loss 2.0044
+politifact2026_rb_history epoch 1 step 800 / 1576 loss 1.7377
+politifact2026_rb_history epoch 1 step 900 / 1576 loss 1.2618
+politifact2026_rb_history epoch 1 step 1000 / 1576 loss 1.4107
+politifact2026_rb_history epoch 1 step 1100 / 1576 loss 1.2617
+politifact2026_rb_history epoch 1 step 1200 / 1576 loss 1.2591
+politifact2026_rb_history epoch 1 step 1300 / 1576 loss 1.4289
+politifact2026_rb_history epoch 1 step 1400 / 1576 loss 1.4311
+politifact2026_rb_history epoch 1 step 1500 / 1576 loss 1.5184
+politifact2026_rb_history EPOCH {"epoch": 1, "val_macro_f1": 0.3276, "mean_loss": 1.5609, "seconds": 8705.9}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.97it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.95it/s]
+politifact2026_rb_history epoch 2 step 0 / 1576 loss 1.4631
+politifact2026_rb_history epoch 2 step 100 / 1576 loss 1.3276
+politifact2026_rb_history epoch 2 step 200 / 1576 loss 1.4028
+politifact2026_rb_history epoch 2 step 300 / 1576 loss 1.6296
+politifact2026_rb_history epoch 2 step 400 / 1576 loss 1.6504
+politifact2026_rb_history epoch 2 step 500 / 1576 loss 1.5399
+politifact2026_rb_history epoch 2 step 600 / 1576 loss 1.7493
+politifact2026_rb_history epoch 2 step 700 / 1576 loss 1.47
+politifact2026_rb_history epoch 2 step 800 / 1576 loss 1.6404
+politifact2026_rb_history epoch 2 step 900 / 1576 loss 1.421
+politifact2026_rb_history epoch 2 step 1000 / 1576 loss 1.3075
+politifact2026_rb_history epoch 2 step 1100 / 1576 loss 1.3522
+politifact2026_rb_history epoch 2 step 1200 / 1576 loss 1.2878
+politifact2026_rb_history epoch 2 step 1300 / 1576 loss 1.6344
+politifact2026_rb_history epoch 2 step 1400 / 1576 loss 1.7911
+politifact2026_rb_history epoch 2 step 1500 / 1576 loss 1.8244
+politifact2026_rb_history EPOCH {"epoch": 2, "val_macro_f1": 0.3567, "mean_loss": 1.4582, "seconds": 1540.5}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.54it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.54it/s]
+politifact2026_rb_history epoch 3 step 0 / 1576 loss 1.314
+politifact2026_rb_history epoch 3 step 100 / 1576 loss 1.4865
+politifact2026_rb_history epoch 3 step 200 / 1576 loss 1.4031
+politifact2026_rb_history epoch 3 step 300 / 1576 loss 1.6488
+politifact2026_rb_history epoch 3 step 400 / 1576 loss 1.4883
+politifact2026_rb_history epoch 3 step 500 / 1576 loss 1.8825
+politifact2026_rb_history epoch 3 step 600 / 1576 loss 1.23
+politifact2026_rb_history epoch 3 step 700 / 1576 loss 1.7175
+politifact2026_rb_history epoch 3 step 800 / 1576 loss 1.4135
+politifact2026_rb_history epoch 3 step 900 / 1576 loss 1.6463
+politifact2026_rb_history epoch 3 step 1000 / 1576 loss 1.1315
+politifact2026_rb_history epoch 3 step 1100 / 1576 loss 1.5039
+politifact2026_rb_history epoch 3 step 1200 / 1576 loss 1.5365
+politifact2026_rb_history epoch 3 step 1300 / 1576 loss 1.2525
+politifact2026_rb_history epoch 3 step 1400 / 1576 loss 1.4408
+politifact2026_rb_history epoch 3 step 1500 / 1576 loss 1.2247
+politifact2026_rb_history EPOCH {"epoch": 3, "val_macro_f1": 0.4164, "mean_loss": 1.3531, "seconds": 1813.3}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.40it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.40it/s]
+politifact2026_rb_history epoch 4 step 0 / 1576 loss 1.3694
+politifact2026_rb_history epoch 4 step 100 / 1576 loss 1.1994
+politifact2026_rb_history epoch 4 step 200 / 1576 loss 1.2621
+politifact2026_rb_history epoch 4 step 300 / 1576 loss 0.9947
+politifact2026_rb_history epoch 4 step 400 / 1576 loss 1.3746
+politifact2026_rb_history epoch 4 step 500 / 1576 loss 1.4405
+politifact2026_rb_history epoch 4 step 600 / 1576 loss 1.0416
+politifact2026_rb_history epoch 4 step 700 / 1576 loss 1.2335
+politifact2026_rb_history epoch 4 step 800 / 1576 loss 1.1627
+politifact2026_rb_history epoch 4 step 900 / 1576 loss 1.5045
+politifact2026_rb_history epoch 4 step 1000 / 1576 loss 1.3681
+politifact2026_rb_history epoch 4 step 1100 / 1576 loss 1.4439
+politifact2026_rb_history epoch 4 step 1200 / 1576 loss 0.908
+politifact2026_rb_history epoch 4 step 1300 / 1576 loss 1.433
+politifact2026_rb_history epoch 4 step 1400 / 1576 loss 1.3953
+politifact2026_rb_history epoch 4 step 1500 / 1576 loss 1.1428
+politifact2026_rb_history EPOCH {"epoch": 4, "val_macro_f1": 0.4395, "mean_loss": 1.2359, "seconds": 1994.5}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.15it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.15it/s]
+politifact2026_rb_history BEST val macro-F1 0.4395

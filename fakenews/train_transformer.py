@@ -8,6 +8,7 @@
   liar_meta   LIAR: statement + speaker/party/state/job/context/subject as a second segment
   liar_plus   LIAR: as liar_meta plus the LIAR-PLUS justification (stage 6, research only;
               use --max-len 256). Evaluate with: python -m fakenews.liar_plus_stage6 --transformer <tag>
+  liar_history  politifact2026: as liar_meta plus verdicts known before the claim (fakenews.evidence2026)
 Outputs: models/<dataset>_<tag>/ (best checkpoint by validation macro-F1),
          reports/v4/<dataset>_<tag>_{valid,test}.npy and _history.json
 """
@@ -20,6 +21,7 @@ import pandas as pd
 import torch
 from sklearn.metrics import f1_score
 from .improve_v2 import ROOT
+from .politifact2026 import ordinal_targets
 from .stacking import url_words
 
 DEVICE = 'mps' if torch.backends.mps.is_available() else ('cuda' if torch.cuda.is_available() else 'cpu')
@@ -27,10 +29,16 @@ OUT = ROOT / 'reports/v4'
 
 
 def load(dataset, kind):
-    if dataset == 'politifact2026':  # PolitiFact 2007-2026, time split (fakenews.politifact2026 build)
+    if dataset.startswith('politifact2026'):  # PolitiFact 2007-2026, time split (fakenews.politifact2026 build)
         from .politifact2026 import second_segment
         df = pd.read_csv(ROOT / 'reports/politifact2026/split_manifest.csv').fillna({'context': '', 'speaker': ''})
-        df['second'] = second_segment(df) if kind == 'liar_meta' else None
+        df['second'] = second_segment(df) if kind in ('liar_meta', 'liar_history') else None
+        if dataset == 'politifact2026_backtest':  # does the history help on a large later period? (train to 2020, test 2022-2024)
+            df = df[df.date <= '2024-12-31']
+            df['split'] = np.where(df.date <= '2020-12-31', 'train', np.where(df.date <= '2021-12-31', 'valid', 'test'))
+        if kind == 'liar_history':  # verdicts known before the claim (fakenews.evidence2026 history_text)
+            history = pd.read_csv(ROOT / 'data/raw/politifact2026/evidence/history_text.csv').set_index('id').evidence
+            df['second'] = df.second + df.id.map(history)
         return [df[df.split == s].reset_index(drop=True) for s in ['train', 'valid', 'test']]
     if dataset.startswith('fnn_coaid'):  # FakeNewsNet + CoAID health news (fakenews.coaid prepare), headline only, same order as coaid.by_topic
         df = pd.concat([pd.read_csv(ROOT / f'reports/{d}/split_manifest.csv')[['id', 'text', 'label', 'split']] for d in ['fakenewsnet', 'coaid']])
@@ -85,9 +93,9 @@ def predict(model, tok, frame, max_len, bs=64):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--dataset', choices=['fakenewsnet', 'liar', 'fnn_coaid', 'fnn_coaid_fnntrain', 'fnn_coaid_plain', 'politifact2026'], default='fakenewsnet')
+    ap.add_argument('--dataset', choices=['fakenewsnet', 'liar', 'fnn_coaid', 'fnn_coaid_fnntrain', 'fnn_coaid_plain', 'politifact2026', 'politifact2026_backtest'], default='fakenewsnet')
     ap.add_argument('--model', default='roberta-base')
-    ap.add_argument('--input', choices=['title', 'url_title', 'liar_meta', 'liar_plus', 'title_hy', 'title_mix'], default='title')
+    ap.add_argument('--input', choices=['title', 'url_title', 'liar_meta', 'liar_plus', 'liar_history', 'title_hy', 'title_mix'], default='title')
     ap.add_argument('--tag', required=True)
     ap.add_argument('--epochs', type=int, default=4)
     ap.add_argument('--lr', type=float, default=2e-5)
@@ -100,6 +108,7 @@ def main():
     ap.add_argument('--model-dir', default=None, help='parent folder for the checkpoint (default models/)')
     ap.add_argument('--freeze-embeddings', action='store_true', help='keep the word embeddings fixed; XLM-R (250k vocab) '
                     'otherwise needs ~2.3 GB more for their gradients and Adam state and runs out of MPS memory')
+    ap.add_argument('--ordinal', type=float, default=0, help='LIAR scale only: soft labels exp(-tau * distance); 0 = off')
     a = ap.parse_args()
     global OUT
     if a.report_dir:
@@ -121,6 +130,7 @@ def main():
     y = torch.tensor([list(classes).index(v) for v in tr.label])
     counts = np.bincount(y.numpy(), minlength=len(classes))
     weights = torch.tensor(np.sqrt(len(y) / (len(classes) * counts)), dtype=torch.float32, device=DEVICE)
+    soft = torch.tensor(ordinal_targets(classes, a.ordinal), dtype=torch.float32, device=DEVICE) if a.ordinal else None
     if a.freeze_embeddings:
         model.get_input_embeddings().weight.requires_grad_(False)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=.01)
@@ -133,7 +143,12 @@ def main():
         for k, off in enumerate(range(0, len(y), a.batch)):
             idx = perm[off:off + a.batch]
             batch = encode(tok, tr, idx, a.max_len).to(DEVICE)
-            loss = torch.nn.functional.cross_entropy(model(**batch).logits.float(), y[idx].to(DEVICE), weight=weights)
+            target = y[idx].to(DEVICE)
+            logits = model(**batch).logits.float()
+            if soft is None:
+                loss = torch.nn.functional.cross_entropy(logits, target, weight=weights)
+            else:
+                loss = -(weights[target] * (soft[target] * logits.log_softmax(-1)).sum(-1)).sum() / weights[target].sum()
             if not torch.isfinite(loss):
                 raise SystemExit(f'non-finite loss at epoch {epoch} step {k}')
             loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)

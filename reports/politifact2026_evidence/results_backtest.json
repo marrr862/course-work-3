@@ -1,0 +1,335 @@
+{
+ "n": 4781,
+ "seeds": {
+  "42": {
+   "without_history": {
+    "accuracy": 51.91,
+    "macro_f1": 32.15,
+    "macro_precision": 31.26,
+    "macro_recall": 34.05,
+    "binary_macro_f1": 74.61,
+    "delta_pp": 0.0,
+    "delta_95ci_pp": [
+     0.0,
+     0.0
+    ],
+    "mcnemar_p": 1.0
+   },
+   "with_history": {
+    "accuracy": 57.02,
+    "macro_f1": 36.06,
+    "macro_precision": 35.91,
+    "macro_recall": 36.84,
+    "binary_macro_f1": 77.08,
+    "delta_pp": 3.91,
+    "delta_95ci_pp": [
+     1.85,
+     5.79
+    ],
+    "mcnemar_p": 0.0
+   },
+   "years": {
+    "2022": {
+     "n": 1688,
+     "false_share": 54.6,
+     "without_history": 32.49,
+     "with_history": {
+      "accuracy": 53.38,
+      "macro_f1": 36.12,
+      "macro_precision": 36.36,
+      "macro_recall": 37.19,
+      "binary_macro_f1": 75.68,
+      "delta_pp": 3.63,
+      "delta_95ci_pp": [
+       0.82,
+       6.74
+      ],
+      "mcnemar_p": 0.0002
+     }
+    },
+    "2023": {
+     "n": 1394,
+     "false_share": 63.2,
+     "without_history": 33.27,
+     "with_history": {
+      "accuracy": 59.61,
+      "macro_f1": 36.01,
+      "macro_precision": 36.42,
+      "macro_recall": 37.06,
+      "binary_macro_f1": 79.01,
+      "delta_pp": 2.74,
+      "delta_95ci_pp": [
+       -0.7,
+       6.19
+      ],
+      "mcnemar_p": 0.0017
+     }
+    },
+    "2024": {
+     "n": 1699,
+     "false_share": 68.3,
+     "without_history": 30.43,
+     "with_history": {
+      "accuracy": 58.51,
+      "macro_f1": 35.64,
+      "macro_precision": 35.1,
+      "macro_recall": 36.53,
+      "binary_macro_f1": 76.6,
+      "delta_pp": 5.21,
+      "delta_95ci_pp": [
+       1.33,
+       9.15
+      ],
+      "mcnemar_p": 0.0
+     }
+    }
+   },
+   "recall": {
+    "barely-true": [
+     26.1,
+     27.1
+    ],
+    "false": [
+     65.2,
+     72.8
+    ],
+    "half-true": [
+     23.5,
+     21.2
+    ],
+    "mostly-true": [
+     25.9,
+     29.2
+    ],
+    "pants-fire": [
+     35.6,
+     36.5
+    ],
+    "true": [
+     27.9,
+     34.2
+    ]
+   }
+  },
+  "7": {
+   "without_history": {
+    "accuracy": 51.87,
+    "macro_f1": 32.55,
+    "macro_precision": 31.77,
+    "macro_recall": 34.54,
+    "binary_macro_f1": 75.21,
+    "delta_pp": 0.0,
+    "delta_95ci_pp": [
+     0.0,
+     0.0
+    ],
+    "mcnemar_p": 1.0
+   },
+   "with_history": {
+    "accuracy": 55.22,
+    "macro_f1": 35.51,
+    "macro_precision": 34.93,
+    "macro_recall": 36.42,
+    "binary_macro_f1": 76.22,
+    "delta_pp": 2.96,
+    "delta_95ci_pp": [
+     1.06,
+     4.85
+    ],
+    "mcnemar_p": 0.0
+   },
+   "years": {
+    "2022": {
+     "n": 1688,
+     "false_share": 54.6,
+     "without_history": 33.49,
+     "with_history": {
+      "accuracy": 51.84,
+      "macro_f1": 35.94,
+      "macro_precision": 35.56,
+      "macro_recall": 36.57,
+      "binary_macro_f1": 73.83,
+      "delta_pp": 2.45,
+      "delta_95ci_pp": [
+       -0.39,
+       5.1
+      ],
+      "mcnemar_p": 0.0015
+     }
+    },
+    "2023": {
+     "n": 1394,
+     "false_share": 63.2,
+     "without_history": 32.82,
+     "with_history": {
+      "accuracy": 57.17,
+      "macro_f1": 35.92,
+      "macro_precision": 35.86,
+      "macro_recall": 37.06,
+      "binary_macro_f1": 79.02,
+      "delta_pp": 3.1,
+      "delta_95ci_pp": [
+       -0.5,
+       6.64
+      ],
+      "mcnemar_p": 0.0268
+     }
+    },
+    "2024": {
+     "n": 1699,
+     "false_share": 68.3,
+     "without_history": 30.29,
+     "with_history": {
+      "accuracy": 56.97,
+      "macro_f1": 33.71,
+      "macro_precision": 32.82,
+      "macro_recall": 35.56,
+      "binary_macro_f1": 76.32,
+      "delta_pp": 3.42,
+      "delta_95ci_pp": [
+       -0.41,
+       7.11
+      ],
+      "mcnemar_p": 0.0012
+     }
+    }
+   },
+   "recall": {
+    "barely-true": [
+     24.6,
+     28.1
+    ],
+    "false": [
+     64.0,
+     69.4
+    ],
+    "half-true": [
+     22.7,
+     28.6
+    ],
+    "mostly-true": [
+     21.7,
+     26.9
+    ],
+    "pants-fire": [
+     40.8,
+     36.6
+    ],
+    "true": [
+     33.3,
+     28.8
+    ]
+   }
+  }
+ },
+ "mean_of_seeds": {
+  "without_history": {
+   "accuracy": 53.29,
+   "macro_f1": 33.36,
+   "macro_precision": 32.66,
+   "macro_recall": 35.09,
+   "binary_macro_f1": 75.78,
+   "delta_pp": 0.0,
+   "delta_95ci_pp": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_p": 1.0
+  },
+  "with_history": {
+   "accuracy": 56.41,
+   "macro_f1": 35.29,
+   "macro_precision": 35.01,
+   "macro_recall": 35.68,
+   "binary_macro_f1": 76.67,
+   "delta_pp": 1.93,
+   "delta_95ci_pp": [
+    0.0,
+    3.86
+   ],
+   "mcnemar_p": 0.0
+  },
+  "years": {
+   "2022": {
+    "n": 1688,
+    "false_share": 54.6,
+    "without_history": 34.4,
+    "with_history": {
+     "accuracy": 52.67,
+     "macro_f1": 35.56,
+     "macro_precision": 35.52,
+     "macro_recall": 35.92,
+     "binary_macro_f1": 74.93,
+     "delta_pp": 1.16,
+     "delta_95ci_pp": [
+      -1.61,
+      3.96
+     ],
+     "mcnemar_p": 0.0286
+    }
+   },
+   "2023": {
+    "n": 1394,
+    "false_share": 63.2,
+    "without_history": 33.71,
+    "with_history": {
+     "accuracy": 59.11,
+     "macro_f1": 36.11,
+     "macro_precision": 35.97,
+     "macro_recall": 36.81,
+     "binary_macro_f1": 78.87,
+     "delta_pp": 2.4,
+     "delta_95ci_pp": [
+      -1.18,
+      5.84
+     ],
+     "mcnemar_p": 0.0028
+    }
+   },
+   "2024": {
+    "n": 1699,
+    "false_share": 68.3,
+    "without_history": 31.07,
+    "with_history": {
+     "accuracy": 57.92,
+     "macro_f1": 33.64,
+     "macro_precision": 33.11,
+     "macro_recall": 34.52,
+     "binary_macro_f1": 76.44,
+     "delta_pp": 2.57,
+     "delta_95ci_pp": [
+      -0.59,
+      5.77
+     ],
+     "mcnemar_p": 0.0004
+    }
+   }
+  },
+  "recall": {
+   "barely-true": [
+    24.9,
+    27.4
+   ],
+   "false": [
+    66.6,
+    72.3
+   ],
+   "half-true": [
+    24.3,
+    24.7
+   ],
+   "mostly-true": [
+    24.5,
+    28.8
+   ],
+   "pants-fire": [
+    38.6,
+    34.8
+   ],
+   "true": [
+    31.5,
+    26.1
+   ]
+  }
+ }
+}

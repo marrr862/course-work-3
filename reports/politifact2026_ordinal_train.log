@@ -1,0 +1,90 @@
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 22144.50it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-base
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+politifact2026_rb_ordinal device mps model roberta-base input liar_meta train 25209
+politifact2026_rb_ordinal epoch 1 step 0 / 1576 loss 1.8054
+politifact2026_rb_ordinal epoch 1 step 100 / 1576 loss 1.6683
+politifact2026_rb_ordinal epoch 1 step 200 / 1576 loss 1.6608
+politifact2026_rb_ordinal epoch 1 step 300 / 1576 loss 1.5512
+politifact2026_rb_ordinal epoch 1 step 400 / 1576 loss 1.6839
+politifact2026_rb_ordinal epoch 1 step 500 / 1576 loss 1.6978
+politifact2026_rb_ordinal epoch 1 step 600 / 1576 loss 1.713
+politifact2026_rb_ordinal epoch 1 step 700 / 1576 loss 1.7379
+politifact2026_rb_ordinal epoch 1 step 800 / 1576 loss 1.7001
+politifact2026_rb_ordinal epoch 1 step 900 / 1576 loss 1.4148
+politifact2026_rb_ordinal epoch 1 step 1000 / 1576 loss 1.5311
+politifact2026_rb_ordinal epoch 1 step 1100 / 1576 loss 1.4169
+politifact2026_rb_ordinal epoch 1 step 1200 / 1576 loss 1.3966
+politifact2026_rb_ordinal epoch 1 step 1300 / 1576 loss 1.6341
+politifact2026_rb_ordinal epoch 1 step 1400 / 1576 loss 1.4508
+politifact2026_rb_ordinal epoch 1 step 1500 / 1576 loss 1.577
+politifact2026_rb_ordinal EPOCH {"epoch": 1, "val_macro_f1": 0.3259, "mean_loss": 1.6286, "seconds": 1204.6}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.91it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.91it/s]
+politifact2026_rb_ordinal epoch 2 step 0 / 1576 loss 1.5309
+politifact2026_rb_ordinal epoch 2 step 100 / 1576 loss 1.4429
+politifact2026_rb_ordinal epoch 2 step 200 / 1576 loss 1.516
+politifact2026_rb_ordinal epoch 2 step 300 / 1576 loss 1.6123
+politifact2026_rb_ordinal epoch 2 step 400 / 1576 loss 1.8129
+politifact2026_rb_ordinal epoch 2 step 500 / 1576 loss 1.4839
+politifact2026_rb_ordinal epoch 2 step 600 / 1576 loss 1.5992
+politifact2026_rb_ordinal epoch 2 step 700 / 1576 loss 1.5842
+politifact2026_rb_ordinal epoch 2 step 800 / 1576 loss 1.5391
+politifact2026_rb_ordinal epoch 2 step 900 / 1576 loss 1.4975
+politifact2026_rb_ordinal epoch 2 step 1000 / 1576 loss 1.3883
+politifact2026_rb_ordinal epoch 2 step 1100 / 1576 loss 1.5435
+politifact2026_rb_ordinal epoch 2 step 1200 / 1576 loss 1.3732
+politifact2026_rb_ordinal epoch 2 step 1300 / 1576 loss 1.6084
+politifact2026_rb_ordinal epoch 2 step 1400 / 1576 loss 1.5727
+politifact2026_rb_ordinal epoch 2 step 1500 / 1576 loss 1.7189
+politifact2026_rb_ordinal EPOCH {"epoch": 2, "val_macro_f1": 0.3697, "mean_loss": 1.5514, "seconds": 1132.7}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.87it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.87it/s]
+politifact2026_rb_ordinal epoch 3 step 0 / 1576 loss 1.5024
+politifact2026_rb_ordinal epoch 3 step 100 / 1576 loss 1.5162
+politifact2026_rb_ordinal epoch 3 step 200 / 1576 loss 1.4781
+politifact2026_rb_ordinal epoch 3 step 300 / 1576 loss 1.4345
+politifact2026_rb_ordinal epoch 3 step 400 / 1576 loss 1.685
+politifact2026_rb_ordinal epoch 3 step 500 / 1576 loss 1.6605
+politifact2026_rb_ordinal epoch 3 step 600 / 1576 loss 1.3197
+politifact2026_rb_ordinal epoch 3 step 700 / 1576 loss 1.9142
+politifact2026_rb_ordinal epoch 3 step 800 / 1576 loss 1.5858
+politifact2026_rb_ordinal epoch 3 step 900 / 1576 loss 1.6947
+politifact2026_rb_ordinal epoch 3 step 1000 / 1576 loss 1.4153
+politifact2026_rb_ordinal epoch 3 step 1100 / 1576 loss 1.4123
+politifact2026_rb_ordinal epoch 3 step 1200 / 1576 loss 1.4774
+politifact2026_rb_ordinal epoch 3 step 1300 / 1576 loss 1.4584
+politifact2026_rb_ordinal epoch 3 step 1400 / 1576 loss 1.5489
+politifact2026_rb_ordinal epoch 3 step 1500 / 1576 loss 1.3113
+politifact2026_rb_ordinal EPOCH {"epoch": 3, "val_macro_f1": 0.3924, "mean_loss": 1.4799, "seconds": 897.5}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.65it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.65it/s]
+politifact2026_rb_ordinal epoch 4 step 0 / 1576 loss 1.4419
+politifact2026_rb_ordinal epoch 4 step 100 / 1576 loss 1.3539
+politifact2026_rb_ordinal epoch 4 step 200 / 1576 loss 1.2793
+politifact2026_rb_ordinal epoch 4 step 300 / 1576 loss 1.3243
+politifact2026_rb_ordinal epoch 4 step 400 / 1576 loss 1.6174
+politifact2026_rb_ordinal epoch 4 step 500 / 1576 loss 1.5341
+politifact2026_rb_ordinal epoch 4 step 600 / 1576 loss 1.4765
+politifact2026_rb_ordinal epoch 4 step 700 / 1576 loss 1.3831
+politifact2026_rb_ordinal epoch 4 step 800 / 1576 loss 1.5056
+politifact2026_rb_ordinal epoch 4 step 900 / 1576 loss 1.5059
+politifact2026_rb_ordinal epoch 4 step 1000 / 1576 loss 1.3249
+politifact2026_rb_ordinal epoch 4 step 1100 / 1576 loss 1.4939
+politifact2026_rb_ordinal epoch 4 step 1200 / 1576 loss 1.2554
+politifact2026_rb_ordinal epoch 4 step 1300 / 1576 loss 1.3049
+politifact2026_rb_ordinal epoch 4 step 1400 / 1576 loss 1.4351
+politifact2026_rb_ordinal epoch 4 step 1500 / 1576 loss 1.2835
+politifact2026_rb_ordinal EPOCH {"epoch": 4, "val_macro_f1": 0.3763, "mean_loss": 1.4099, "seconds": 848.8}
+politifact2026_rb_ordinal BEST val macro-F1 0.3924

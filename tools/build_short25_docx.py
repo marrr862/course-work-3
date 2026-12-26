@@ -12,6 +12,7 @@ import re
 import docx
 from docx.oxml.ns import qn
 from docx.shared import Cm
+import assignment_page
 
 FOLDER = Path(__file__).resolve().parents[1] / 'deliverables'
 SRC, DST = FOLDER / 'Կուրսային աշխատանք 3 (կրճատ).docx', FOLDER / 'Կուրսային աշխատանք 3 (25 էջ).docx'
@@ -167,5 +168,17 @@ for n in reversed(kept):
         run.font.size = None
     anchor.addnext(reference._p)
 drop(*(P[FIRST_REFERENCE + n - 1] for n in DROPPED))
+# Title page: no line after the student's name
+student = next(row.cells[1].paragraphs[0] for row in T[0].rows if row.cells[0].text.startswith('Ուսանող'))
+for run in student.runs:
+    run.text = run.text.replace('_', '').rstrip() if '_' in run.text else run.text
+assert student.text.strip() == 'Ղազարյան Մարիամ', student.text
+# Page 2: the university's assignment form instead of the old layout
+ASSIGNMENT_FIRST, ASSIGNMENT_LAST = 19, 47
+assert P[ASSIGNMENT_FIRST].text.startswith('ՀԱՅԱՍՏԱՆԻ ԱԶԳԱՅԻՆ') and P[ASSIGNMENT_LAST + 1].text == 'ԲՈՎԱՆԴԱԿՈՒԹՅՈՒՆ'
+section_end = [p for p in P[ASSIGNMENT_FIRST:ASSIGNMENT_LAST + 1] if p._p.findall('.//' + qn('w:sectPr'))]  # unnumbered pages end here
+assert len(section_end) <= 1
+assignment_page.build(d, section_end[0] if section_end else P[ASSIGNMENT_LAST + 1])
+drop(*(p for p in P[ASSIGNMENT_FIRST:ASSIGNMENT_LAST + 1] if p not in section_end))
 d.save(DST)
 print(DST)
